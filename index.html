@@ -75,6 +75,12 @@ h2{font-size:19px;margin:0;line-height:1.25}h3{font-size:16px;margin:0}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .trio div{background:var(--panel);border-radius:10px;padding:10px 12px}.trio span{display:block;font-size:13px;color:var(--sub)}.trio b{white-space:nowrap;font-size:17px}
 .big{font-size:clamp(34px,5vw,48px);font-weight:800;line-height:1.05}
+.stat ul{list-style:none;margin:0;padding:0}.stat li,.sth{display:grid;grid-template-columns:minmax(0,1fr) auto 8.2em;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
+.stat li:last-child{border:0}.stat li b{font-weight:700;font-size:15px}.stat b{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.stat .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sth{border-bottom:2px solid var(--ink)}.sth span:first-child{font-weight:800}.sth b{font-size:19px;font-weight:800}.sth.net{border:0;border-top:2px solid var(--ink);margin-top:6px}
+.stat .d{text-align:right;font-size:13px;color:var(--sub);white-space:nowrap}.stat .d.up{color:var(--good)}.stat .d.dn{color:var(--crit)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.tiles div{background:var(--panel);border-radius:10px;padding:11px 14px}.tiles span,.tiles small{display:block;font-size:13px;color:var(--sub);word-break:keep-all}.tiles b{display:block;text-align:left;font-size:20px;font-weight:800}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.stat li,.sth{grid-template-columns:minmax(0,1fr) auto;gap:0 10px}.stat .d{grid-column:2}.tiles b{font-size:17px}}
 /* tables */
 .sec{margin:0 0 26px}
 .sh{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between;margin-bottom:8px}
@@ -393,6 +399,7 @@ function renderDash(F){const M=S.cur,A=agg(M,F),sn=snap(M),prev=lastSnapBefore(M
    <div class="kpi"><span>총지출 (4분류)</span><b>${won(A.spend)}</b><em>출금일 기준 집계</em></div>
    <div class="kpi"><span>대출 상환</span><b>${won(A.loan)}</b><em>원금 ${manwon(A.lp)} · 이자 ${manwon(A.li)}</em></div>
   </div>
+  ${statHTML(M,F)}
   <div class="card">
    <div class="chead"><h2>누적 자산 추이</h2><div class="ops">
     <span class="seg">${[['line','꺾은선'],['bar','막대']].map(([k,n])=>`<button data-act="aView" data-v="${k}" aria-pressed="${S.assetView===k}">${n}</button>`).join('')}</span>
@@ -406,6 +413,20 @@ function renderDash(F){const M=S.cur,A=agg(M,F),sn=snap(M),prev=lastSnapBefore(M
    <div class="card"><div class="chead"><h2>${mShort(M)} 공동 생활비 예산</h2><span class="seg">${[['bar','막대'],['donut','도넛']].map(([k,n])=>`<button data-act="bView" data-v="${k}" aria-pressed="${S.budgetView===k}">${n}</button>`).join('')}</span></div>${budgetHTML(A)}</div>
   </div></section>`}
 const ACOL=['var(--s1)','var(--s2)','var(--s3)','var(--s5)','var(--s6)','var(--s7)','var(--s8)','var(--s4)'];
+function lastSnap(M){const v=snap(M);return v?[M,v]:lastSnapBefore(M)}
+function statHTML(M,F){const L=lastSnap(M);if(!L)return`<div class="card"><h2>자산·부채 현황</h2><div class="empty" style="min-height:110px;margin-top:12px">월 입력 탭의 "월말 잔액"을 입력하면 주요 수치가 모여요.</div></div>`;
+  const [B,n]=L,pv=lastSnapBefore(B),o=pv&&pv[1],A=agg(B,F),T=[['checking','s1'],['savings','s2'],['invest','s3'],['pension','s6'],['realty','s5']];
+  const has1=t=>S.settings.accounts.some(a=>a.type===t);
+  const df=(a,b,inv)=>{if(b==null)return'<span class="d">–</span>';const d=Math.round(a-b);return`<span class="d ${d===0?'':(d>0)!==!!inv?'up':'dn'}">${d===0?'변동 없음':(d>0?'▲ ':'▼ ')+manwon(Math.abs(d))}</span>`};
+  const row=(c,nm,v,pvv,inv,tip)=>`<li ${tip?`data-tip="${esc(`${tsw(`var(--${c})`)}<b>${esc(nm)}</b><br>${tip}`)}"`:''}><span class="nm"><i class="sw" style="background:var(--${c})"></i>${esc(nm)}</span><b>${won(v)}</b>${df(v,pvv,inv)}</li>`;
+  const as=T.filter(([k])=>has1(k)||n[k]).map(([k,c])=>row(c,ATN[k],n[k],o?o[k]:null,false,n.asset?`전체 자산의 ${pct1(n[k]/n.asset)}`:'')).join('');
+  const ds=S.settings.loans.map(l=>{const r=loanBalAt(B,l);if(!r)return'';const q=pv?loanBalAt(pv[0],l):null;return row('s4',l.name||'(이름 없음)',r.v,q?q.v:null,true,n.debt?`전체 부채의 ${pct1(r.v/n.debt)}`:'')}).join('');
+  const save=A.c.save+A.lp+A.rest,rt=(a,b)=>b>0?pct1(a/b):'–';
+  const tiles=[['바로 쓸 수 있는 돈',won(n.checking+n.savings),'입출금 + 예적금'],['부채 비율',rt(n.debt,n.asset),'부채 ÷ 전체 자산'],['저축률',rt(save,A.income),'(저축·투자 + 대출 원금 + 잉여) ÷ 수입'],['대출 상환 부담',rt(A.loan,A.income),'원금 + 이자 ÷ 수입']];
+  return`<div class="card stat"><div class="chead"><h2>자산·부채 현황</h2><span class="hint" style="margin:0">${mLabel(B)} 말 기준${pv?` · 증감은 ${mShort(pv[0])} 말 대비`:''}</span></div>
+   <div class="grid2" style="gap:14px 32px"><div><div class="sth"><span>자산</span><b>${won(n.asset)}</b>${df(n.asset,o?o.asset:null)}</div><ul>${as}</ul></div>
+   <div><div class="sth"><span>부채</span><b>${won(n.debt)}</b>${df(n.debt,o?o.debt:null,true)}</div>${ds?`<ul>${ds}</ul>`:'<p class="hint">등록된 대출이 없어요.</p>'}<div class="sth net"><span>순자산</span><b>${won(n.net)}</b>${df(n.net,o?o.net:null)}</div></div></div>
+   <div class="tiles">${tiles.map(([a,b,c])=>`<div><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join('')}</div></div>`}
 function accTotal(M,type){let t=0,any=false;for(const a of S.settings.accounts)if(a.type===type){const r=balAt(M,a);if(r){any=true;t+=r.v}}return any?t:null}
 function accCardHTML(M,T){const nm=ATN[T],list=S.settings.accounts.filter(a=>a.type===T),V=S.accViews[T]||'line';const cur=accTotal(M,T),prev=accTotal(addMon(M,-1),T);
   const head=cur!=null?`<p class="hint" style="margin:0 0 6px">${mShort(M)} ${nm} 전체 <b style="color:var(--ink);font-size:17px">${won(cur)}</b>${prev!=null?` · 전월 대비 ${sgn(cur-prev)}`:''}</p>`:'';
