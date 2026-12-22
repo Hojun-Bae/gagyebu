@@ -252,8 +252,8 @@ details.pc summary{padding:22px 28px}details.pc .in{padding:0 28px 22px}details.
 @media(min-width:701px) and (max-width:1000px){.hubs{grid-template-columns:repeat(3,minmax(0,1fr))}.dg>*,.dg>.net,.dg>.mon{grid-column:1/-1}.pane.two{grid-template-columns:minmax(0,1fr)}.two #hub,.two .sec.cur{grid-column:1;grid-row:auto}}
 
 /* chart tooltip: small, fixed columns */
-#tip{font-size:12.5px;line-height:1.35;padding:9px 11px;border-radius:11px;max-width:min(260px,80vw);box-shadow:0 4px 16px rgba(0,0,0,.2)}#tip .r{gap:12px;padding:1.5px 0}#tip>b:first-child{display:inline-block;margin-bottom:3px}
-#tip .tpc{min-width:3.4em;margin-left:4px;font-size:12px}#tip .sep{margin-top:3px;padding-top:4px}#tip .sw{margin-right:6px;flex:none}
+#tip{font-size:12.5px;line-height:1.35;padding:9px 11px;border-radius:11px;max-width:min(340px,92vw);box-shadow:0 4px 16px rgba(0,0,0,.2)}#tip{grid-template-columns:fit-content(136px) auto auto;font-variant-numeric:tabular-nums}#tip>*{grid-column:1/-1}#tip .r{display:grid;grid-template-columns:subgrid;gap:0;align-items:center;padding:1.5px 0;text-align:right}#tip .r>:first-child{display:block!important;margin-right:16px;text-align:left;overflow:hidden;text-overflow:ellipsis}#tip .r>:last-child{display:contents}#tip>b:first-child{display:inline-block;margin-bottom:3px}
+#tip .tpc{min-width:0;margin-left:12px;font-size:inherit;text-align:right}#tip .sep{margin-top:3px;padding-top:4px}#tip .sw{margin-right:6px;flex:none}
 </style>
 </head>
 <body>
@@ -414,7 +414,7 @@ function confirmBox(msg,ok,fn){modal('확인',`<p>${esc(msg)}</p>`,[['취소',nu
 const tip=$('#tip');
 const pct1=r=>(Math.round(r*1000)/10).toLocaleString('ko-KR')+'%';
 function tsw(c,ln){if(c==='var(--ink)')c='var(--bg)';return`<i class="sw${ln?' ln':''}" style="background:${c}"></i>`}
-function showTip(html,x,y){tip.innerHTML=html;tip.style.display='block';const w=tip.offsetWidth,h=tip.offsetHeight;let L=x+14,T=y+14;if(L+w>innerWidth-8)L=x-w-14;if(T+h>innerHeight-8)T=y-h-14;tip.style.left=Math.max(8,L)+'px';tip.style.top=Math.max(8,T)+'px'}
+function showTip(html,x,y){tip.innerHTML=html;tip.style.display=html.includes('class="r')?'grid':'block';const w=tip.offsetWidth,h=tip.offsetHeight;let L=x+14,T=y+14;if(L+w>innerWidth-8)L=x-w-14;if(T+h>innerHeight-8)T=y-h-14;tip.style.left=Math.max(8,L)+'px';tip.style.top=Math.max(8,T)+'px'}
 function hideTip(){tip.style.display='none'}
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.fig,[data-tip]')){S.tipOn=null;hideTip()}});
 document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t)showTip(t.getAttribute('data-tip'),e.clientX,e.clientY);else if(!e.target.closest('.fig'))hideTip()});
@@ -588,7 +588,7 @@ function drawAcc(s){const [T,which]=s.dataset.chart.split(':'),fig=s.parentEleme
   s.innerHTML=g+body+`<line class="xh" x1="0" x2="0" y1="${TP}" y2="${H-B}" stroke="var(--sub)" stroke-dasharray="3 3" style="display:none"/><rect x="${L}" y="${TP}" width="${W-L-R}" height="${H-TP-B}" fill="transparent" class="hit"/>`;
   const hit=s.querySelector('.hit'),xh=s.querySelector('.xh');
   hit.onpointerdown=hit.onpointermove=e=>{S.tipOn=hit;const r=s.getBoundingClientRect();const i=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r.left-L)/bw)));xh.setAttribute('x1',x(i));xh.setAttribute('x2',x(i));xh.style.display='';const o=D[i];const pv=i>0?D[i-1].tot:null;
-    showTip(`<b>${mLabel(ms[i])}</b>`+(o.tot!=null?(tot?'':list.map((a,j)=>`<div class="r"><span>${tsw(ACOL[j%8],V==='line')}${esc(a.name||'(이름 없음)')}</span><span>${o.vals[j]!=null?won(o.vals[j])+(o.tot?`<em class="tpc">${pct1(o.vals[j]/o.tot)}</em>`:''):'–'}</span></div>`).join(''))+`<div class="r"><b>${tot?tsw('var(--ink)',V==='line'):''}${nm} 전체</b><b>${won(o.tot)}</b></div>`+(tot&&pv!=null?`<div class="r"><span>전월 대비</span><span>${sgn(o.tot-pv)}</span></div>`:''):'<div>미입력</div>'),e.clientX,e.clientY)};
+    showTip(`<b>${mLabel(ms[i])}</b>`+(o.tot!=null?(tot?'':list.map((a,j)=>`<div class="r"><span>${tsw(ACOL[j%8],V==='line')}${esc(a.name||'(이름 없음)')}</span><span>${o.vals[j]!=null?won(o.vals[j])+(o.tot?`<em class="tpc">${(o.vals[j]/o.tot*100).toFixed(1)}%</em>`:''):'–'}</span></div>`).join(''))+`<div class="r"><b>${tot?tsw('var(--ink)',V==='line'):''}${nm} 전체</b><b>${won(o.tot)}</b></div>`+(tot&&pv!=null?`<div class="r"><span>전월 대비</span><span>${sgn(o.tot-pv)}</span></div>`:''):'<div>미입력</div>'),e.clientX,e.clientY)};
   hit.onpointerleave=e=>{if(e.pointerType!=='mouse')return;xh.style.display='none';if(S.tipOn===hit)hideTip()}}
 function allocParts(A){return[['fixed',CATN.fixed,A.c.fixed],['living',CATN.living,A.c.living],['allow',CATN.allow,A.c.allow],['save',CATN.save,A.c.save],['loan','대출 상환',A.loan],['rest','미배분/잉여',Math.max(0,A.rest)]]}
 function arcPath(cx,cy,r0,r1,a0,a1){const p=(r,a)=>[cx+r*Math.sin(a),cy-r*Math.cos(a)];const lg=a1-a0>Math.PI?1:0;const [x0,y0]=p(r1,a0),[x1,y1]=p(r1,a1),[x2,y2]=p(r0,a1),[x3,y3]=p(r0,a0);return`M${x0},${y0}A${r1},${r1} 0 ${lg} 1 ${x1},${y1}L${x2},${y2}A${r0},${r0} 0 ${lg} 0 ${x3},${y3}Z`}
@@ -626,7 +626,7 @@ function drawAssets(){const s=$('#aSvg'),fig=$('#aFig');if(!s)return;const W=s.c
   s.innerHTML=g+body+`<line id="xh" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="var(--sub)" stroke-width="1" stroke-dasharray="3 3" style="display:none"/><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent" id="hit"/>`;
   const hit=s.querySelector('#hit'),xh=s.querySelector('#xh');
   hit.onpointerdown=hit.onpointermove=e=>{S.tipOn=hit;const r=s.getBoundingClientRect();const i=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r.left-L)/bw)));xh.setAttribute('x1',x(i));xh.setAttribute('x2',x(i));xh.style.display='';const s2=D[i];
-    showTip(`<b>${mLabel(ms[i])}</b>`+(s2?SER.map(([k,nm,c])=>`<div class="r"><span>${tsw(c,S.assetView==='line')}${nm}</span><span>${won(s2[k])}<em class="tpc">${s2.asset?pct1(s2[k]/s2.asset):''}</em></span></div>`).join('')+`<div class="r sep"><span>전체 자산</span><span>${won(s2.asset)}<em class="tpc">100%</em></span></div>`+`<div class="r"><b>${tsw('var(--ink)',true)}순자산</b><b>${won(s2.net)}</b></div>`:'<div>미입력</div>'),e.clientX,e.clientY)};
+    showTip(`<b>${mLabel(ms[i])}</b>`+(s2?SER.map(([k,nm,c])=>`<div class="r"><span>${tsw(c,S.assetView==='line')}${nm}</span><span>${won(s2[k])}<em class="tpc">${s2.asset?(s2[k]/s2.asset*100).toFixed(1)+'%':''}</em></span></div>`).join('')+`<div class="r sep"><span>전체 자산</span><span>${won(s2.asset)}<em class="tpc">100.0%</em></span></div>`+`<div class="r"><b>${tsw('var(--ink)',true)}순자산</b><b>${won(s2.net)}</b></div>`:'<div>미입력</div>'),e.clientX,e.clientY)};
   hit.onpointerleave=e=>{if(e.pointerType!=='mouse')return;xh.style.display='none';if(S.tipOn===hit)hideTip()}}
 
 /* ---------- MONTH INPUT ---------- */
