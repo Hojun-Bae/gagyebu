@@ -167,6 +167,7 @@ div.row{cursor:default;grid-template-columns:44px minmax(0,1fr) auto}.rows .row.
 details.pc{padding:0}details.pc summary{list-style:none;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;cursor:pointer}details.pc summary::-webkit-details-marker{display:none}
 details.pc summary b{font-size:17px}details.pc summary .vl{text-align:right;font-weight:800;font-size:17px;white-space:nowrap}details.pc summary small{display:block;font-size:13px;font-weight:600}details.pc summary .ch{width:8px;height:8px;border:solid light-dark(#b4bbc4,#5b646e);border-width:0 2px 2px 0;transform:rotate(45deg)}details.pc[open] summary .ch{transform:rotate(225deg)}details.pc .in{padding:0 20px 16px}
 .t.asc tr.fold{padding:4px 18px}.t.asc tr.fold td{display:none}.t.asc tr td.fs{display:block;padding:0}.t.asc td.fs::before{content:none}
+.det .card>.hint{display:none}.ln+.ln{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.ln .row.p .vl{font-size:15px;font-weight:700}.acts2{display:flex;gap:10px}
 @media(max-width:700px){
 body{background:var(--pbg);padding-bottom:calc(84px + env(safe-area-inset-bottom));word-break:keep-all;-webkit-tap-highlight-color:transparent}
 .band{padding:8px 14px 16px}button{touch-action:manipulation}
@@ -254,6 +255,9 @@ details.pc summary{padding:22px 28px}details.pc .in{padding:0 28px 22px}details.
 /* chart tooltip: small, fixed columns */
 #tip{font-size:12.5px;line-height:1.35;padding:9px 11px;border-radius:11px;max-width:min(340px,92vw);box-shadow:0 4px 16px rgba(0,0,0,.2)}#tip{grid-template-columns:fit-content(136px) auto auto;font-variant-numeric:tabular-nums}#tip>*{grid-column:1/-1}#tip .r{display:grid;grid-template-columns:subgrid;gap:0;align-items:center;padding:1.5px 0;text-align:right}#tip .r>:first-child{display:block!important;margin-right:16px;text-align:left;overflow:hidden;text-overflow:ellipsis}#tip .r>:last-child{display:contents}#tip>b:first-child{display:inline-block;margin-bottom:3px}
 #tip .tpc{min-width:0;margin-left:12px;font-size:inherit;text-align:right}#tip .sep{margin-top:3px;padding-top:4px}#tip .sw{margin-right:6px;flex:none}
+
+@media(max-width:700px){.acts2 .btn{flex:1}.acts2 .btn.ghost{background:var(--card)}.ln .row.p{min-height:40px}}
+@media(min-width:701px){.bk{min-height:42px;margin-bottom:12px;background:var(--card)!important}.dg>.acts2{justify-content:flex-start}.dg>.acts2 .btn{padding-inline:26px}.dg>.acts2 .btn.ghost{background:var(--card)}}
 </style>
 </head>
 <body>
@@ -441,8 +445,8 @@ function phoneDash(main,F){const M=S.cur,sec=main.querySelector('section'),A=agg
   const old=[...sec.querySelectorAll(':scope>.card')].find(c=>c.querySelector('h2').textContent==='자산·부채 현황');if(old)old.remove();
   let h;if(L){const [B,n]=L,pv=lastSnapBefore(B),o=pv&&pv[1],d=o?Math.round(n.net-o.net):null;
     h=`<div class="pc net"><div class="k">순자산${B!==M?` · ${mShort(B)} 말 기준`:''}</div><div class="big">${won(n.net)}</div>${d!=null?`<p>${mShort(pv[0])}보다 <span class="${d<0?'dn':'up'}">${d===0?'변동 없음':manwon(Math.abs(d))+(d>0?' 늘었어요':' 줄었어요')}</span></p>`:'<p>첫 기록이에요</p>'}
-     <div class="rows halves"><div><div class="gt"><span>자산</span><b>${won(n.asset)}</b></div>${ATYPES.filter(([k])=>S.settings.accounts.some(a=>a.type===k)).map(([k,nm])=>pRow(k,TC[k],nm,'',won(n[k])+pDelta(n[k],o?o[k]:null),'',0,n.asset?`전체 자산의 ${pct1(n[k]/n.asset)}`:'')).join('')}</div>
-     <div><div class="gt"><span>부채</span><b>${won(n.debt)}</b></div>${S.settings.loans.map(l=>{const r=loanBalAt(B,l);if(!r)return'';const q=pv?loanBalAt(pv[0],l):null;return pRow('debt','var(--s4)',l.name||'(이름 없음)','',won(r.v)+pDelta(r.v,q?q.v:null,true),'',0,n.debt?`전체 부채의 ${pct1(r.v/n.debt)}`:'')}).join('')||'<p style="padding:10px 0">등록된 대출이 없어요</p>'}</div></div></div>`}
+     <div class="rows halves"><div><div class="gt"><span>자산</span><b>${won(n.asset)}</b></div>${ATYPES.filter(([k])=>S.settings.accounts.some(a=>a.type===k)).map(([k,nm])=>pRow(k,TC[k],nm,'',won(n[k])+pDelta(n[k],o?o[k]:null),'#assets-'+k,0,n.asset?`전체 자산의 ${pct1(n[k]/n.asset)}`:'')).join('')}</div>
+     <div><div class="gt"><span>부채</span><b>${won(n.debt)}</b></div>${S.settings.loans.map(l=>{const r=loanBalAt(B,l);if(!r)return'';const q=pv?loanBalAt(pv[0],l):null;return pRow('debt','var(--s4)',l.name||'(이름 없음)','',won(r.v)+pDelta(r.v,q?q.v:null,true),'#assets-debt',0,n.debt?`전체 부채의 ${pct1(r.v/n.debt)}`:'')}).join('')||'<p style="padding:10px 0">등록된 대출이 없어요</p>'}</div></div></div>`}
   else h=`<div class="pc net"><div class="k">순자산</div><h2 style="margin:6px 0 14px">월말 잔액을 넣으면 볼 수 있어요</h2><a class="btn" style="display:grid;place-items:center;text-decoration:none" href="#input-bal">잔액 입력하기</a></div>`;
   h+=`<div class="pc mon"><div class="k">${mShort(M)}에 쓴 돈</div><div class="big">${won(A.spend)}</div><p>${A.income?`수입의 ${pct1(A.spend/A.income)}예요`:'아직 수입을 입력하지 않았어요'}</p><div class="rows">
     ${[...(MOB?[]:CATS.map(([k,nm])=>[nm,won(A.c[k])])),['수입',won(A.income),1],['대출 상환',won(A.loan)],[A.rest<0?'모자란 돈':'남은 돈',won(Math.abs(A.rest))]].map(([a,b,l],i,z)=>`<div class="row p ${l?'gl':''}"><span class="nm" style="font-weight:500">${a}</span><span class="vl ${i===z.length-1&&A.rest<0?'dn':''}">${b}</span></div>`).join('')}</div></div>`;
@@ -482,12 +486,32 @@ function phoneTables(main){for(const t of main.querySelectorAll('table.m')){if(!
     const own=o.owner?oname(o.owner):'',sub=k==='acc'?`${ATN[o.type]} · ${own}`:k==='card'?(o.kind==='credit'?`신용카드 · ${own} · ${o.payDay}일 결제`:`체크카드 · ${own}`):[LMN[o.method],num(o.rate)?`연 ${o.rate}%`:'',o.end?`${o.end} 만기`:''].filter(Boolean).join(' · ');
     const ic=k==='acc'?[o.type,TC[o.type]]:k==='card'?['card','var(--s2)']:['debt','var(--s4)'];r.classList.add('fold');r.insertAdjacentHTML('afterbegin',`<td class="fs"><button class="row" data-act="fold" data-id="${esc(id)}">${pIcon(ic[0],ic[1])}<span class="nm">${esc(o.name)||'이름 없음'}<small>${esc(sub)}</small></span><span class="vl soft">수정</span><i class="ch"></i></button></td>`)}}}
 
+/* one asset type (or all loans) in detail */
+const isDet=k=>k==='debt'||ATYPES.some(a=>a[0]===k);ATN.debt='부채';
+const itemsOf=T=>T==='debt'?S.settings.loans:S.settings.accounts.filter(a=>a.type===T);
+const itemAt=(T,M,a)=>T==='debt'?loanBalAt(M,a):balAt(M,a);
+function detailHTML(T){const M=S.cur,nm=ATN[T],debt=T==='debt',L=lastSnap(M),list=itemsOf(T),back=MOB?'':'<button class="btn ghost bk" data-act="back">‹ 돌아가기</button>';
+  const link=(h,t,g)=>`<a class="btn ${g?'ghost':''}" style="display:inline-grid;place-items:center;text-decoration:none" href="${h}">${t}</a>`;
+  if(!L||!list.length)return`<section class="band">${back}<div class="pc"><h2>${nm} 기록이 아직 없어요</h2><p style="margin:6px 0 16px">${list.length?'월말 잔액을 넣으면 여기에 모여요.':debt?'설정에서 대출을 추가하세요.':`설정에서 종류가 "${nm}"인 계좌를 추가하세요.`}</p>${list.length?link('#input-bal','잔액 입력하기'):link(debt?'#setup-loan':'#setup-acc','설정으로 가기')}</div></section>`;
+  const [B,n]=L,pv=lastSnapBefore(B),P=pv&&pv[0],tot=n[T],old=pv?pv[1][T]:null,d=old!=null?Math.round(tot-old):null,base=debt?n.asset:n.asset;
+  const col=i=>ACOL[i%8],pays=(S.months[B]||{}).loanPays||{};
+  const items=list.map((a,i)=>{const r=itemAt(T,B,a),q=P?itemAt(T,P,a):null;
+    if(!debt)return pRow(T,col(i),a.name||'(이름 없음)',[oname(a.owner),r&&tot?pct1(r.v/tot):'',r&&!r.own?'지난 시세':''].filter(Boolean).join(' · '),r?won(r.v)+pDelta(r.v,q?q.v:null):'<span class="todo">미입력</span>');
+    const v=pays[a.id]||{},ge=graceEnd(a),paid=r&&num(a.start)>r.v?num(a.start)-r.v:0,ml=monthsLeft(B,a.end)-1;
+    const facts=[['상환 방식',LMN[a.method]||''],['금리',num(a.rate)?`연 ${a.rate}%`:''],['만기',a.end?`${mLabel(a.end)}${ml>0?` (${ml>=12?Math.floor(ml/12)+'년 ':''}${ml%12?ml%12+'개월 ':''}남음)`:''}`:''],['거치 기간',ge?(B<=ge?`${mLabel(ge)}까지`:'끝났어요'):''],[`${mShort(B)} 상환`,num(v.principal)||num(v.interest)?`${won(num(v.principal)+num(v.interest))}<small>원금 ${won(num(v.principal))} · 이자 ${won(num(v.interest))}</small>`:'<small>입력 안 함</small>'],['지금까지 갚은 원금',paid?`${won(paid)}<small>시작 잔액의 ${pct1(paid/num(a.start))}</small>`:'']].filter(f=>f[1]);
+    return`<div class="ln">${pRow('debt',col(i),a.name||'(이름 없음)',r&&tot?`전체 부채의 ${pct1(r.v/tot)}`:'',r?won(r.v)+pDelta(r.v,q?q.v:null,true):'<span class="todo">미입력</span>')}${facts.map(([k,x])=>`<div class="row p"><span class="nm" style="font-weight:500">${k}</span><span class="vl">${x}</span></div>`).join('')}</div>`}).join('');
+  const ks=Object.keys(S.months).filter(k=>k<=B&&snap(k)).sort().reverse().slice(0,12);
+  const hist=ks.map(k=>{const p=lastSnapBefore(k),v=snap(k)[T];return`<div class="row p"><span class="nm" style="font-weight:600">${mLabel(k)}</span><span class="vl">${won(v)}${pDelta(v,p?p[1][T]:null,debt)}</span></div>`}).join('');
+  return`<section class="band det">${back}<div class="dg"><div class="pc net"><div class="k">${nm} · ${mShort(B)} 말 기준</div><div class="big">${won(tot)}</div><p>${d!=null?`${mShort(P)}보다 <span class="${d===0?'':(d>0)!==debt?'up':'dn'}">${d===0?'변동 없어요':manwon(Math.abs(d))+(d>0?' 늘었어요':' 줄었어요')}</span> · `:''}${n.asset?`전체 자산${debt?' 대비 ':'의 '}${pct1(tot/n.asset)}`:''}</p><div class="rows">${items}</div></div>
+   <div class="pc mon"><h2>월별 기록</h2><div class="rows">${hist}</div></div>${accCardHTML(M,T).replace('class="card"','class="card wide"').replace(/<h2>[^<]*<\/h2>/,'<h2>추이</h2>')}
+   <div class="wide acts2">${link('#input-bal','잔액 입력하기')}${link(debt?'#setup-loan':'#setup-acc',debt?'대출 정보 수정':'계좌 정보 수정',1)}</div></div></section>`}
+
 function phoneAssets(){const st=S.settings,ks=Object.keys(S.months).filter(k=>snap(k)).sort().reverse();if(!ks.length)return`<section class="band"><div class="pc"><h2>아직 자산 기록이 없어요</h2><p style="margin:6px 0 16px">월말 잔액을 넣으면 달마다 쌓여요.</p><a class="btn" style="display:grid;place-items:center;text-decoration:none" href="#input-bal">잔액 입력하기</a></div></section>`;
   return`<section class="band">${MOB?'':`<details class="pc" ${S.cmp?'open':''}><summary data-act="cmp"><b>모든 달을 표로 비교</b><span></span><i class="ch"></i></summary><div class="in">${(()=>{const x=document.createElement('div');x.innerHTML=renderAssets();return[...x.querySelectorAll('.sec')].map(q=>q.innerHTML).join('<div style="height:20px"></div>')})()}</div></details>`}${ks.map((M,i)=>{const n=snap(M),pv=lastSnapBefore(M),d=S.months[M];const pay=st.loans.map(l=>[l,(d.loanPays||{})[l.id]||{}]).filter(([,v])=>num(v.principal)||num(v.interest));
-    return`<details class="pc" ${i===0?'open':''}><summary><b>${mLabel(M)}</b><span class="vl">${won(n.net)}${pDelta(n.net,pv?pv[1].net:null)}</span><i class="ch"></i></summary><div class="in halves"><div><div class="gt" style="margin-top:0"><span>자산</span><b>${won(n.asset)}</b></div>${st.accounts.map(a=>{const r=balAt(M,a);return pRow(a.type,TC[a.type],a.name,`${ATN[a.type]} · ${oname(a.owner)}${r&&!r.own?' · 지난 시세':''}`,r?won(r.v):'<span style="color:var(--sub)">미입력</span>')}).join('')}</div>
-    <div><div class="gt" ${MOB?'':'style="margin-top:0"'}><span>부채</span><b>${won(n.debt)}</b></div>${st.loans.map(l=>{const r=loanBalAt(M,l);return r?pRow('debt','var(--s4)',l.name,r.own?'':'자동 계산',won(r.v)):''}).join('')}${pay.length?`<div class="gt"><span>대출 상환</span></div>${pay.map(([l,v])=>`<div class="row p"><span class="nm" style="font-weight:500">${esc(l.name)}</span><span class="vl">${won(num(v.principal)+num(v.interest))}<small>원금 ${manwon(num(v.principal))} · 이자 ${manwon(num(v.interest))}</small></span></div>`).join('')}`:''}</div></div></details>`}).join('')}</section>`}
+    return`<details class="pc" ${i===0?'open':''}><summary><b>${mLabel(M)}</b><span class="vl">${won(n.net)}${pDelta(n.net,pv?pv[1].net:null)}</span><i class="ch"></i></summary><div class="in halves"><div><div class="gt" style="margin-top:0"><span>자산</span><b>${won(n.asset)}</b></div>${st.accounts.map(a=>{const r=balAt(M,a);return pRow(a.type,TC[a.type],a.name,`${ATN[a.type]} · ${oname(a.owner)}${r&&!r.own?' · 지난 시세':''}`,r?won(r.v):'<span style="color:var(--sub)">미입력</span>','#assets-'+a.type)}).join('')}</div>
+    <div><div class="gt" ${MOB?'':'style="margin-top:0"'}><span>부채</span><b>${won(n.debt)}</b></div>${st.loans.map(l=>{const r=loanBalAt(M,l);return r?pRow('debt','var(--s4)',l.name,r.own?'':'자동 계산',won(r.v),'#assets-debt'):''}).join('')}${pay.length?`<div class="gt"><span>대출 상환</span></div>${pay.map(([l,v])=>`<div class="row p"><span class="nm" style="font-weight:500">${esc(l.name)}</span><span class="vl">${won(num(v.principal)+num(v.interest))}<small>원금 ${manwon(num(v.principal))} · 이자 ${manwon(num(v.interest))}</small></span></div>`).join('')}`:''}</div></div></details>`}).join('')}</section>`}
 
-function phoneFrame(){const on=MOB&&!!S.sub;document.body.classList.toggle('insub',on);document.body.dataset.tab=S.tab;const h=$('#subh');h.className=on?'on':'';h.innerHTML=on?`<button data-act="back" aria-label="뒤로">‹</button><b>${S.tab==='input'&&S.sub!=='bal'?mShort(S.cur)+' ':''}${esc(S.sub==='loan'?(S.tab==='input'?'대출 상환':'대출'):CATN[S.sub]||SUBT[S.sub]||'')}</b>`:''}
+function phoneFrame(){const on=MOB&&!!S.sub;document.body.classList.toggle('insub',on);document.body.dataset.tab=S.tab;const h=$('#subh');h.className=on?'on':'';h.innerHTML=on?`<button data-act="back" aria-label="뒤로">‹</button><b>${S.tab==='input'&&S.sub!=='bal'?mShort(S.cur)+' ':''}${esc(S.sub==='loan'?(S.tab==='input'?'대출 상환':'대출'):(S.tab==='assets'?ATN[S.sub]:'')||CATN[S.sub]||SUBT[S.sub]||'')}</b>`:''}
 
 function renderSheet(){const el=$('#sheet');const d=S.months[S.cur];const r=S.edit&&d&&(d.expenses||[]).find(x=>x.id===S.edit);if(!MOB||S.tab!=='input'||!r){S.edit=null;el.className='';el.innerHTML='';document.body.style.overflow='';return}
   const M=S.cur,id=esc(r.id),f=k=>`data-f="exp.${id}.${k}"`,man=!!(r.payManual&&r.payDate),pay=effPay(r,M),old=el.querySelector('.bd'),top=old?old.scrollTop:0;
@@ -557,21 +581,21 @@ function statHTML(M,F){const L=lastSnap(M);if(!L)return`<div class="card"><h2>�
    <div class="grid2" style="gap:14px 32px"><div><div class="sth"><span>자산</span><b>${won(n.asset)}</b>${df(n.asset,o?o.asset:null)}</div><ul>${as}</ul></div>
    <div><div class="sth"><span>부채</span><b>${won(n.debt)}</b>${df(n.debt,o?o.debt:null,true)}</div>${ds?`<ul>${ds}</ul>`:'<p class="hint">등록된 대출이 없어요.</p>'}<div class="sth net"><span>순자산</span><b>${won(n.net)}</b>${df(n.net,o?o.net:null)}</div></div></div>
    <div class="tiles">${tiles.map(([a,b,c])=>`<div><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join('')}</div></div>`}
-function accTotal(M,type){let t=0,any=false;for(const a of S.settings.accounts)if(a.type===type){const r=balAt(M,a);if(r){any=true;t+=r.v}}return any?t:null}
-function accCardHTML(M,T){const nm=ATN[T],list=S.settings.accounts.filter(a=>a.type===T),V=S.accViews[T]||'line';const cur=accTotal(M,T),prev=accTotal(addMon(M,-1),T);
+function accTotal(M,type){let t=0,any=false;for(const a of itemsOf(type)){{const r=itemAt(type,M,a);if(r){any=true;t+=r.v}}}return any?t:null}
+function accCardHTML(M,T){const nm=ATN[T],list=itemsOf(T),V=S.accViews[T]||'line';const cur=accTotal(M,T),prev=accTotal(addMon(M,-1),T);
   const head=cur!=null?`<p class="hint" style="margin:0 0 6px">${mShort(M)} ${nm} 전체 <b style="color:var(--ink);font-size:17px">${won(cur)}</b>${prev!=null?` · 전월 대비 ${sgn(cur-prev)}`:''}</p>`:'';
   return`<div class="card"><div class="chead"><h2>${nm}</h2><div class="ops">
    <span class="seg">${[['line','꺾은선'],['bar','막대']].map(([k,n])=>`<button data-act="accView" data-t="${T}" data-v="${k}" aria-pressed="${V===k}">${n}</button>`).join('')}</span>
    <span class="seg">${[[6,'6개월'],[12,'1년'],['all','전체']].map(([k,n])=>`<button data-act="aRange" data-v="${k}" aria-pressed="${S.assetRange==k}">${n}</button>`).join('')}</span></div></div>
    ${head}${list.length?`<div class="grid2" style="gap:24px">
-    <div class="accol"><h3 style="margin-bottom:4px">계좌별</h3><div class="legend">${list.map((a,i)=>`<span><i class="sw ${V==='line'?'ln':''}" style="background:${ACOL[i%8]}"></i>${esc(a.name||'(이름 없음)')}</span>`).join('')}</div>
+    <div class="accol"><h3 style="margin-bottom:4px">${T==='debt'?'대출별':'계좌별'}</h3><div class="legend">${list.map((a,i)=>`<span><i class="sw ${V==='line'?'ln':''}" style="background:${ACOL[i%8]}"></i>${esc(a.name||'(이름 없음)')}</span>`).join('')}</div>
      <div class="fig" id="f-${T}-acc" ><svg data-chart="${T}:acc" role="img" aria-label="${nm} 계좌별 월별 추이"></svg></div></div>
     <div class="accol"><h3 style="margin-bottom:4px">${nm} 전체</h3><div class="legend"><span><i class="sw ${V==='line'?'ln':''}" style="background:var(--ink)"></i>${nm} 전체 합계</span></div>
      <div class="fig" id="f-${T}-tot" ><svg data-chart="${T}:tot" role="img" aria-label="${nm} 전체 월별 추이"></svg></div></div></div>`
    :`<div class="empty" style="min-height:120px">설정 탭에서 종류가 "${nm}"인 계좌를 추가하면 그래프가 그려져요.</div>`}</div>`}
 function drawAcc(s){const [T,which]=s.dataset.chart.split(':'),fig=s.parentElement;const W=s.clientWidth,H=s.clientHeight;if(!W)return;const nm=ATN[T],V=S.accViews[T]||'line';
-  const list=S.settings.accounts.filter(a=>a.type===T);const ms=assetMonths();const old=fig.querySelector('.empty');if(old)old.remove();
-  const D=ms.map(m=>{const vals=list.map(a=>{const r=balAt(m,a);return r?r.v:null});return{vals,tot:vals.some(v=>v!=null)?vals.reduce((x,v)=>x+(v||0),0):null}});
+  const list=itemsOf(T);const ms=assetMonths();const old=fig.querySelector('.empty');if(old)old.remove();
+  const D=ms.map(m=>{const vals=list.map(a=>{const r=itemAt(T,m,a);return r?r.v:null});return{vals,tot:vals.some(v=>v!=null)?vals.reduce((x,v)=>x+(v||0),0):null}});
   if(!D.some(d=>d.tot!=null)){s.innerHTML='';const e=document.createElement('div');e.className='empty';e.textContent=`월 입력 탭의 "월말 잔액"에 ${nm} 계좌 값을 입력하면 그려져요.`;fig.appendChild(e);return}
   const tot=which==='tot';const all=[0];for(const d of D){if(tot){if(d.tot!=null)all.push(d.tot)}else for(const v of d.vals)if(v!=null)all.push(v)}
   if(!tot&&V==='bar')for(const d of D)if(d.tot!=null)all.push(d.tot);
@@ -751,12 +775,12 @@ function importJSON(file){const rd=new FileReader();rd.onload=()=>{let o;try{o=J
 /* ---------- render ---------- */
 function render(){needRender=false;hideTip();if(!S.ready)return;while(ros.length)ros.pop().disconnect();renderHeader();const F=flows();const main=$('#main');
   const a=document.activeElement,fk=a&&a.dataset&&a.dataset.f,sel=a&&a.selectionStart!=null&&a.type!=='date'&&a.type!=='month'?[a.selectionStart,a.selectionEnd]:null;
-  main.innerHTML=S.tab==='dash'?renderDash(F):S.tab==='input'?renderInput(F):S.tab==='assets'?phoneAssets():S.tab==='setup'?renderSetup():renderHistory();
-  if(S.tab==='dash'){const s=$('#aSvg');if(s)observe(s,drawAssets);for(const c of document.querySelectorAll('svg[data-chart]'))observe(c,()=>drawAcc(c))}
+  main.innerHTML=S.tab==='dash'?renderDash(F):S.tab==='input'?renderInput(F):S.tab==='assets'?(S.sub?detailHTML(S.sub):phoneAssets()):S.tab==='setup'?renderSetup():renderHistory();
+  if(S.tab==='dash'){const s=$('#aSvg');if(s)observe(s,drawAssets)}if(S.tab==='dash'||S.tab==='assets'){for(const c of document.querySelectorAll('svg[data-chart]'))observe(c,()=>drawAcc(c))}
   if(S.tab==='dash')phoneDash(main,F);if(S.tab==='input'||S.tab==='setup')phoneSub(main,F);phoneTables(main);phoneFrame();renderSheet();
   if(fk){const e=document.querySelector(`[data-f="${CSS.escape(fk)}"]`);if(e){e.focus();if(sel)try{e.setSelectionRange(sel[0],sel[1])}catch(_){}}}}
 function boot(){if(!S.cur)S.cur=ledgerOf(today());route();addEventListener('hashchange',()=>{S.nav=true;route()})}
-function route(){const [h,sub]=location.hash.slice(1).split('-');S.tab=TABS.some(t=>t[0]===h)?h:'dash';S.sub=SECK[S.tab]&&sub||null;S.open='';const same=!MOB&&S.tab===S.last;S.last=S.tab;render();if(!same)scrollTo(0,0)}
+function route(){const [h,sub]=location.hash.slice(1).split('-');S.tab=TABS.some(t=>t[0]===h)?h:'dash';S.sub=(SECK[S.tab]||S.tab==='assets'&&isDet(sub))&&sub||null;S.open='';const same=!MOB&&S.tab===S.last;S.last=S.tab;render();if(!same)scrollTo(0,0)}
 
 /* ---------- events ---------- */
 const NUMF=/^(inc|lp|bal|lbal)\.|\.amount$|\.inst$|^budget$|^s\.budget$|^sl\..*\.start$/;
