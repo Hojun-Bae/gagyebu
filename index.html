@@ -293,6 +293,12 @@ section:not(.det)>.dg>.mon .row.p .nm{display:block;font-size:14px;color:var(--s
 /* tiles: rows are split evenly in balance() and always fill the width */
 .halves>div,.hubs{--g:10px;display:flex!important;flex-wrap:wrap;gap:var(--g)!important}.halves>div>*{flex:0 0 100%}
 @media(max-width:700px){.halves>div{--g:7px}}
+/* donut and bar cards respond to the card's own width; labels never wrap */
+.card:has(.donutwrap),.card:has(.hb){container-type:inline-size}
+.ll li>span,.hb>span{white-space:nowrap}.ll li>span:first-child,.hb>span:first-child{overflow:hidden;text-overflow:ellipsis}
+.hb{grid-template-columns:8.5em minmax(0,1fr) auto}
+@container (max-width:560px){.donutwrap{grid-template-columns:minmax(0,1fr);gap:14px}.donutwrap .donut{width:100%;max-width:210px;margin:0 auto}
+.hb{grid-template-columns:minmax(0,1fr) auto!important;gap:5px 10px;padding:7px 0}.hb .v{grid-column:2!important;grid-row:1;text-align:right!important}.hb .tr{grid-column:1/-1;grid-row:2}}
 </style>
 </head>
 <body>
