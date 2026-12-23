@@ -979,11 +979,15 @@ function importJSON(file){const rd=new FileReader();rd.onload=()=>{let o;try{o=J
   confirmBox(`설정과 ${ms.length}개월 데이터를 이 파일 내용으로 덮어씁니다. 계속할까요?`,'덮어쓰기',()=>{S.settings=normSettings(o.settings);touch('hb/settings','백업 가져오기');for(const k of ms){S.months[k]=o.months[k];ensureMonth(k);touch(mp(k),'백업 가져오기')}render();toast('가져왔어요')})};rd.readAsText(file)}
 
 /* ---------- render ---------- */
+/* keep sideways scroll across redraws; show the chosen chip fully, with a peek of its neighbour */
+function keepX(L,sx){L.forEach((e,i)=>{if(sx[i]&&sx[i][0]===e.className)e.scrollLeft=sx[i][1];const b=e.matches('.chips2')&&e.querySelector('[aria-pressed="true"]');if(!b)return;
+  const r=b.getBoundingClientRect(),c=e.getBoundingClientRect(),pk=44;if(r.left<c.left+pk)e.scrollLeft-=c.left+pk-r.left;else if(r.right>c.right-pk)e.scrollLeft+=r.right-c.right+pk})}
 function render(){needRender=false;hideTip();if(!S.ready)return;while(ros.length)ros.pop().disconnect();renderHeader();const F=flows();const main=$('#main');
   const a=document.activeElement,fk=a&&a.dataset&&a.dataset.f,sel=a&&a.selectionStart!=null&&a.type!=='date'&&a.type!=='month'?[a.selectionStart,a.selectionEnd]:null;
+  const SX='.chips2,.scroll',sx=S.rt===S.tab+S.sub?[...main.querySelectorAll(SX)].map(e=>[e.className,e.scrollLeft]):[];S.rt=S.tab+S.sub;
   main.innerHTML=S.tab==='dash'?dashHTML(F):S.tab==='input'?renderInput(F):S.tab==='assets'?(S.sub?detailHTML(S.sub):phoneAssets()):S.tab==='setup'?renderSetup():renderHistory();
   if(S.tab==='dash'){const s=$('#aSvg');if(s)observe(s,drawAssets)}if(S.tab==='dash'||S.tab==='assets'){for(const c of document.querySelectorAll('svg[data-chart]'))observe(c,()=>drawAcc(c))}
-  if(S.tab==='input'||S.tab==='setup')phoneSub(main,F);phoneTables(main);balance(main);phoneFrame();renderSheet();
+  if(S.tab==='input'||S.tab==='setup')phoneSub(main,F);phoneTables(main);balance(main);phoneFrame();renderSheet();keepX([...main.querySelectorAll(SX)],sx);
   if(fk){const e=document.querySelector(`[data-f="${CSS.escape(fk)}"]`);if(e){e.focus();if(sel)try{e.setSelectionRange(sel[0],sel[1])}catch(_){}}}}
 function boot(){if(!S.cur)S.cur=ledgerOf(today());route();addEventListener('hashchange',()=>{S.nav=true;route()})}
 function route(){const [h,sub]=location.hash.slice(1).split('-');S.tab=TABS.some(t=>t[0]===h)?h:'dash';S.sub=(SECK[S.tab]||S.tab==='assets'&&isDet(sub))&&sub||null;S.open='';const same=!MOB&&S.tab===S.last;S.last=S.tab;render();if(!same)scrollTo(0,0)}
