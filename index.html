@@ -263,32 +263,32 @@ details.pc summary{padding:22px 28px}details.pc .in{padding:0 28px 22px}details.
 .pc,.card{padding:16px}.net .big,.mon .big{font-size:28px;margin:1px 0 2px}.pc p{font-size:14px}.pc.net>.rows.halves{margin-top:4px}
 .halves>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .halves .gt{grid-column:1/-1;border:0;margin:0!important;padding:9px 2px 0;font-size:14px}
-.halves a.row{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr);gap:1px 7px;align-content:start;min-height:0;padding:9px 11px;background:var(--fill);border-radius:13px}
-.halves a.row .ic{width:22px;height:22px}.halves a.row .ic svg{width:13px;height:13px;stroke-width:2.4}.halves a.row .ch{display:none}
-.halves a.row .nm{font-size:14px;font-weight:600}.halves a.row .nm small{display:none}.halves a.row .vl{grid-column:1/-1;text-align:left;font-size:16px;line-height:1.35}.halves a.row .vl small{font-size:12px;line-height:1.3}
-.halves a.row:active{filter:brightness(.96)}.halves .row.p,.halves>div>p{grid-column:1/-1}
+.halves .row:not(.p){position:relative;display:grid;grid-template-columns:22px minmax(0,1fr);gap:1px 7px;align-content:start;min-height:0;padding:9px 11px;background:var(--fill);border-radius:13px}
+.halves .row:not(.p) .ic{width:22px;height:22px}.halves .row:not(.p) .ic svg{width:13px;height:13px;stroke-width:2.4}.halves .row:not(.p) .ch{display:none}
+.halves .row:not(.p) .nm{font-size:14px;font-weight:600}.halves .row:not(.p) .nm small{display:none}.halves .row:not(.p) .vl{grid-column:1/-1;text-align:left;font-size:16px;line-height:1.35}.halves .row:not(.p) .vl small{font-size:12px;line-height:1.3}
+.halves .row:not(.p):active{filter:brightness(.96)}.halves .row.p,.halves>div>p{grid-column:1/-1}
 section:not(.det)>.mon .rows,.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
 section:not(.det)>.mon .row.p,.trio div{display:block;min-height:0;padding:9px 8px;background:var(--fill);border-radius:13px}
 section:not(.det)>.mon .row.p .nm,.trio span{display:block;font-size:13px;color:var(--sub)}section:not(.det)>.mon .row.p .vl,.trio b{display:block;text-align:left;font-size:clamp(11.5px,3.45vw,14.5px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
 details.pc{padding:0}details.pc summary{padding:14px 16px}details.pc .in{padding:0 16px 14px}
-details .halves a.row .nm small{display:block;font-size:12px;line-height:1.3}
+details .halves .row:not(.p) .nm small{display:block;font-size:12px;line-height:1.3}
 .card .big{font-size:28px}.meter{margin:8px 0 4px}
 }
 /* desktop: the same tiles, more per row */
 @media(min-width:701px){
 .halves{display:block}.halves>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}details .halves>div{grid-template-columns:repeat(4,minmax(0,1fr))}
 .halves .gt{grid-column:1/-1;border:0;margin:0!important;padding:14px 2px 0;font-size:15px}.halves .gt b{font-size:17px}
-.halves a.row,.net .halves a.row{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 9px;align-content:start;min-height:0;padding:14px 16px;background:var(--fill);border-radius:16px;border:2px solid transparent}
-.halves a.row:hover{background:var(--fill);border-radius:16px;border-color:var(--axis)}
-.halves a.row .ic{width:30px;height:30px}.halves a.row .ic svg{width:17px;height:17px;stroke-width:2.2}.halves a.row .ch{display:none}
-.halves a.row .nm{font-size:15px;font-weight:600;align-self:center}.halves a.row .vl{grid-column:1/-1;text-align:left;font-size:20px;line-height:1.35}.halves a.row .vl small{font-size:13px}
+.halves .row:not(.p),.net .halves .row:not(.p){display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 9px;align-content:start;min-height:0;padding:14px 16px;background:var(--fill);border-radius:16px;border:2px solid transparent}
+.halves .row:not(.p):hover{background:var(--fill);border-radius:16px;border-color:var(--axis)}
+.halves .row:not(.p) .ic{width:30px;height:30px}.halves .row:not(.p) .ic svg{width:17px;height:17px;stroke-width:2.2}.halves .row:not(.p) .ch{display:none}
+.halves .row:not(.p) .nm{font-size:15px;font-weight:600;align-self:center}.halves .row:not(.p) .vl{grid-column:1/-1;text-align:left;font-size:20px;line-height:1.35}.halves .row:not(.p) .vl small{font-size:13px}
 .halves .row.p,.halves>div>p{grid-column:1/-1}
 section:not(.det)>.dg>.mon .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 section:not(.det)>.dg>.mon .row.p{display:block;min-height:0;padding:12px 14px;background:var(--fill);border:0;border-radius:16px}section:not(.det)>.dg>.mon .row.p:last-child{grid-column:1/-1}
 section:not(.det)>.dg>.mon .row.p .nm{display:block;font-size:14px;color:var(--sub)}section:not(.det)>.dg>.mon .row.p .vl{display:block;text-align:left;font-size:17px}
 .trio{gap:10px}.trio div{background:var(--fill);border-radius:16px;padding:12px 14px}.trio span{font-size:14px}
 }
-@media(min-width:701px) and (max-width:1150px){details .halves>div{grid-template-columns:repeat(3,minmax(0,1fr))}.halves a.row .vl{font-size:17px}}
+@media(min-width:701px) and (max-width:1150px){details .halves>div{grid-template-columns:repeat(3,minmax(0,1fr))}.halves .row:not(.p) .vl{font-size:17px}}
 @media(min-width:701px){section:not(.det)>.dg>.mon{display:flex;flex-direction:column}section:not(.det)>.dg>.mon .rows{flex:1;grid-auto-rows:1fr}section:not(.det)>.dg>.mon .row.p{display:grid;align-content:center;grid-template-columns:minmax(0,1fr)}}
 /* tiles: rows are split evenly in balance() and always fill the width */
 .halves>div,.hubs{--g:10px;display:flex!important;flex-wrap:wrap;gap:var(--g)!important}.halves>div>*{flex:0 0 100%}
@@ -299,6 +299,35 @@ section:not(.det)>.dg>.mon .row.p .nm{display:block;font-size:14px;color:var(--s
 .hb{grid-template-columns:8.5em minmax(0,1fr) auto}
 @container (max-width:560px){.donutwrap{grid-template-columns:minmax(0,1fr);gap:14px}.donutwrap .donut{width:100%;max-width:210px;margin:0 auto}
 .hb{grid-template-columns:minmax(0,1fr) auto!important;gap:5px 10px;padding:7px 0}.hb .v{grid-column:2!important;grid-row:1;text-align:right!important}.hb .tr{grid-column:1/-1;grid-row:2}}
+/* dashboard cards */
+.lk{display:inline-grid;place-items:center;text-decoration:none}.dash .chead{margin:0;min-height:38px;flex-wrap:nowrap}.dash .chead .k{white-space:nowrap}.dash .ops{display:flex;gap:8px}.dash .donut{max-width:190px;margin:6px auto 14px}
+.sbar{display:flex;gap:3px;height:22px;margin:14px 0 12px}.sbar i{min-width:4px;border-radius:4px}.sbar i:first-child{border-radius:11px 4px 4px 11px}.sbar i:last-child{border-radius:4px 11px 11px 4px}.sbar i:only-child{border-radius:11px}
+.flow .halves .vl .dn{color:var(--crit)}.flow .halves .vl small{color:var(--sub)}
+.dash .meter{height:22px;border-radius:11px;background:var(--fill);margin:14px 0 8px}.dash .meter>i{border-radius:11px;min-width:8px}
+.ends{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--sub);white-space:nowrap}.ends b{color:var(--ink)}
+.items{margin-top:14px;display:grid;gap:2px}.items a{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 0;text-decoration:none;color:inherit;font-size:15px}.items span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.items i{height:8px;border-radius:4px;background:color-mix(in srgb,var(--s2) 55%,transparent);width:var(--w)}.items b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl4{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.tl4>div{flex:1 1 calc(50% - 5px);background:var(--fill);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:baseline}
+.tl4 span{grid-column:1/-1;font-size:14px;font-weight:600}.tl4 b{font-size:20px;font-weight:800;white-space:nowrap}.tl4 em{font-style:normal;font-size:13px;font-weight:700;color:var(--sub);white-space:nowrap}.tl4 .up,.spk .up{color:var(--good)}.tl4 .dn,.spk .dn{color:var(--crit)}.tl4 small{grid-column:1/-1;font-size:13px;color:var(--sub)}
+.chips2{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:12px 0 4px}.chips2::-webkit-scrollbar{display:none}.chips2 button{flex:none;border:0;border-radius:19px;background:var(--fill);color:var(--sub);font-size:14px;font-weight:700;padding:0 15px;min-height:38px;cursor:pointer}.chips2 [aria-pressed=true]{background:var(--c);color:var(--card)}
+.trend .legend{margin:12px 0 4px}.trend .fig{min-height:280px}
+.types{display:flex;gap:16px;align-items:stretch}.spk{flex:1;margin:0;display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 12px;align-content:start;align-items:center;text-decoration:none;color:var(--ink)}.spk .nm{font-size:16px;font-weight:700}.spk .nm small{display:block;font-size:14px;font-weight:500;color:var(--sub)}.spk em{font-style:normal;font-weight:700}
+.spk .am{grid-column:1/-1;font-size:24px;font-weight:800;margin-top:8px;white-space:nowrap}.spk .sp{grid-column:1/-1;width:100%;height:64px;margin:6px 0}.spk .ac{grid-column:1/-1;display:grid}.spk .ac>span{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:5px 0;color:var(--sub);white-space:nowrap}.spk .ac>span>span{overflow:hidden;text-overflow:ellipsis}.spk .ac b{color:var(--ink);font-weight:700}
+@media(min-width:701px){.dg>.net{grid-column:span 7}.dg>.flow{grid-column:span 5}.dash .pc.spk:hover{box-shadow:0 0 0 2px var(--axis)}.dash .trend .big{font-size:34px}.flow .halves .row .vl{font-size:17px!important}.bud .big{font-size:34px}
+.flow .halves>div,.net .halves>div{--g:10px}.flow .halves .row{padding:11px 14px!important}}
+@media(min-width:701px) and (max-width:1000px){.dg>.net,.dg>.flow{grid-column:1/-1}.types{gap:10px}.spk .am{font-size:19px}}
+@media(max-width:700px){.dg{display:block}.lk{display:grid}.flow .halves .gt,.dash .meter{margin-top:10px}.dash .chead .seg button{padding:4px 11px;min-height:32px;font-size:13px}.dash .chead{min-height:34px}.dash .big{font-size:28px;margin:0}.sbar{height:18px;margin:11px 0 10px}
+.dash .trend .chead{flex-wrap:wrap}.dash .trend .ops{width:auto}.trend .fig{min-height:210px}.tl4{gap:7px}.tl4>div{flex-basis:calc(50% - 4px);padding:10px 11px;border-radius:13px;display:block}.tl4 b{display:block;font-size:16px}.tl4 em{font-size:12px;display:block}.tl4 small{display:none}
+.items a{padding:5px 0;font-size:14px;grid-template-columns:5.5em minmax(0,1fr) auto}.ends{font-size:13px}
+.types{display:block;background:var(--card);border-radius:20px;padding:6px 16px;margin-bottom:12px}.spk{background:none;border-radius:0;padding:11px 0;grid-template-columns:36px minmax(76px,1fr) minmax(40px,84px) auto;gap:0 10px}.spk+.spk{border-top:1px solid var(--line)}.spk .ic{width:36px;height:36px}.spk .ic svg{width:19px;height:19px}.spk .nm{grid-column:2;font-size:15px}.spk .nm small{font-size:12px;white-space:nowrap}.spk .sp{grid-column:3;grid-row:1;height:34px;margin:0}.spk .am{grid-column:4;grid-row:1;font-size:15px;margin:0}.spk .ac{display:none}}
+
+.spk u{text-decoration:none}.types .th{display:none}
+@media(min-width:701px){.flow,.ind{display:flex;flex-direction:column}.flow .halves{flex:1;display:flex!important}.flow .halves>div{flex:1}.flow .halves .row:not(.p),.tl4>div{align-content:center!important}.tl4{flex:1}}
+@media(max-width:700px){.spk u{display:none}.types .th{display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:var(--sub);padding:10px 0 4px}.types .th span{font-size:13px;font-weight:500}.spk .nm small{font-size:13px}
+.trend{display:flex;flex-direction:column}.trend .chead{display:contents}.trend .ops{order:9;justify-content:space-between;margin-top:10px}.trend .chips2{margin:10px -16px 4px;padding:0 16px}}
+.seg button[aria-pressed=true]{background:light-dark(#fff,#465260)!important}
+@media(min-width:701px) and (max-width:1200px){.tl4>div{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:701px) and (max-width:880px){.brand h1{display:none}.tabs{gap:0}.tabs a{padding:9px 7px;font-size:14px}}
+@media(max-width:374px){.spk{grid-template-columns:36px minmax(76px,1fr) minmax(30px,58px) auto;gap:0 8px}}
 </style>
 </head>
 <body>
@@ -360,7 +389,7 @@ const mLabel=M=>`${pm(M)[0]}년 ${pm(M)[1]}월`;
 const mShort=M=>`${pm(M)[1]}월`;
 const mAxis=M=>pm(M)[1]===1?`${String(pm(M)[0]).slice(2)}.1`:String(pm(M)[1]);
 const dShort=D=>D?`${+D.slice(5,7)}/${+D.slice(8,10)}`:'';
-function fmtAxis(n){const a=Math.abs(n);if(a>=1e8)return (n/1e8).toFixed(a>=1e9?0:1).replace(/\.0$/,'')+'억';if(a>=1e4)return Math.round(n/1e4).toLocaleString('ko-KR')+'만';return String(Math.round(n))}
+function fmtAxis(n,st){const a=Math.abs(n);if(a>=1e8){const d=st?Math.max(0,-Math.floor(Math.log10(st/1e8)+1e-9)):a>=1e9?0:1;if(d<=2)return +(n/1e8).toFixed(d)+'억'}if(a>=1e4&&!(st&&st<1e4))return Math.round(n/1e4).toLocaleString('ko-KR')+'만';return Math.round(n).toLocaleString('ko-KR')}
 function manwon(n){const a=Math.abs(n),s=n<0?'−':'';if(a>=1e8){const e=Math.floor(a/1e8),r=Math.round((a%1e8)/1e4);return s+e+'억'+(r?' '+r.toLocaleString('ko-KR')+'만':'')+'원'}if(a>=1e4)return s+Math.round(a/1e4).toLocaleString('ko-KR')+'만원';return s+Math.round(a)+'원'}
 function lsGet(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -370,8 +399,8 @@ function defSettings(){return{users:[{name:'사용자1'},{name:'사용자2'}],st
 function defMonth(){return{incomes:{u1:{base:'',extra:'',bonus:''},u2:{base:'',extra:'',bonus:''}},expenses:[],loanPays:{},balances:{},loanBal:{},transfers:[],budget:''}}
 const prefs=lsGet('gagyebu-prefs',{});
 const S={settings:defSettings(),months:{},logs:[],cur:null,user:prefs.user||'u1',ready:false,mode:'loading',tab:'dash',
-  assetView:prefs.assetView||'line',assetRange:prefs.assetRange||12,allocView:prefs.allocView||'donut',budgetView:prefs.budgetView||'bar',accViews:Object.assign({invest:'line',pension:'line',realty:'line'},prefs.accViews||{}),sort:prefs.sort||{k:'',d:1}};
-function savePrefs(){lsSet('gagyebu-prefs',{user:S.user,assetView:S.assetView,assetRange:S.assetRange,allocView:S.allocView,budgetView:S.budgetView,accViews:S.accViews,sort:S.sort})}
+  assetView:prefs.assetView||'line',assetRange:prefs.assetRange||12,allocView:prefs.allocView||'bar',budgetView:prefs.budgetView||'bar',accViews:Object.assign({invest:'line',pension:'line',realty:'line'},prefs.accViews||{}),sort:prefs.sort||{k:'',d:1},tSer:prefs.tSer||'net'};
+function savePrefs(){lsSet('gagyebu-prefs',{user:S.user,assetView:S.assetView,assetRange:S.assetRange,allocView:S.allocView,budgetView:S.budgetView,accViews:S.accViews,sort:S.sort,tSer:S.tSer})}
 const uname=u=>(S.settings.users[u==='u2'?1:0]||{}).name||(u==='u2'?'사용자2':'사용자1');
 const oname=o=>o==='joint'?'공동':uname(o);
 const card=id=>S.settings.cards.find(c=>c.id===id);
@@ -480,20 +509,68 @@ const TODO='<span class="todo">입력하기</span>';
 function expItem(r,M,F){const src=srcName(r),pay=effPay(r,M);const f0=F.find(f=>f.r===r),away=f0&&(f0.m!==M||f0.n>1);const sub=[r.cat==='allow'?uname(r.who||'u1'):'',src||r.method,pay?dShort(pay)+' 출금':''].filter(Boolean).join(' · ');
   return`<button class="row mi" data-act="editExp" data-id="${esc(r.id)}">${pIcon(/카드/.test(r.method||'')?'card':r.cat,CATC[r.cat])}<span class="nm">${esc(r.name)||'항목명 없음'}<small>${esc(sub)}</small></span><span class="vl">${won(num(r.amount))}${away?`<small>${badgeHTML(r,M,F)}</small>`:''}</span><i class="ch"></i></button>`}
 
-/* dashboard: one question per card, shared by phone and desktop */
-function phoneDash(main,F){const M=S.cur,sec=main.querySelector('section'),A=agg(M,F),L=lastSnap(M);
-  const tiles=sec.querySelector('.stat .tiles');for(const x of sec.querySelectorAll(':scope>.title,:scope>.lede,:scope>.kpis,:scope>.stat'))x.remove();
-  const old=[...sec.querySelectorAll(':scope>.card')].find(c=>c.querySelector('h2').textContent==='자산·부채 현황');if(old)old.remove();
-  let h;if(L){const [B,n]=L,pv=lastSnapBefore(B),o=pv&&pv[1],d=o?Math.round(n.net-o.net):null;
-    h=`<div class="pc net"><div class="k">순자산${B!==M?` · ${mShort(B)} 말 기준`:''}</div><div class="big">${won(n.net)}</div>${d!=null?`<p>${mShort(pv[0])}보다 <span class="${d<0?'dn':'up'}">${d===0?'변동 없음':manwon(Math.abs(d))+(d>0?' 늘었어요':' 줄었어요')}</span></p>`:'<p>첫 기록이에요</p>'}
-     <div class="rows halves"><div><div class="gt"><span>자산</span><b>${won(n.asset)}</b></div>${ATYPES.filter(([k])=>S.settings.accounts.some(a=>a.type===k)).map(([k,nm])=>pRow(k,TC[k],nm,'',won(n[k])+pDelta(n[k],o?o[k]:null),'#assets-'+k,0,n.asset?`전체 자산의 ${pct1(n[k]/n.asset)}`:'')).join('')}</div>
-     <div><div class="gt"><span>부채</span><b>${won(n.debt)}</b></div>${S.settings.loans.map(l=>{const r=loanBalAt(B,l);if(!r)return'';const q=pv?loanBalAt(pv[0],l):null;return pRow('debt','var(--s4)',l.name||'(이름 없음)','',won(r.v)+pDelta(r.v,q?q.v:null,true),'#assets-debt',0,n.debt?`전체 부채의 ${pct1(r.v/n.debt)}`:'')}).join('')||'<p style="padding:10px 0">등록된 대출이 없어요</p>'}</div></div></div>`}
-  else h=`<div class="pc net"><div class="k">순자산</div><h2 style="margin:6px 0 14px">월말 잔액을 넣으면 볼 수 있어요</h2><a class="btn" style="display:grid;place-items:center;text-decoration:none" href="#input-bal">잔액 입력하기</a></div>`;
-  h+=`<div class="pc mon"><div class="k">${mShort(M)}에 쓴 돈</div><div class="big">${won(A.spend)}</div><p>${A.income?`수입의 ${pct1(A.spend/A.income)}예요`:'아직 수입을 입력하지 않았어요'}</p><div class="rows">
-    ${[...(MOB?[]:CATS.map(([k,nm])=>[nm,won(A.c[k])])),['수입',won(A.income),1],['대출 상환',won(A.loan)],[A.rest<0?'모자란 돈':'남은 돈',won(Math.abs(A.rest))]].map(([a,b,l],i,z)=>`<div class="row p ${l?'gl':''}"><span class="nm" style="font-weight:500">${a}</span><span class="vl ${i===z.length-1&&A.rest<0?'dn':''}">${b}</span></div>`).join('')}</div></div>`;
-  sec.insertAdjacentHTML('afterbegin',h);const g=sec.querySelector(':scope>.grid2'),pcs=sec.querySelectorAll(':scope>.pc');if(g){pcs[pcs.length-1].after(g);g.append(g.firstElementChild)}
-  for(const c of sec.querySelectorAll(':scope>.card'))if(c.querySelector(':scope>.empty'))c.remove();
-  if(!MOB){const w=document.createElement('div');w.className='dg';const [a,m]=sec.querySelectorAll(':scope>.pc');w.append(a,m);if(tiles){tiles.classList.add('wide');w.append(tiles)}if(g){w.append(...g.children);g.remove()}for(const c of sec.querySelectorAll(':scope>.card')){c.classList.add('wide');w.append(c)}sec.append(w)}}
+/* ---------- DASHBOARD: one card per question, shared by phone and desktop ---------- */
+const FIC={fixed:'fixed',living:'living',allow:'allow',save:'save',loan:'debt',rest:'bal'};
+const FHREF={fixed:'#input-fixed',living:'#input-living',allow:'#input-allow',save:'#input-save',loan:'#input-loan',rest:''};
+const REST='light-dark(#8a939e,#8b949e)';
+const segHTML=(act,cur,o,lbl)=>`<span class="seg" role="group" aria-label="${lbl}">${o.map(([k,n])=>`<button data-act="${act}" data-v="${k}" aria-pressed="${String(cur)===String(k)}">${n}</button>`).join('')}</span>`;
+const linkBtn=(h,t)=>`<a class="btn lk" href="${h}">${t}</a>`;
+const diffText=(d,up=' 늘었어요',dn=' 줄었어요')=>d===0?'변동 없어요':manwon(Math.abs(d))+(d>0?up:dn);
+
+function netHTML(M){const L=lastSnap(M);if(!L)return`<div class="pc net"><div class="k">순자산</div><h2 style="margin:6px 0 14px">월말 잔액을 넣으면 볼 수 있어요</h2>${linkBtn('#input-bal','잔액 입력하기')}</div>`;
+  const [B,n]=L,pv=lastSnapBefore(B),o=pv&&pv[1],d=o?Math.round(n.net-o.net):null;
+  return`<div class="pc net"><div class="k">순자산${B!==M?` · ${mShort(B)} 말 기준`:''}</div><div class="big">${won(n.net)}</div>${d!=null?`<p>${mShort(pv[0])}보다 <span class="${d<0?'dn':'up'}">${diffText(d)}</span></p>`:'<p>첫 기록이에요</p>'}
+   <div class="rows halves"><div><div class="gt"><span>자산</span><b>${won(n.asset)}</b></div>${ATYPES.filter(([k])=>S.settings.accounts.some(a=>a.type===k)).map(([k,nm])=>pRow(k,TC[k],nm,'',won(n[k])+pDelta(n[k],o?o[k]:null),'#assets-'+k,0,n.asset?`전체 자산의 ${pct1(n[k]/n.asset)}`:'')).join('')}</div>
+   <div><div class="gt"><span>부채</span><b>${won(n.debt)}</b></div>${S.settings.loans.map(l=>{const r=loanBalAt(B,l);if(!r)return'';const q=pv?loanBalAt(pv[0],l):null;return pRow('debt','var(--s4)',l.name||'(이름 없음)','',won(r.v)+pDelta(r.v,q?q.v:null,true),'#assets-debt',0,n.debt?`전체 부채의 ${pct1(r.v/n.debt)}`:'')}).join('')||'<p style="padding:10px 0">등록된 대출이 없어요</p>'}</div></div></div>`}
+
+/* where the month's income went */
+function flowHTML(A,M){const has1=A.income||A.spend||A.loan;if(!has1)return`<div class="pc flow"><div class="k">${mShort(M)} 수입</div><h2 style="margin:6px 0 14px">수입과 지출을 넣으면 어디에 썼는지 보여요</h2>${linkBtn('#input-income','수입 입력하기')}</div>`;
+  const parts=allocParts(A),out=A.spend+A.loan,T=Math.max(A.income,out),pc=v=>A.income?pct1(v/A.income):'';
+  const bar=`<div class="sbar" role="img" aria-label="수입 배분">${parts.filter(p=>p[2]>0).map(([k,n,v])=>`<i style="flex:${v} 0 0;background:${CATC[k]}" data-tip="${esc(`${tsw(CATC[k])}<b>${esc(n)}</b><br>${won(v)}${pc(v)?' · 수입의 '+pc(v):''}`)}"></i>`).join('')}</div>`;
+  const donut=`<div class="donut">${donutSVG(parts,T)}<div class="dc"><small>${A.rest<0?'모자란 돈':'남은 돈'}</small><b>${manwon(Math.abs(A.rest))}</b></div></div>`;
+  return`<div class="pc flow"><div class="chead"><span class="k">${mShort(M)} 수입</span>${segHTML('alView',S.allocView,[['bar','막대'],['donut','도넛']],'수입 배분 보기')}</div><div class="big">${won(A.income)}</div>
+   <p>${A.rest<0?`<span class="dn">${manwon(-A.rest)} 모자라요</span>`:`<span class="up">${manwon(A.rest)} 남았어요</span>`}${A.income?` · ${esc(uname('u1'))} ${manwon(A.inc.u1)}, ${esc(uname('u2'))} ${manwon(A.inc.u2)}`:''}</p>
+   ${S.allocView==='donut'?donut:bar}
+   <div class="halves"><div>${parts.map(([k,n,v])=>{const neg=k==='rest'&&A.rest<0;return pRow(FIC[k],k==='rest'?REST:CATC[k],k==='rest'?(neg?'모자란 돈':'남은 돈'):n,'',`<span class="${neg?'dn':''}">${won(neg?-A.rest:v)}</span><small>${neg?'수입보다 더 나갔어요':pc(v)?'수입의 '+pc(v):'&nbsp;'}</small>`,FHREF[k])}).join('')}</div></div></div>`}
+
+/* living budget: how much is left, and what used it */
+function budHTML(A,M,F){const B=A.budget,U=A.c.living;if(!B)return`<div class="pc bud"><div class="k">${mShort(M)} 생활비 예산</div><h2 style="margin:6px 0 14px">${U?`이번 달 생활비로 ${manwon(U)} 썼어요`:'예산을 정하면 얼마 남았는지 보여요'}</h2>${linkBtn('#setup-basic','예산 정하기')}</div>`;
+  const r=U/B,over=r>1,L=B-U,by={};for(const f of F)if(f.m===M&&f.cat==='living'){const n=(f.r.name||'').trim()||'항목명 없음';by[n]=(by[n]||0)+f.amt}
+  const top=Object.entries(by).sort((a,b)=>b[1]-a[1]),show=top.slice(0,top.length>4?3:4),etc=top.slice(show.length).reduce((a,x)=>a+x[1],0);if(etc)show.push([`그 밖에 ${top.length-3}개`,etc]);
+  const c=over?'var(--crit)':'var(--s2)';
+  const g=S.budgetView==='donut'?`<div class="donut"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="76" fill="none" stroke="var(--fill)" stroke-width="30"/>${U?`<circle cx="100" cy="100" r="76" fill="none" stroke="${c}" stroke-width="30" stroke-dasharray="${Math.min(1,r)*477.5} 478" transform="rotate(-90 100 100)"/>`:''}</svg><div class="dc"><small>사용</small><b>${pct1(r)}</b></div></div>`
+   :`<div class="meter ${over?'over':''}" role="meter" aria-valuenow="${Math.round(r*100)}" aria-valuemin="0" aria-valuemax="100" aria-label="생활비 예산 사용률"><i style="width:${Math.min(100,r*100)}%"></i></div>`;
+  return`<div class="pc bud"><div class="chead"><span class="k">${mShort(M)} 생활비 예산</span>${segHTML('bView',S.budgetView,[['bar','막대'],['donut','도넛']],'예산 보기')}</div><div class="big ${over?'dn':''}">${won(Math.abs(L))} ${over?'초과':'남음'}</div>
+   ${g}<div class="ends"><span><b>${won(U)}</b> 사용${S.budgetView==='donut'?'':` (${pct1(r)})`}</span><span>예산 ${won(B)}</span></div>
+   ${show.length?`<div class="items">${show.map(([n,v])=>`<a href="#input-living"><span>${esc(n)}</span><i style="--w:${v/show.reduce((a,x)=>Math.max(a,x[1]),1)*100}%"></i><b>${won(v)}</b></a>`).join('')}</div>`:''}</div>`}
+
+/* health indicators with the change since the previous record */
+function indHTML(M,F){const L=lastSnap(M);if(!L)return'';const [B,n]=L,pv=lastSnapBefore(B);
+  const f=(k,s)=>{const A=agg(k,F),i=A.income;return[s.checking+s.savings,s.asset?s.debt/s.asset:null,i?(A.c.save+A.lp+A.rest)/i:null,i?A.loan/i:null]};const a=f(B,n),b=pv?f(pv[0],pv[1]):[];
+  const D=[['바로 쓸 수 있는 돈','입출금과 예적금을 더한 돈','입출금 + 예적금',0],['부채 비율','자산 중에 빚이 차지하는 비율','부채 ÷ 전체 자산',1],['저축률','수입에서 모은 돈의 비율','(저축·투자 + 대출 원금 + 남은 돈) ÷ 수입',0],['상환 부담','수입에서 대출로 나간 비율','(대출 원금 + 이자) ÷ 수입',1]];
+  return`<div class="pc ind"><div class="k">한눈에 보는 지표${B!==M?` · ${mShort(B)} 기준`:''}</div><div class="tl4">${D.map(([t,s,q,inv],i)=>{const v=a[i],w=b[i];let d='';if(v!=null&&w!=null){const x=i?Math.round((v-w)*1000)/10:Math.round(v-w);d=x?`<em class="${(x>0)!==!!inv?'up':'dn'}">${x>0?'+':'−'}${i?Math.abs(x).toFixed(1)+'%p':manwon(Math.abs(x))}</em>`:'<em>변동 없음</em>'}
+    return`<div data-tip="${esc(`<b>${t}</b><br>${q}`)}"><span>${t}</span><b>${v==null?'–':i?pct1(v):won(v)}</b>${d}<small>${s}</small></div>`}).join('')}</div></div>`}
+
+/* trend: one series at a time on its own scale, or the whole mix as bars */
+const TSER=()=>[['net','순자산','var(--ink)'],['asset','자산','var(--s1)'],['debt','부채','var(--s4)'],...ATYPES.filter(([k])=>S.settings.accounts.some(a=>a.type===k)).map(([k,n])=>[k,n,TC[k]])];
+const spanText=n=>n%12===0?`${n/12}년`:`${n}개월`;
+function trendHTML(){const line=S.assetView==='line',SR=TSER();if(!SR.some(x=>x[0]===S.tSer))S.tSer='net';const cur=SR.find(x=>x[0]===S.tSer);
+  const pts=assetMonths().map(m=>[m,snap(m)]).filter(x=>x[1]);const key=line?S.tSer:'net',a=pts[0],z=pts[pts.length-1];const d=pts.length>1?Math.round(z[1][key]-a[1][key]):null,inv=key==='debt';
+  const gap=pts.length>1?(pm(z[0])[0]-pm(a[0])[0])*12+pm(z[0])[1]-pm(a[0])[1]:0;
+  return`<div class="pc trend wide"><div class="chead"><span class="k">${line?esc(cur[1]):'자산 구성과 순자산'} 추이</span><span class="ops">${segHTML('aView',S.assetView,[['line','꺾은선'],['bar','막대']],'그래프 모양')}${segHTML('aRange',S.assetRange,[[6,'6개월'],[12,'1년'],['all','전체']],'기간')}</span></div>
+   ${z?`<div class="big">${won(z[1][key])}</div><p>${d!=null?`${spanText(gap)} 동안 <span class="${d===0?'':(d>0)!==inv?'up':'dn'}">${diffText(d)}</span>`:'기록이 두 달 이상 쌓이면 변화가 보여요'}</p>`:''}
+   ${line?`<div class="chips2" role="group" aria-label="볼 항목">${SR.map(([k,n,c])=>`<button data-act="tSer" data-v="${k}" aria-pressed="${k===S.tSer}" style="--c:${c}">${n}</button>`).join('')}</div>`:'<div class="legend" id="aLeg"></div>'}
+   <div class="fig" id="aFig"><svg id="aSvg" role="img" aria-label="월별 자산 추이"></svg></div></div>`}
+
+/* investments, pension, property: sparkline tiles that open the detail page */
+function spark(v,c){const p=v.map((y,i)=>[i,y]).filter(x=>x[1]!=null);if(p.length<2)return'';const mn=Math.min(...p.map(x=>x[1])),mx=Math.max(...p.map(x=>x[1])),r=mx-mn||1,n=v.length-1||1;const X=i=>2+i/n*96,Y=y=>mx===mn?20:36-(y-mn)/r*32;
+  return`<svg class="sp" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="${p.map((x,i)=>(i?'L':'M')+X(x[0]).toFixed(1)+','+Y(x[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
+function typesHTML(M){const ms=assetMonths();const T=['invest','pension','realty'].filter(t=>itemsOf(t).length&&accTotal(M,t)!=null||itemsOf(t).length&&ms.some(m=>accTotal(m,t)!=null));if(!T.length||!ms.length)return'';
+  const nn=Math.max(0,ms.length-1);return`<div class="types wide"><div class="k th">${T.map(t=>ATN[t]).join('·')}${nn?`<span>${spanText(nn)} 변화</span>`:''}</div>${T.map(t=>{const c=TC[t],v=ms.map(m=>accTotal(m,t)),ok=v.filter(x=>x!=null),z=ok[ok.length-1],i0=v.findIndex(x=>x!=null),d=ok.length>1?Math.round(z-ok[0]):null,mz=ms[v.lastIndexOf(z)],its=itemsOf(t);
+    return`<a class="pc spk" href="#assets-${t}">${pIcon(t,c)}<span class="nm">${ATN[t]}<small>${d!=null?`<u>${spanText(ms.length-1-i0)} 동안 </u><em class="${d===0?'':d>0?'up':'dn'}">${d===0?'변동 없음':(d>0?'+':'−')+manwon(Math.abs(d))}</em>`:'첫 기록'}</small></span><b class="am">${won(z)}</b>${spark(v,c)}
+     <span class="ac">${its.slice(0,4).map((a,i)=>{const r=balAt(mz,a);return`<span><span>${esc(a.name||'(이름 없음)')}</span><b>${r?won(r.v):'미입력'}</b></span>`}).join('')}${its.length>4?`<span><span>외 ${its.length-4}개</span><b>자세히 보기</b></span>`:''}</span></a>`}).join('')}</div>`}
+
+function dashHTML(F){const M=S.cur,A=agg(M,F);return`<section class="band dash"><div class="dg">${netHTML(M)}${/*flow*/flowHTML(A,M)}${/*bud*/budHTML(A,M,F)}${indHTML(M,F)}${/*trend*/trendHTML()}${/*types*/typesHTML(M)}</div></section>`}
 
 /* month input and settings: a list first, then one section per page */
 const SECK={input:[[/^수입/,'income'],[/고정비$/,'fixed'],[/생활비$/,'living'],[/용돈$/,'allow'],[/^정기/,'save'],[/^다른 달/,'carry'],[/^대출/,'loan'],[/^월말/,'bal'],[/^내부/,'tr']],setup:[[/^기본/,'basic'],[/^월 기준일/,'day'],[/^계좌/,'acc'],[/^카드/,'card'],[/^대출/,'loan'],[/^자주/,'pre'],[/^계정/,'me']]};
@@ -552,7 +629,7 @@ function phoneAssets(){const st=S.settings,ks=Object.keys(S.months).filter(k=>sn
     return`<details class="pc" ${i===0?'open':''}><summary><b>${mLabel(M)}</b><span class="vl">${won(n.net)}${pDelta(n.net,pv?pv[1].net:null)}</span><i class="ch"></i></summary><div class="in halves"><div><div class="gt" style="margin-top:0"><span>자산</span><b>${won(n.asset)}</b></div>${st.accounts.map(a=>{const r=balAt(M,a);return pRow(a.type,TC[a.type],a.name,`${ATN[a.type]} · ${oname(a.owner)}${r&&!r.own?' · 지난 시세':''}`,r?won(r.v):'<span style="color:var(--sub)">미입력</span>','#assets-'+a.type)}).join('')}</div>
     <div><div class="gt" ${MOB?'':'style="margin-top:0"'}><span>부채</span><b>${won(n.debt)}</b></div>${st.loans.map(l=>{const r=loanBalAt(M,l);return r?pRow('debt','var(--s4)',l.name,r.own?'':'자동 계산',won(r.v),'#assets-debt'):''}).join('')}${pay.length?`<div class="gt"><span>대출 상환</span></div>${pay.map(([l,v])=>`<div class="row p"><span class="nm" style="font-weight:500">${esc(l.name)}</span><span class="vl">${won(num(v.principal)+num(v.interest))}<small>원금 ${manwon(num(v.principal))} · 이자 ${manwon(num(v.interest))}</small></span></div>`).join('')}`:''}</div></div></details>`}).join('')}</section>`}
 
-function balance(root){for(const g of root.querySelectorAll('.halves>div,.hubs')){const it=[...g.children].filter(e=>e.matches('a.row'));const n=it.length;if(!n)continue;const max=g.matches('.hubs')?(innerWidth<1000?3:5):MOB?2:g.closest('details')?4:3;
+function balance(root){for(const g of root.querySelectorAll('.halves>div,.hubs')){const it=[...g.children].filter(e=>e.matches('.row:not(.p)'));const n=it.length;if(!n)continue;const max=g.matches('.hubs')?(innerWidth<1000?3:5):MOB||g.closest('.flow')&&innerWidth>1000?2:g.closest('details')?4:3;
   const rows=Math.ceil(n/max),lo=Math.floor(n/rows),ex=n%rows;let i=0;for(let r=0;r<rows;r++){const k=lo+(r<ex?1:0);for(let c=0;c<k;c++)it[i++].style.flex=`0 0 calc((100% - ${k-1} * var(--g)) / ${k} - .02px)`}}}
 function phoneFrame(){const on=MOB&&!!S.sub;document.body.classList.toggle('insub',on);document.body.dataset.tab=S.tab;const h=$('#subh');h.className=on?'on':'';h.innerHTML=on?`<button data-act="back" aria-label="뒤로">‹</button><b>${S.tab==='input'&&S.sub!=='bal'?mShort(S.cur)+' ':''}${esc(S.sub==='loan'?(S.tab==='input'?'대출 상환':'대출'):(S.tab==='assets'?ATN[S.sub]:'')||CATN[S.sub]||SUBT[S.sub]||'')}</b>`:''}
 
@@ -584,46 +661,8 @@ function renderHeader(){const M=S.cur;$('#mLabel').textContent=mLabel(M);const s
 /* ---------- DASHBOARD ---------- */
 const ros=[];function observe(el,fn){const ro=new ResizeObserver(()=>fn());ro.observe(el);ros.push(ro)}
 function assetMonths(){const ks=Object.keys(S.months).filter(k=>snap(k)).sort();if(!ks.length)return[];const end=S.cur>ks[ks.length-1]?S.cur:S.cur;let start=S.assetRange==='all'?ks[0]:addMon(end,-(S.assetRange-1));if(start<ks[0])start=ks[0];if(start>end)start=end;const out=[];for(let m=start;m<=end;m=addMon(m,1))out.push(m);return out}
-function renderDash(F){const M=S.cur,A=agg(M,F),sn=snap(M),prev=lastSnapBefore(M);
-  let title;if(sn){const d=prev?sn.net-prev[1].net:null;title=`${mShort(M)} 순자산 ${manwon(sn.net)}`+(d!=null?`, ${mShort(prev[0])}보다 ${d>=0?'+':'−'}${manwon(Math.abs(d)).replace('−','')}`:'')}
-  else if(A.income)title=`${mShort(M)} 수입 ${manwon(A.income)} 중 ${Math.round((A.spend+A.loan)/A.income*100)}%가 나갔어요`;else if(A.spend||A.loan)title=`${mShort(M)} 지출 ${manwon(A.spend+A.loan)}`;else title=`${mShort(M)} 기록을 시작해 보세요`;
-  const lede=sn?`입출금 ${manwon(sn.checking)} · 예적금 ${manwon(sn.savings)} · 투자 ${manwon(sn.invest)}${sn.pension?` · 연금 ${manwon(sn.pension)}`:''}${sn.realty?` · 부동산 ${manwon(sn.realty)}`:''} · 부채 ${manwon(sn.debt)}`:`월말 잔액을 입력하면 순자산과 자산 추이가 계산돼요.`;
-  return `<section class="band">
-  <h2 class="title">${esc(title)}</h2><p class="lede">${esc(lede)}</p>
-  <div class="kpis">
-   <div class="kpi hero"><span>순자산 (${mShort(M)} 말)</span><b>${sn?won(sn.net):'미입력'}</b><em>${sn&&prev?'전월 대비 '+sgn(sn.net-prev[1].net):sn?'첫 기록 달':'월말 잔액 미입력'}</em></div>
-   <div class="kpi"><span>총수입</span><b>${won(A.income)}</b><em>${esc(uname('u1'))} ${manwon(A.inc.u1)} · ${esc(uname('u2'))} ${manwon(A.inc.u2)}</em></div>
-   <div class="kpi"><span>총지출 (4분류)</span><b>${won(A.spend)}</b><em>출금일 기준 집계</em></div>
-   <div class="kpi"><span>대출 상환</span><b>${won(A.loan)}</b><em>원금 ${manwon(A.lp)} · 이자 ${manwon(A.li)}</em></div>
-  </div>
-  ${statHTML(M,F)}
-  <div class="card">
-   <div class="chead"><h2>누적 자산 추이</h2><div class="ops">
-    <span class="seg">${[['line','꺾은선'],['bar','막대']].map(([k,n])=>`<button data-act="aView" data-v="${k}" aria-pressed="${S.assetView===k}">${n}</button>`).join('')}</span>
-    <span class="seg">${[[6,'6개월'],[12,'1년'],['all','전체']].map(([k,n])=>`<button data-act="aRange" data-v="${k}" aria-pressed="${S.assetRange==k}">${n}</button>`).join('')}</span></div></div>
-   <div class="legend" id="aLeg"></div>
-   <div class="fig" id="aFig"><svg id="aSvg" role="img" aria-label="월별 자산 추이"></svg></div>
-  </div>
-  ${accCardHTML(M,'invest')}${accCardHTML(M,'pension')}${accCardHTML(M,'realty')}
-  <div class="grid2">
-   <div class="card"><div class="chead"><h2>${mShort(M)} 통합 수입 배분</h2><span class="seg">${[['bar','막대'],['donut','도넛']].map(([k,n])=>`<button data-act="alView" data-v="${k}" aria-pressed="${S.allocView===k}">${n}</button>`).join('')}</span></div>${allocHTML(A)}</div>
-   <div class="card"><div class="chead"><h2>${mShort(M)} 공동 생활비 예산</h2><span class="seg">${[['bar','막대'],['donut','도넛']].map(([k,n])=>`<button data-act="bView" data-v="${k}" aria-pressed="${S.budgetView===k}">${n}</button>`).join('')}</span></div>${budgetHTML(A)}</div>
-  </div></section>`}
 const ACOL=['var(--s1)','var(--s2)','var(--s3)','var(--s5)','var(--s6)','var(--s7)','var(--s8)','var(--s4)'];
 function lastSnap(M){const v=snap(M);return v?[M,v]:lastSnapBefore(M)}
-function statHTML(M,F){const L=lastSnap(M);if(!L)return`<div class="card"><h2>자산·부채 현황</h2><div class="empty" style="min-height:110px;margin-top:12px">월 입력 탭의 "월말 잔액"을 입력하면 주요 수치가 모여요.</div></div>`;
-  const [B,n]=L,pv=lastSnapBefore(B),o=pv&&pv[1],A=agg(B,F),T=[['checking','s1'],['savings','s2'],['invest','s3'],['pension','s6'],['realty','s5']];
-  const has1=t=>S.settings.accounts.some(a=>a.type===t);
-  const df=(a,b,inv)=>{if(b==null)return'<span class="d">–</span>';const d=Math.round(a-b);return`<span class="d ${d===0?'':(d>0)!==!!inv?'up':'dn'}">${d===0?'변동 없음':(d>0?'▲ ':'▼ ')+manwon(Math.abs(d))}</span>`};
-  const row=(c,nm,v,pvv,inv,tip)=>`<li ${tip?`data-tip="${esc(`${tsw(`var(--${c})`)}<b>${esc(nm)}</b><br>${tip}`)}"`:''}><span class="nm"><i class="sw" style="background:var(--${c})"></i>${esc(nm)}</span><b>${won(v)}</b>${df(v,pvv,inv)}</li>`;
-  const as=T.filter(([k])=>has1(k)||n[k]).map(([k,c])=>row(c,ATN[k],n[k],o?o[k]:null,false,n.asset?`전체 자산의 ${pct1(n[k]/n.asset)}`:'')).join('');
-  const ds=S.settings.loans.map(l=>{const r=loanBalAt(B,l);if(!r)return'';const q=pv?loanBalAt(pv[0],l):null;return row('s4',l.name||'(이름 없음)',r.v,q?q.v:null,true,n.debt?`전체 부채의 ${pct1(r.v/n.debt)}`:'')}).join('');
-  const save=A.c.save+A.lp+A.rest,rt=(a,b)=>b>0?pct1(a/b):'–';
-  const tiles=[['바로 쓸 수 있는 돈',won(n.checking+n.savings),'입출금 + 예적금'],['부채 비율',rt(n.debt,n.asset),'부채 ÷ 전체 자산'],['저축률',rt(save,A.income),'(저축·투자 + 대출 원금 + 잉여) ÷ 수입'],['대출 상환 부담',rt(A.loan,A.income),'원금 + 이자 ÷ 수입']];
-  return`<div class="card stat"><div class="chead"><h2>자산·부채 현황</h2><span class="hint" style="margin:0">${mLabel(B)} 말 기준${pv?` · 증감은 ${mShort(pv[0])} 말 대비`:''}</span></div>
-   <div class="grid2" style="gap:14px 32px"><div><div class="sth"><span>자산</span><b>${won(n.asset)}</b>${df(n.asset,o?o.asset:null)}</div><ul>${as}</ul></div>
-   <div><div class="sth"><span>부채</span><b>${won(n.debt)}</b>${df(n.debt,o?o.debt:null,true)}</div>${ds?`<ul>${ds}</ul>`:'<p class="hint">등록된 대출이 없어요.</p>'}<div class="sth net"><span>순자산</span><b>${won(n.net)}</b>${df(n.net,o?o.net:null)}</div></div></div>
-   <div class="tiles">${tiles.map(([a,b,c])=>`<div><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join('')}</div></div>`}
 function accTotal(M,type){let t=0,any=false;for(const a of itemsOf(type)){{const r=itemAt(type,M,a);if(r){any=true;t+=r.v}}}return any?t:null}
 function accCardHTML(M,T){const nm=ATN[T],list=itemsOf(T),V=S.accViews[T]||'line';const cur=accTotal(M,T),prev=accTotal(addMon(M,-1),T);
   const head=cur!=null?`<p class="hint" style="margin:0 0 6px">${mShort(M)} ${nm} 전체 <b style="color:var(--ink);font-size:17px">${won(cur)}</b>${prev!=null?` · 전월 대비 ${sgn(cur-prev)}`:''}</p>`:'';
@@ -643,9 +682,9 @@ function drawAcc(s){const [T,which]=s.dataset.chart.split(':'),fig=s.parentEleme
   const tot=which==='tot';const all=[0];for(const d of D){if(tot){if(d.tot!=null)all.push(d.tot)}else for(const v of d.vals)if(v!=null)all.push(v)}
   if(!tot&&V==='bar')for(const d of D)if(d.tot!=null)all.push(d.tot);
   let mn=Math.min(...all),mx=Math.max(...all);const st=niceStep((mx-mn||1)/4);mn=Math.floor(mn/st)*st;mx=Math.ceil(mx/st)*st;if(mx===mn)mx=mn+st;
-  const narrow=W<520;let lw=0;for(let v=mn;v<=mx+st/2;v+=st)lw=Math.max(lw,fmtAxis(v).length);const L=Math.round(lw*7.6+14),R=14,TP=12,B=28,n=ms.length,bw=(W-L-R)/n;
+  const narrow=W<520;let lw=0;for(let v=mn;v<=mx+st/2;v+=st)lw=Math.max(lw,fmtAxis(v,st).length);const L=Math.round(lw*7.6+14),R=14,TP=12,B=28,n=ms.length,bw=(W-L-R)/n;
   const x=i=>L+bw*(i+.5),y=v=>TP+(H-TP-B)*(1-(v-mn)/(mx-mn));
-  let g='';for(let v=mn;v<=mx+st/2;v+=st)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'var(--axis)':'var(--line)'}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--sub)">${fmtAxis(v)}</text>`;
+  let g='';for(let v=mn;v<=mx+st/2;v+=st)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'var(--axis)':'var(--line)'}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--sub)">${fmtAxis(v,st)}</text>`;
   const every=Math.max(1,Math.ceil(n/Math.floor((W-L-R)/(narrow?40:50))));ms.forEach((m,i)=>{if(i%every===0)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--sub)">${mAxis(m)}</text>`});
   const path=(get,c,w,r)=>{let d='',pen=false,dots='';D.forEach((o,i)=>{const v=get(o);if(v==null){pen=false;return}d+=(pen?'L':'M')+x(i)+','+y(v);pen=true;if(n<=24)dots+=`<circle cx="${x(i)}" cy="${y(v)}" r="${r}" fill="${c}" stroke="var(--bg)" stroke-width="2"/>`});return`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`+dots};
   const w=Math.max(4,Math.min(34,bw*.62));let body='';
@@ -660,33 +699,20 @@ function drawAcc(s){const [T,which]=s.dataset.chart.split(':'),fig=s.parentEleme
 function allocParts(A){return[['fixed',CATN.fixed,A.c.fixed],['living',CATN.living,A.c.living],['allow',CATN.allow,A.c.allow],['save',CATN.save,A.c.save],['loan','대출 상환',A.loan],['rest','미배분/잉여',Math.max(0,A.rest)]]}
 function arcPath(cx,cy,r0,r1,a0,a1){const p=(r,a)=>[cx+r*Math.sin(a),cy-r*Math.cos(a)];const lg=a1-a0>Math.PI?1:0;const [x0,y0]=p(r1,a0),[x1,y1]=p(r1,a1),[x2,y2]=p(r0,a1),[x3,y3]=p(r0,a0);return`M${x0},${y0}A${r1},${r1} 0 ${lg} 1 ${x1},${y1}L${x2},${y2}A${r0},${r0} 0 ${lg} 0 ${x3},${y3}Z`}
 function donutSVG(parts,total){const segs=parts.filter(p=>p[2]>0);if(!total||!segs.length)return'';let a=0;const gap=segs.length>1?0.025:0;return`<svg viewBox="0 0 200 200">${segs.map(([k,n,v])=>{const da=v/total*Math.PI*2;const a0=a+gap/2,a1=Math.max(a0+0.001,a+da-gap/2);a+=da;const pct=Math.round(v/total*1000)/10;const tp=`data-tip="${esc(`${tsw(CATC[k])}<b>${esc(n)}</b><br>${won(v)} · ${pct}%`)}"`;if(segs.length===1)return`<circle cx="100" cy="100" r="73" fill="none" stroke="${CATC[k]}" stroke-width="38" ${tp}/>`;return`<path d="${arcPath(100,100,54,92,a0,a1)}" fill="${CATC[k]}" ${tp}/>`}).join('')}</svg>`}
-function allocHTML(A){if(!A.income&&!A.spend&&!A.loan)return`<div class="empty">월 입력 탭에서 수입과 지출을 입력하면<br>배분 비율이 표시돼요.</div>`;
-  const parts=allocParts(A),T=Math.max(A.income,A.spend+A.loan);const pc=v=>A.income?Math.round(v/A.income*1000)/10+'%':'–';
-  const over=A.rest<0?`<p class="note bad">⚠ 수입보다 ${won(-A.rest)} 더 나갔어요.</p>`:'';
-  const list=`<ul class="ll">${parts.map(([k,n,v])=>`<li><span><i class="sw" style="background:${CATC[k]}"></i>${esc(n)}</span><span class="v">${won(v)}</span><span class="p">${pc(v)}</span></li>`).join('')}</ul>`;
-  if(S.allocView==='donut')return`<div class="donutwrap"><div class="donut">${donutSVG(parts,T)}<div class="dc"><small>총수입</small><b>${manwon(A.income)}</b></div></div><div>${list}</div></div>${over}`;
-  const mx=Math.max(...parts.map(p=>p[2]),1);
-  return`<div>${parts.map(([k,n,v])=>`<div class="hb" data-tip="${esc(`${tsw(CATC[k])}<b>${esc(n)}</b><br>${won(v)} · 수입의 ${pc(v)}`)}"><span>${esc(n)}</span><div class="tr"><div class="fl" style="width:${v/mx*100}%;background:${CATC[k]}"></div></div><span class="v">${manwon(v)} <span style="color:var(--sub)">${pc(v)}</span></span></div>`).join('')}</div><p class="note">막대 길이는 가장 큰 항목 기준, 비율은 총수입 ${won(A.income)} 대비예요.</p>${over}`}
-function budgetHTML(A){const B=A.budget,U=A.c.living;if(!B)return`<div class="empty">설정 탭에서 공동 생활비 월 예산을 입력하면<br>소진율이 표시돼요.${U?`<br>이번 달 사용: ${won(U)}`:''}</div>`;
-  const r=U/B,pct=Math.round(r*1000)/10,over=r>1;const trio=`<div class="trio"><div><span>예산</span><b>${won(B)}</b></div><div><span>사용</span><b>${won(U)}</b></div><div><span>${over?'초과':'남은 금액'}</span><b style="${over?'color:var(--crit)':''}">${won(Math.abs(B-U))}</b></div></div>`;
-  const status=over?`<p class="note bad">⚠ 예산을 ${won(U-B)} 넘었어요.</p>`:r>=0.8?`<p class="note">예산의 80% 이상을 썼어요.</p>`:'';
-  if(S.budgetView==='donut'){const f=Math.min(1,r);const ring=f>=0.999?`<circle cx="100" cy="100" r="73" fill="none" stroke="${over?'var(--crit)':'var(--s2)'}" stroke-width="38"/>`:`<path d="${arcPath(100,100,54,92,0,Math.PI*2*f)}" fill="var(--s2)"/>`+(f>0?'':'');
-    return`<div class="donutwrap"><div class="donut"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="73" fill="none" stroke="var(--muted)" stroke-width="38"/>${f>0?ring:''}</svg><div class="dc"><small>소진율</small><b style="${over?'color:var(--crit)':''}">${pct}%</b></div></div><div>${trio}${status}</div></div>`}
-  return`<div class="big" style="${over?'color:var(--crit)':''}">${pct}%</div><div class="meter ${over?'over':''}" role="meter" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="생활비 예산 소진율"><i style="width:${Math.min(100,pct)}%"></i></div>${trio}${status}`}
 function niceStep(r){if(r<=0)return 1;const p=10**Math.floor(Math.log10(r));const f=r/p;return(f<=1?1:f<=2?2:f<=5?5:10)*p}
 function drawAssets(){const s=$('#aSvg'),fig=$('#aFig');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;const ms=assetMonths();
   const SER=[['checking','입출금','var(--s1)'],['savings','예적금','var(--s2)'],['invest','투자','var(--s3)'],['pension','연금','var(--s6)'],['realty','부동산','var(--s5)'],['debt','부채','var(--s4)']];
-  const leg=$('#aLeg');leg.innerHTML=SER.map(([k,n,c])=>`<span><i class="sw ${S.assetView==='line'?'ln':''}" style="background:${c}"></i>${n}</span>`).join('')+`<span><i class="sw ln" style="background:var(--ink)"></i>순자산</span>`;
+  const one=S.assetView==='line'?TSER().find(x=>x[0]===S.tSer)||TSER()[0]:null;const leg=$('#aLeg');if(leg)leg.innerHTML=SER.map(([k,n,c])=>`<span><i class="sw ${S.assetView==='line'?'ln':''}" style="background:${c}"></i>${n}</span>`).join('')+`<span><i class="sw ln" style="background:var(--ink)"></i>순자산</span>`;
   const old=fig.querySelector('.empty');if(old)old.remove();
-  if(!ms.length){s.innerHTML='';const e=document.createElement('div');e.className='empty';e.textContent='월 입력 탭의 "월말 잔액"을 입력하면 자산 추이가 그려져요.';fig.appendChild(e);return}
-  const D=ms.map(m=>snap(m));const vals=[0];for(const d of D)if(d){if(S.assetView==='line')vals.push(d.checking,d.savings,d.invest,d.pension,d.realty,d.debt,d.net);else vals.push(d.asset,-d.debt,d.net)}
+  const few=one&&ms.filter(m=>snap(m)).length===1;if(!ms.length||few){s.innerHTML='';const e=document.createElement('div');e.className='empty';e.textContent=few?'다음 달 잔액까지 넣으면 그래프가 그려져요.':'월 입력 탭의 "월말 잔액"을 입력하면 자산 추이가 그려져요.';fig.appendChild(e);return}
+  const D=ms.map(m=>snap(m));const vals=one?[]:[0];for(const d of D)if(d){if(one)vals.push(d[one[0]]);else vals.push(d.asset,-d.debt,d.net)}
   let mn=Math.min(...vals),mx=Math.max(...vals);const st=niceStep((mx-mn||1)/4);mn=Math.floor(mn/st)*st;mx=Math.ceil(mx/st)*st;if(mx===mn)mx=mn+st;
-  const narrow=W<520;let lw=0;for(let v=mn;v<=mx+st/2;v+=st)lw=Math.max(lw,fmtAxis(v).length);const L=Math.round(lw*7.6+14),R=14,T=12,B=28,n=ms.length,bw=(W-L-R)/n;const x=i=>L+bw*(i+.5),y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn));
-  let g='';for(let v=mn;v<=mx+st/2;v+=st){g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'var(--axis)':'var(--line)'}" stroke-width="1"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--sub)">${fmtAxis(v)}</text>`}
+  const narrow=W<520;let lw=0;for(let v=mn;v<=mx+st/2;v+=st)lw=Math.max(lw,fmtAxis(v,st).length);const L=Math.round(lw*7.6+14),R=14,T=12,B=28,n=ms.length,bw=(W-L-R)/n;const x=i=>L+bw*(i+.5),y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn));
+  let g='';for(let v=mn;v<=mx+st/2;v+=st){g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'var(--axis)':'var(--line)'}" stroke-width="1"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--sub)">${fmtAxis(v,st)}</text>`}
   const every=Math.max(1,Math.ceil(n/Math.floor((W-L-R)/(narrow?40:54))));ms.forEach((m,i)=>{if(i%every===0||i===n-1&&n<=every*1)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--sub)">${mAxis(m)}</text>`});
   let body='';
-  if(S.assetView==='line'){const line=(key,c,w)=>{let d='',pen=false,dots='';D.forEach((s2,i)=>{if(!s2){pen=false;return}d+=(pen?'L':'M')+x(i)+','+y(s2[key]);pen=true;dots+=`<circle cx="${x(i)}" cy="${y(s2[key])}" r="${key==='net'?4.5:3.5}" fill="${c}" stroke="var(--bg)" stroke-width="2"/>`});return`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`+(n<=24?dots:'')};
-    body=SER.map(([k,,c])=>line(k,c,2)).join('')+line('net','var(--ink)',2.75)}
+  if(S.assetView==='line'){const line=(key,c,w)=>{let d='',pen=false,dots='';D.forEach((s2,i)=>{if(!s2){pen=false;return}d+=(pen?'L':'M')+x(i)+','+y(s2[key]);pen=true;dots+=`<circle cx="${x(i)}" cy="${y(s2[key])}" r="4.5" fill="${c}" stroke="var(--card)" stroke-width="2"/>`});return`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`+(n<=24?dots:'')};
+    body=line(one[0],one[2],3)}
   else{const w=Math.max(4,Math.min(34,bw*.62));D.forEach((s2,i)=>{if(!s2)return;let acc=0;for(const [k,,c] of SER.slice(0,5)){const v=s2[k];if(v<=0)continue;const y1=y(acc+v),y0=y(acc);body+=`<rect x="${x(i)-w/2}" y="${y1}" width="${w}" height="${Math.max(0,y0-y1)}" rx="2" fill="${c}" stroke="var(--bg)" stroke-width="1.5"/>`;acc+=v}
       if(s2.debt>0){const y0=y(0),y1=y(-s2.debt);body+=`<rect x="${x(i)-w/2}" y="${y0}" width="${w}" height="${Math.max(0,y1-y0)}" rx="2" fill="var(--s4)" stroke="var(--bg)" stroke-width="1.5"/>`}});
     let d='',pen=false;D.forEach((s2,i)=>{if(!s2){pen=false;return}d+=(pen?'L':'M')+x(i)+','+y(s2.net);pen=true});body+=`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>`+D.map((s2,i)=>s2?`<circle cx="${x(i)}" cy="${y(s2.net)}" r="4.5" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>`:'').join('')}
@@ -818,9 +844,9 @@ function importJSON(file){const rd=new FileReader();rd.onload=()=>{let o;try{o=J
 /* ---------- render ---------- */
 function render(){needRender=false;hideTip();if(!S.ready)return;while(ros.length)ros.pop().disconnect();renderHeader();const F=flows();const main=$('#main');
   const a=document.activeElement,fk=a&&a.dataset&&a.dataset.f,sel=a&&a.selectionStart!=null&&a.type!=='date'&&a.type!=='month'?[a.selectionStart,a.selectionEnd]:null;
-  main.innerHTML=S.tab==='dash'?renderDash(F):S.tab==='input'?renderInput(F):S.tab==='assets'?(S.sub?detailHTML(S.sub):phoneAssets()):S.tab==='setup'?renderSetup():renderHistory();
+  main.innerHTML=S.tab==='dash'?dashHTML(F):S.tab==='input'?renderInput(F):S.tab==='assets'?(S.sub?detailHTML(S.sub):phoneAssets()):S.tab==='setup'?renderSetup():renderHistory();
   if(S.tab==='dash'){const s=$('#aSvg');if(s)observe(s,drawAssets)}if(S.tab==='dash'||S.tab==='assets'){for(const c of document.querySelectorAll('svg[data-chart]'))observe(c,()=>drawAcc(c))}
-  if(S.tab==='dash')phoneDash(main,F);if(S.tab==='input'||S.tab==='setup')phoneSub(main,F);phoneTables(main);balance(main);phoneFrame();renderSheet();
+  if(S.tab==='input'||S.tab==='setup')phoneSub(main,F);phoneTables(main);balance(main);phoneFrame();renderSheet();
   if(fk){const e=document.querySelector(`[data-f="${CSS.escape(fk)}"]`);if(e){e.focus();if(sel)try{e.setSelectionRange(sel[0],sel[1])}catch(_){}}}}
 function boot(){if(!S.cur)S.cur=ledgerOf(today());route();addEventListener('hashchange',()=>{S.nav=true;route()})}
 function route(){const [h,sub]=location.hash.slice(1).split('-');S.tab=TABS.some(t=>t[0]===h)?h:'dash';S.sub=(SECK[S.tab]||S.tab==='assets'&&isDet(sub))&&sub||null;S.open='';const same=!MOB&&S.tab===S.last;S.last=S.tab;render();if(!same)scrollTo(0,0)}
@@ -869,6 +895,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act],#prev
   const a=b.dataset.act,st=S.settings,M=S.cur;
   switch(a){
   case'who':S.user=b.dataset.u;savePrefs();renderHeader();break;
+  case'tSer':S.tSer=b.dataset.v;savePrefs();render();break;
   case'aView':S.assetView=b.dataset.v;savePrefs();render();break;
   case'aRange':S.assetRange=b.dataset.v==='all'?'all':+b.dataset.v;savePrefs();render();break;
   case'accView':S.accViews[b.dataset.t]=b.dataset.v;savePrefs();render();break;
