@@ -352,6 +352,10 @@ section:not(.det)>.dg>.mon .row.p .nm{display:block;font-size:14px;color:var(--s
 .chw{display:flex;align-items:center;gap:14px;margin:12px 0 4px}.chw .chips2{flex:1;min-width:0;margin:0}.cha{display:flex;flex:none}.cha button{border:0;background:none;color:var(--ink);font-size:14px;font-weight:700;white-space:nowrap;min-height:38px;padding:0 10px;cursor:pointer}.cha button+button{margin-right:-10px}.cha button:disabled{color:var(--sub);opacity:.55;cursor:default}
 @media(max-width:700px){.chw .chips2{margin:0 -16px}}
 @media(max-width:900px){.chw{flex-direction:column;align-items:stretch;gap:2px}.cha{justify-content:flex-end}}
+
+/* signed-in person */
+.me{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border-radius:19px;background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}.me:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.mew{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 6px;font-size:15px;font-weight:600}.mew+.note{margin:0 0 14px;font-size:14px;color:var(--sub)}
 /* month-end check and loan preview */
 .simgo{display:inline-grid;place-items:center;border:0!important;background:color-mix(in srgb,var(--go) 11%,transparent)!important;color:var(--go)!important;border-radius:12px;font-size:15px!important;font-weight:700;min-height:44px;padding:0 18px!important;text-decoration:none;margin-top:8px}@media(max-width:700px){.simgo{width:100%}}
 .ck{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.ck:last-child{border:0}.ck b{display:block;font-size:16px}.ck small{display:block;font-size:14px;color:var(--sub);word-break:keep-all}
@@ -390,7 +394,7 @@ section:not(.det)>.dg>.mon .row.p .nm{display:block;font-size:14px;color:var(--s
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
-<script src="backend.js?v=2"></script>
+<script src="backend.js?v=3"></script>
 <script>
 {
 /* ---------- constants ---------- */
@@ -447,7 +451,7 @@ const acct=id=>S.settings.accounts.find(a=>a.id===id);
 function defAcc(owner){const A=S.settings.accounts.filter(a=>a.type!=='realty');const ck=A.filter(a=>a.type==='checking');return(ck.find(a=>a.owner===owner)||ck.find(a=>a.owner==='joint')||ck[0]||A[0]||{}).id||''}
 const srcName=r=>ACCM(r.method)?((acct(r.accId)||{}).name||''):/카드/.test(r.method||'')?((card(r.cardId)||{}).name||''):'';
 function ensureMonth(M){if(!S.months[M])S.months[M]=defMonth();const d=S.months[M],z=defMonth();for(const k in z)if(d[k]==null)d[k]=z[k];for(const u of ['u1','u2'])if(!d.incomes[u])d.incomes[u]={base:'',extra:'',bonus:''};return d}
-function normSettings(s){const z=defSettings();s=Object.assign(z,s||{});s.presets=Object.assign(defSettings().presets,s.presets||{});if(!Array.isArray(s.startHist)||!s.startHist.length)s.startHist=z.startHist;for(const k of ['accounts','cards','loans'])if(!Array.isArray(s[k]))s[k]=[];if(!Array.isArray(s.users)||s.users.length<2)s.users=z.users;return s}
+function normSettings(s){const z=defSettings();s=Object.assign(z,s||{});s.presets=Object.assign(defSettings().presets,s.presets||{});if(!Array.isArray(s.startHist)||!s.startHist.length)s.startHist=z.startHist;for(const k of ['accounts','cards','loans'])if(!Array.isArray(s[k]))s[k]=[];if(!Array.isArray(s.users)||s.users.length<2)s.users=z.users;if(!s.who||typeof s.who!=='object')s.who={};return s}
 
 /* ---------- calendar rules ---------- */
 function startDay(M){let d=1;for(const h of [...S.settings.startHist].sort((a,b)=>a.from<b.from?-1:1))if(h.from<=M)d=+h.day||1;return d}
@@ -530,7 +534,7 @@ function saveLocal(){lsSet(LKEY,{settings:S.settings,months:S.months,logs:S.logs
 async function addLog(what){const e={t:new Date().toISOString(),by:S.user,what};if(S.mode==='db'){try{await DB.collection('logs').add(e)}catch(_){}}else{S.logs.unshift(e);S.logs=S.logs.slice(0,300);saveLocal();if(S.tab==='history')render()}}
 function startLocal(){S.mode='local';const L=lsGet(LKEY,null);if(L){S.settings=normSettings(L.settings);S.months=L.months||{};S.logs=L.logs||[]}S.ready=true;setSync('이 브라우저에만 저장 중',true);boot()}
 let rTimer=0,needRender=false;
-function remoteRender(){clearTimeout(rTimer);rTimer=setTimeout(()=>{const a=document.activeElement;if(a&&a.closest&&a.closest(EDIT_AREA)&&/INPUT|TEXTAREA/.test(a.tagName)&&(composing||unsaved())){needRender=true;return}render()},120)}
+function remoteRender(){if(asking)syncMe();clearTimeout(rTimer);rTimer=setTimeout(()=>{const a=document.activeElement;if(a&&a.closest&&a.closest(EDIT_AREA)&&/INPUT|TEXTAREA/.test(a.tagName)&&(composing||unsaved())){needRender=true;return}render()},120)}
 async function connect(){
   let db=null;
   if(BE){db=await BE.connect($('#main'),setSync);$('#main').innerHTML='<div class="loading">불러오는 중…</div>'}
@@ -799,7 +803,7 @@ document.addEventListener('focusout',e=>{const k=e.target.dataset&&e.target.data
 
 /* ---------- header ---------- */
 function renderHeader(){const M=S.cur;$('#mLabel').textContent=mLabel(M);const s=pStart(M),e=pEnd(M);$('#mPeriod').textContent=`${s.slice(5).replace('-','.')} – ${e.slice(5).replace('-','.')}`;
-  $('#who').innerHTML=['u1','u2'].map(u=>`<button data-act="who" data-u="${u}" aria-pressed="${S.user===u}">${esc(uname(u))}</button>`).join('');
+  if(BE){const e=$('#who');e.className='';e.removeAttribute('role');e.removeAttribute('aria-label');e.innerHTML=`<a class="me" href="#setup-me" style="--c:${OWNC[S.user]}" aria-label="로그인한 사람: ${esc(uname(S.user))}">${esc(uname(S.user))}</a>`}else $('#who').innerHTML=['u1','u2'].map(u=>`<button data-act="who" data-u="${u}" aria-pressed="${S.user===u}">${esc(uname(u))}</button>`).join('');
   $('#tabs').innerHTML=TABS.map(([k,n])=>`<a href="#${k}" ${S.tab===k?'aria-current="page"':''}><svg class="ti" viewBox="0 0 24 24" aria-hidden="true">${TICO[k]}</svg>${n}</a>`).join('')}
 
 /* ---------- DASHBOARD ---------- */
@@ -961,7 +965,7 @@ function renderSetup(){const st=S.settings,M=S.cur;const own=[['u1',uname('u1')]
   <div class="sec"><div class="sh"><h3>카드</h3><span class="tot">신용카드는 결제일과 이용기간으로 출금일을 자동 계산해요</span></div><div class="scroll"><table class="t m" style="min-width:1100px"><thead><tr><th>이름</th><th>종류</th><th>소유자</th><th>연결 계좌</th><th>결제일</th><th>이용기간 시작</th><th>이용기간 끝</th><th>예시</th><th></th></tr></thead><tbody>${cardRows||`<tr><td colspan="9" class="hint" style="padding:10px 8px">카드를 추가하세요.</td></tr>`}</tbody></table></div><button class="add" data-act="addCard">+ 카드 추가</button></div>
   <div class="sec"><div class="sh"><h3>대출</h3><span class="tot">금리·상환 방식·만기로 매달 예상 원금과 이자를 계산해요</span></div><p class="hint">거치가 있으면 대출 시작 월과 거치 기간(개월)을 넣으세요. 거치 기간에는 이자만, 끝난 뒤에는 고른 상환 방식으로 만기까지 계산해요. (예: 3년 거치 후 원리금균등 → 원리금균등 + 거치 36)</p><div class="scroll"><table class="t m" style="min-width:1320px"><thead><tr><th>이름</th><th class="num">시작 잔액</th><th class="num">금리(연 %)</th><th>상환 방식</th><th>대출 시작</th><th class="num">거치(개월)</th><th>만기</th><th>소유자</th><th>상환 계좌</th><th>${mShort(M)} 예상 상환</th><th></th></tr></thead><tbody>${loanRows||`<tr><td colspan="11" class="hint" style="padding:10px 8px">대출이 있으면 추가하세요.</td></tr>`}</tbody></table></div><button class="add" data-act="addLoan">+ 대출 추가</button></div>
   <div class="sec"><div class="sh"><h3>자주 쓰는 항목명</h3><span class="tot">한 줄에 하나씩 · 입력할 때 자동완성돼요</span></div><div class="pres">${CATS.map(([k,n])=>`<label class="lbl">${n}<textarea data-f="s.pre.${k}">${esc((st.presets[k]||[]).join('\n'))}</textarea></label>`).join('')}</div></div>
-  ${BE?`<div class="sec"><div class="sh"><h3>계정</h3><span class="tot">${esc(BE.email())}</span></div><button class="btn ghost" data-act="signOut">로그아웃</button></div>`:''}
+  ${BE?`<div class="sec"><div class="sh"><h3>계정</h3><span class="tot">${esc(BE.email())}</span></div><div class="mew"><span>이 계정으로 입력하는 사람</span><span class="seg" role="group" aria-label="이 계정으로 입력하는 사람">${['u1','u2'].map(u=>`<button data-act="me" data-u="${u}" aria-pressed="${S.user===u}">${esc(uname(u))}</button>`).join('')}</span></div><p class="note">로그인하면 자동으로 정해져요. 잘못 연결됐을 때만 바꿔 주세요.</p><button class="btn ghost" data-act="signOut">로그아웃</button></div>`:''}
   </section>`}
 function cardExample(c){const M=S.cur;const [y,m]=pm(M);const s=ymd(y,m+(+c.so||0),+c.sd||1),e=ymd(y,m+(+c.eo||0),+c.ed||31);return`${dShort(s)}~${dShort(e)} 사용 → ${dShort(ymd(y,m,+c.payDay||1))} 출금`}
 
@@ -984,13 +988,21 @@ function exportCSV(){const F=flows();const q=v=>{const s=String(v??'');return /[
 function importJSON(file){const rd=new FileReader();rd.onload=()=>{let o;try{o=JSON.parse(rd.result)}catch(e){toast('JSON 파일을 읽지 못했어요');return}
   if(!o||typeof o!=='object'||!o.settings||typeof o.months!=='object'){toast('가계부 백업 파일이 아니에요');return}
   const ms=Object.keys(o.months).filter(k=>/^\d{4}-\d{2}$/.test(k));
-  confirmBox(`설정과 ${ms.length}개월 데이터를 이 파일 내용으로 덮어씁니다. 계속할까요?`,'덮어쓰기',()=>{S.settings=normSettings(o.settings);touch('hb/settings','백업 가져오기');for(const k of ms){S.months[k]=o.months[k];ensureMonth(k);touch(mp(k),'백업 가져오기')}render();toast('가져왔어요')})};rd.readAsText(file)}
+  confirmBox(`설정과 ${ms.length}개월 데이터를 이 파일 내용으로 덮어씁니다. 계속할까요?`,'덮어쓰기',()=>{const w=S.settings.who||{};S.settings=normSettings(o.settings);if(Object.keys(w).length)S.settings.who=w;touch('hb/settings','백업 가져오기');for(const k of ms){S.months[k]=o.months[k];ensureMonth(k);touch(mp(k),'백업 가져오기')}render();toast('가져왔어요')})};rd.readAsText(file)}
 
 /* ---------- render ---------- */
 /* keep sideways scroll across redraws; show the chosen chip fully, with a peek of its neighbour */
 function keepX(L,sx){L.forEach((e,i)=>{const had=sx[i]&&sx[i][0]===e.className;if(had)e.scrollLeft=sx[i][1];if(!e.matches('.chips2'))return;const b=S.tLast?e.querySelector(`[data-v="${S.tLast}"]`):had?null:e.querySelector('[aria-pressed="true"]');S.tLast='';if(!b)return;
   const r=b.getBoundingClientRect(),c=e.getBoundingClientRect(),pk=44;if(r.left<c.left+pk)e.scrollLeft-=c.left+pk-r.left;else if(r.right>c.right-pk)e.scrollLeft+=r.right-c.right+pk})}
-function render(){needRender=false;hideTip();if(!S.ready)return;while(ros.length)ros.pop().disconnect();renderHeader();const F=flows();const main=$('#main');
+/* who is typing follows the signed-in Google account; settings.who maps account id to u1 or u2 */
+const other=u=>u==='u1'?'u2':'u1';
+function setMe(u){const w=S.settings.who,id=BE.uid();for(const k of Object.keys(w))if(k!==id&&w[k]===u)w[k]=other(u);w[id]=u;S.user=u;savePrefs();touch('hb/settings','Google 계정 연결')}
+let asking=false;
+function syncMe(){if(!BE||S.mode!=='db')return;const id=BE.uid(),w=S.settings.who;if(!id)return;if(w[id]){if(asking){asking=false;$('#modal').style.display='none'}S.user=w[id];return}
+  const used=['u1','u2'].filter(u=>Object.values(w).includes(u));if(used.length===1){if(asking){asking=false;$('#modal').style.display='none'}setMe(other(used[0]));return}
+  const nm=BE.name().replace(/\s/g,''),hit=['u1','u2'].filter(u=>{const n=uname(u).replace(/\s/g,'');return n.length>1&&nm.includes(n)});if(asking)return;if(hit.length===1){setMe(hit[0]);return}
+  asking=true;const pick=u=>()=>{asking=false;setMe(u);render()};modal('어느 분인가요?',`<p>${esc(BE.email())} 계정으로 입력한 내용을 누구 이름으로 남길지 골라 주세요.</p><p>한 번만 고르면 다음부터 자동이에요.</p>`,[[uname('u1'),pick('u1'),true],[uname('u2'),pick('u2'),true]])}
+function render(){needRender=false;hideTip();if(!S.ready)return;syncMe();while(ros.length)ros.pop().disconnect();renderHeader();const F=flows();const main=$('#main');
   const a=document.activeElement,fk=a&&a.dataset&&a.dataset.f,sel=a&&a.selectionStart!=null&&a.type!=='date'&&a.type!=='month'?[a.selectionStart,a.selectionEnd]:null;
   const SX='.chips2,.scroll',sx=S.rt===S.tab+S.sub?[...main.querySelectorAll(SX)].map(e=>[e.className,e.scrollLeft]):[];S.rt=S.tab+S.sub;
   main.innerHTML=S.tab==='dash'?dashHTML(F):S.tab==='input'?renderInput(F):S.tab==='assets'?(S.sub?detailHTML(S.sub):phoneAssets()):S.tab==='setup'?renderSetup():renderHistory();
@@ -1043,6 +1055,7 @@ function importPrev(){const M=S.cur,P=addMon(M,-1),p=S.months[P];if(!p||!((p.exp
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act],#prevM,#nextM');if(!b)return;if(b.id==='prevM'||b.id==='nextM'){if(!S.cur)return;S.edit=null;S.cur=addMon(S.cur,b.id==='prevM'?-1:1);render();return}
   const a=b.dataset.act,st=S.settings,M=S.cur;
   switch(a){
+  case'me':if(S.user!==b.dataset.u){setMe(b.dataset.u);render();toast(`이제 이 계정은 ${uname(S.user)}님으로 기록돼요`)}break;
   case'who':S.user=b.dataset.u;savePrefs();renderHeader();break;
   case'tSer':{const k=b.dataset.v;S.tSers=S.tSers.includes(k)?S.tSers.filter(x=>x!==k):[...S.tSers,k];S.tLast=k;savePrefs();render();const e=document.querySelector(`[data-act=tSer][data-v=${k}]`);if(e)e.focus({preventScroll:true});break}
   case'tAll':S.tSers=TSER().map(x=>x[0]);savePrefs();render();break;

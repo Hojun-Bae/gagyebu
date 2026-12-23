@@ -37,6 +37,8 @@
 
   window.GAGYEBU_BACKEND = {
     email: () => (user && user.email) || '',
+    uid: () => (user && user.uid) || '',
+    name: () => (user && user.displayName) || '',
     signOut,
     connect: (main, setSync) => new Promise(resolve => {
       if (!cfg || !window.firebase) {
