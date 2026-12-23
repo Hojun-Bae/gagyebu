@@ -23,6 +23,8 @@
   });
   const wrap = fs => ({
     doc: p => { const r = fs.doc(p); return { set: d => r.set(d), onSnapshot: (ok, bad) => r.onSnapshot(meta, ok, bad) }; },
+    // 서버의 최신 내용을 읽고 합친 뒤 저장까지 한 번에 처리
+    tx: (p, merge) => { const r = fs.doc(p); return fs.runTransaction(async t => { const s = await t.get(r); const out = merge(s.exists ? s.data() : null); t.set(r, out); return out; }); },
     collection: p => { const r = fs.collection(p); return Object.assign(query(r), { add: d => r.add(d) }); },
   });
   const signOut = () => auth.signOut().then(() => location.reload());
