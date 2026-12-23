@@ -347,6 +347,11 @@ section:not(.det)>.dg>.mon .row.p .nm{display:block;font-size:14px;color:var(--s
 @media(min-width:701px) and (max-width:900px){.tys{grid-template-columns:minmax(0,1fr)}}
 
 .gt.gi{align-items:center}.gt.gi>span{display:inline-flex;align-items:center;gap:8px}.gt.gi .ic{width:26px;height:26px;flex:none}.gt.gi .ic svg{width:15px;height:15px;stroke-width:2.2}
+
+/* trend: several lines at once */
+.chw{display:flex;align-items:center;gap:14px;margin:12px 0 4px}.chw .chips2{flex:1;min-width:0;margin:0}.cha{display:flex;flex:none}.cha button{border:0;background:none;color:var(--ink);font-size:14px;font-weight:700;white-space:nowrap;min-height:38px;padding:0 10px;cursor:pointer}.cha button+button{margin-right:-10px}.cha button:disabled{color:var(--sub);opacity:.55;cursor:default}
+@media(max-width:700px){.chw .chips2{margin:0 -16px}}
+@media(max-width:900px){.chw{flex-direction:column;align-items:stretch;gap:2px}.cha{justify-content:flex-end}}
 /* month-end check and loan preview */
 .simgo{display:inline-grid;place-items:center;border:0!important;background:color-mix(in srgb,var(--go) 11%,transparent)!important;color:var(--go)!important;border-radius:12px;font-size:15px!important;font-weight:700;min-height:44px;padding:0 18px!important;text-decoration:none;margin-top:8px}@media(max-width:700px){.simgo{width:100%}}
 .ck{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.ck:last-child{border:0}.ck b{display:block;font-size:16px}.ck small{display:block;font-size:14px;color:var(--sub);word-break:keep-all}
@@ -433,8 +438,8 @@ function defSettings(){return{users:[{name:'사용자1'},{name:'사용자2'}],st
 function defMonth(){return{incomes:{u1:{base:'',extra:'',bonus:''},u2:{base:'',extra:'',bonus:''}},expenses:[],loanPays:{},balances:{},loanBal:{},transfers:[],budget:''}}
 const prefs=lsGet('gagyebu-prefs',{});
 const S={settings:defSettings(),months:{},logs:[],cur:null,user:prefs.user||'u1',ready:false,mode:'loading',tab:'dash',
-  assetView:prefs.assetView||'line',assetRange:prefs.assetRange||12,allocView:prefs.allocView||'bar',budgetView:prefs.budgetView||'bar',accViews:Object.assign({invest:'line',pension:'line',realty:'line'},prefs.accViews||{}),sort:prefs.sort||{k:'',d:1},tSer:prefs.tSer||'net'};
-function savePrefs(){lsSet('gagyebu-prefs',{user:S.user,assetView:S.assetView,assetRange:S.assetRange,allocView:S.allocView,budgetView:S.budgetView,accViews:S.accViews,sort:S.sort,tSer:S.tSer})}
+  assetView:prefs.assetView||'line',assetRange:prefs.assetRange||12,allocView:prefs.allocView||'bar',budgetView:prefs.budgetView||'bar',accViews:Object.assign({invest:'line',pension:'line',realty:'line'},prefs.accViews||{}),sort:prefs.sort||{k:'',d:1},tSers:Array.isArray(prefs.tSers)&&prefs.tSers.length?prefs.tSers.map(String):[String(prefs.tSer||'net')],tLast:''};
+function savePrefs(){lsSet('gagyebu-prefs',{user:S.user,assetView:S.assetView,assetRange:S.assetRange,allocView:S.allocView,budgetView:S.budgetView,accViews:S.accViews,sort:S.sort,tSers:S.tSers})}
 const uname=u=>(S.settings.users[u==='u2'?1:0]||{}).name||(u==='u2'?'사용자2':'사용자1');
 const oname=o=>o==='joint'?'공동':uname(o);
 const card=id=>S.settings.cards.find(c=>c.id===id);
@@ -617,14 +622,17 @@ function indHTML(M,F){const L=lastSnap(M);if(!L)return'';const [B,n]=L,pv=lastSn
     return`<div data-tip="${esc(`<b>${t}</b><br>${q}`)}"><span>${t}</span><b>${v==null?'–':i?pct1(v):won(v)}</b>${d}<small>${s}</small></div>`}).join('')}</div></div>`}
 
 /* trend: one series at a time on its own scale, or the whole mix as bars */
-const TSER=()=>[['net','순자산','var(--ink)'],['asset','자산','var(--s1)'],['debt','부채','var(--s4)'],...ATYPES.filter(([k])=>S.settings.accounts.some(a=>a.type===k)).map(([k,n])=>[k,n,TC[k]])];
+const TSER=()=>[['net','순자산','var(--ink)'],['asset','자산','var(--s7)'],['debt','부채','var(--s4)'],...ATYPES.filter(([k])=>S.settings.accounts.some(a=>a.type===k)).map(([k,n])=>[k,n,TC[k]])];
 const spanText=n=>n%12===0?`${n/12}년`:`${n}개월`;
-function trendHTML(){const line=S.assetView==='line',SR=TSER();if(!SR.some(x=>x[0]===S.tSer))S.tSer='net';const cur=SR.find(x=>x[0]===S.tSer);
-  const pts=assetMonths().map(m=>[m,snap(m)]).filter(x=>x[1]);const key=line?S.tSer:'net',a=pts[0],z=pts[pts.length-1];const d=pts.length>1?Math.round(z[1][key]-a[1][key]):null,inv=key==='debt';
+/* chosen chart lines in display order; debt is drawn below zero unless it is alone */
+const TSEL=()=>TSER().filter(x=>S.tSers.includes(x[0]));
+const tVal=(d,k,n)=>k==='debt'&&n>1?-d.debt:d[k];
+function trendHTML(){const line=S.assetView==='line',SR=TSER();const SL=TSEL(),cur=SL[0]||SR[0],none=line&&!SL.length;
+  const pts=assetMonths().map(m=>[m,snap(m)]).filter(x=>x[1]);const key=line?cur[0]:'net',a=pts[0],z=pts[pts.length-1];const d=pts.length>1?Math.round(z[1][key]-a[1][key]):null,inv=key==='debt';
   const gap=pts.length>1?(pm(z[0])[0]-pm(a[0])[0])*12+pm(z[0])[1]-pm(a[0])[1]:0;
-  return`<div class="pc trend wide"><div class="chead"><span class="k">${line?esc(cur[1]):'자산 구성과 순자산'} 추이</span><span class="ops">${segHTML('aView',S.assetView,[['line','꺾은선'],['bar','막대']],'그래프 모양')}${segHTML('aRange',S.assetRange,[[6,'6개월'],[12,'1년'],['all','전체']],'기간')}</span></div>
-   ${z?`<div class="big">${won(z[1][key])}</div><p>${d!=null?`${spanText(gap)} 동안 <span class="${d===0?'':(d>0)!==inv?'up':'dn'}">${diffText(d)}</span>`:'기록이 두 달 이상 쌓이면 변화가 보여요'}</p>`:''}
-   ${line?`<div class="chips2" role="group" aria-label="볼 항목">${SR.map(([k,n,c])=>`<button data-act="tSer" data-v="${k}" aria-pressed="${k===S.tSer}" style="--c:${c}">${n}</button>`).join('')}</div>`:'<div class="legend" id="aLeg"></div>'}
+  return`<div class="pc trend wide"><div class="chead"><span class="k">${none?'자산':line?esc(cur[1])+(SL.length>1?` 외 ${SL.length-1}개`:''):'자산 구성과 순자산'} 추이</span><span class="ops">${segHTML('aView',S.assetView,[['line','꺾은선'],['bar','막대']],'그래프 모양')}${segHTML('aRange',S.assetRange,[[6,'6개월'],[12,'1년'],['all','전체']],'기간')}</span></div>
+   ${none?'<div class="big">&nbsp;</div><p>선택한 항목이 없어요</p>':z?`<div class="big">${won(z[1][key])}</div><p>${line&&SL.length>1?esc(cur[1])+' · ':''}${d!=null?`${spanText(gap)} 동안 <span class="${d===0?'':(d>0)!==inv?'up':'dn'}">${diffText(d)}</span>`:'기록이 두 달 이상 쌓이면 변화가 보여요'}</p>`:''}
+   ${line?`<div class="chw"><div class="chips2" role="group" aria-label="그래프에 볼 항목">${SR.map(([k,n,c])=>`<button data-act="tSer" data-v="${k}" aria-pressed="${S.tSers.includes(k)}" style="--c:${c}">${n}</button>`).join('')}</div><div class="cha"><button data-act="tAll" ${SL.length===SR.length?'disabled':''}>전체 선택</button><button data-act="tNone" ${none?'disabled':''}>전체 해제</button></div></div>`:'<div class="legend" id="aLeg"></div>'}
    <div class="fig" id="aFig"><svg id="aSvg" role="img" aria-label="월별 자산 추이"></svg></div></div>`}
 
 /* investments, pension, property: sparkline tiles that open the detail page */
@@ -838,24 +846,24 @@ function donutSVG(parts,total){const segs=parts.filter(p=>p[2]>0);if(!total||!se
 function niceStep(r){if(r<=0)return 1;const p=10**Math.floor(Math.log10(r));const f=r/p;return(f<=1?1:f<=2?2:f<=5?5:10)*p}
 function drawAssets(){const s=$('#aSvg'),fig=$('#aFig');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;const ms=assetMonths();
   const SER=[['checking','입출금','var(--s1)'],['savings','예적금','var(--s2)'],['invest','투자','var(--s3)'],['pension','연금','var(--s6)'],['realty','부동산','var(--s5)'],['debt','부채','var(--s4)']];
-  const one=S.assetView==='line'?TSER().find(x=>x[0]===S.tSer)||TSER()[0]:null;const leg=$('#aLeg');if(leg)leg.innerHTML=SER.map(([k,n,c])=>`<span><i class="sw ${S.assetView==='line'?'ln':''}" style="background:${c}"></i>${n}</span>`).join('')+`<span><i class="sw ln" style="background:var(--ink)"></i>순자산</span>`;
+  const SL=S.assetView==='line'?TSEL():null,nl=SL?SL.length:0;const leg=$('#aLeg');if(leg)leg.innerHTML=SER.map(([k,n,c])=>`<span><i class="sw ${S.assetView==='line'?'ln':''}" style="background:${c}"></i>${n}</span>`).join('')+`<span><i class="sw ln" style="background:var(--ink)"></i>순자산</span>`;
   const old=fig.querySelector('.empty');if(old)old.remove();
-  const few=one&&ms.filter(m=>snap(m)).length===1;if(!ms.length||few){s.innerHTML='';const e=document.createElement('div');e.className='empty';e.textContent=few?'다음 달 잔액까지 넣으면 그래프가 그려져요.':'월 입력 탭의 "월말 잔액"을 입력하면 자산 추이가 그려져요.';fig.appendChild(e);return}
-  const D=ms.map(m=>snap(m));const vals=one?[]:[0];for(const d of D)if(d){if(one)vals.push(d[one[0]]);else vals.push(d.asset,-d.debt,d.net)}
+  const few=SL&&ms.filter(m=>snap(m)).length===1,no=SL&&!nl&&ms.length;if(!ms.length||few||no){s.innerHTML='';const e=document.createElement('div');e.className='empty';e.textContent=no?'위에서 보고 싶은 항목을 눌러 주세요. 여러 개를 함께 볼 수 있어요.':few?'다음 달 잔액까지 넣으면 그래프가 그려져요.':'월 입력 탭의 "월말 잔액"을 입력하면 자산 추이가 그려져요.';fig.appendChild(e);return}
+  const D=ms.map(m=>snap(m));const vals=SL?[]:[0];for(const d of D)if(d){if(SL)for(const x of SL)vals.push(tVal(d,x[0],nl));else vals.push(d.asset,-d.debt,d.net)}
   let mn=Math.min(...vals),mx=Math.max(...vals);const st=niceStep((mx-mn||1)/4);mn=Math.floor(mn/st)*st;mx=Math.ceil(mx/st)*st;if(mx===mn)mx=mn+st;
   const narrow=W<520;let lw=0;for(let v=mn;v<=mx+st/2;v+=st)lw=Math.max(lw,fmtAxis(v,st).length);const L=Math.round(lw*7.6+14),R=14,T=12,B=28,n=ms.length,bw=(W-L-R)/n;const x=i=>L+bw*(i+.5),y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn));
   let g='';for(let v=mn;v<=mx+st/2;v+=st){g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'var(--axis)':'var(--line)'}" stroke-width="1"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--sub)">${fmtAxis(v,st)}</text>`}
   const every=Math.max(1,Math.ceil(n/Math.floor((W-L-R)/(narrow?40:54))));ms.forEach((m,i)=>{if(i%every===0||i===n-1&&n<=every*1)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--sub)">${mAxis(m)}</text>`});
   let body='';
-  if(S.assetView==='line'){const line=(key,c,w)=>{let d='',pen=false,dots='';D.forEach((s2,i)=>{if(!s2){pen=false;return}d+=(pen?'L':'M')+x(i)+','+y(s2[key]);pen=true;dots+=`<circle cx="${x(i)}" cy="${y(s2[key])}" r="4.5" fill="${c}" stroke="var(--card)" stroke-width="2"/>`});return`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`+(n<=24?dots:'')};
-    body=line(one[0],one[2],3)}
+  if(S.assetView==='line'){const line=(key,c,w)=>{let d='',pen=false,dots='';D.forEach((s2,i)=>{if(!s2){pen=false;return}const yy=y(tVal(s2,key,nl));d+=(pen?'L':'M')+x(i)+','+yy;pen=true;dots+=`<circle cx="${x(i)}" cy="${yy}" r="${nl>3?3.5:4.5}" fill="${c}" stroke="var(--card)" stroke-width="2"/>`});return`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`+(n<=24&&!(narrow&&nl>3)?dots:'')};
+    body=[...SL].reverse().map(x=>line(x[0],x[2],nl===1||x[0]==='net'?3:2.25)).join('')}
   else{const w=Math.max(4,Math.min(34,bw*.62));D.forEach((s2,i)=>{if(!s2)return;let acc=0;for(const [k,,c] of SER.slice(0,5)){const v=s2[k];if(v<=0)continue;const y1=y(acc+v),y0=y(acc);body+=`<rect x="${x(i)-w/2}" y="${y1}" width="${w}" height="${Math.max(0,y0-y1)}" rx="2" fill="${c}" stroke="var(--bg)" stroke-width="1.5"/>`;acc+=v}
       if(s2.debt>0){const y0=y(0),y1=y(-s2.debt);body+=`<rect x="${x(i)-w/2}" y="${y0}" width="${w}" height="${Math.max(0,y1-y0)}" rx="2" fill="var(--s4)" stroke="var(--bg)" stroke-width="1.5"/>`}});
     let d='',pen=false;D.forEach((s2,i)=>{if(!s2){pen=false;return}d+=(pen?'L':'M')+x(i)+','+y(s2.net);pen=true});body+=`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>`+D.map((s2,i)=>s2?`<circle cx="${x(i)}" cy="${y(s2.net)}" r="4.5" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>`:'').join('')}
   s.innerHTML=g+body+`<line id="xh" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="var(--sub)" stroke-width="1" stroke-dasharray="3 3" style="display:none"/><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent" id="hit"/>`;
   const hit=s.querySelector('#hit'),xh=s.querySelector('#xh');
   hit.onpointerdown=hit.onpointermove=e=>{S.tipOn=hit;const r=s.getBoundingClientRect();const i=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r.left-L)/bw)));xh.setAttribute('x1',x(i));xh.setAttribute('x2',x(i));xh.style.display='';const s2=D[i];
-    showTip(`<b>${mLabel(ms[i])}</b>`+(s2?SER.map(([k,nm,c])=>`<div class="r"><span>${tsw(c,S.assetView==='line')}${nm}</span><span>${won(s2[k])}<em class="tpc">${s2.asset?(s2[k]/s2.asset*100).toFixed(1)+'%':''}</em></span></div>`).join('')+`<div class="r sep"><span>전체 자산</span><span>${won(s2.asset)}<em class="tpc">100.0%</em></span></div>`+`<div class="r"><b>${tsw('var(--ink)',true)}순자산</b><b>${won(s2.net)}</b></div>`:'<div>미입력</div>'),e.clientX,e.clientY)};
+    showTip(`<b>${mLabel(ms[i])}</b>`+(s2?SER.map(([k,nm,c])=>`<div class="r"><span>${tsw(c,S.assetView==='line')}${nm}</span><span>${won(s2[k])}<em class="tpc">${s2.asset?(s2[k]/s2.asset*100).toFixed(1)+'%':''}</em></span></div>`).join('')+`<div class="r sep"><span>${S.assetView==='line'?tsw('var(--s7)',true):''}전체 자산</span><span>${won(s2.asset)}<em class="tpc">100.0%</em></span></div>`+`<div class="r"><b>${tsw('var(--ink)',true)}순자산</b><b>${won(s2.net)}</b></div>`:'<div>미입력</div>'),e.clientX,e.clientY)};
   hit.onpointerleave=e=>{if(e.pointerType!=='mouse')return;xh.style.display='none';if(S.tipOn===hit)hideTip()}}
 
 /* ---------- MONTH INPUT ---------- */
@@ -980,7 +988,7 @@ function importJSON(file){const rd=new FileReader();rd.onload=()=>{let o;try{o=J
 
 /* ---------- render ---------- */
 /* keep sideways scroll across redraws; show the chosen chip fully, with a peek of its neighbour */
-function keepX(L,sx){L.forEach((e,i)=>{if(sx[i]&&sx[i][0]===e.className)e.scrollLeft=sx[i][1];const b=e.matches('.chips2')&&e.querySelector('[aria-pressed="true"]');if(!b)return;
+function keepX(L,sx){L.forEach((e,i)=>{const had=sx[i]&&sx[i][0]===e.className;if(had)e.scrollLeft=sx[i][1];if(!e.matches('.chips2'))return;const b=S.tLast?e.querySelector(`[data-v="${S.tLast}"]`):had?null:e.querySelector('[aria-pressed="true"]');S.tLast='';if(!b)return;
   const r=b.getBoundingClientRect(),c=e.getBoundingClientRect(),pk=44;if(r.left<c.left+pk)e.scrollLeft-=c.left+pk-r.left;else if(r.right>c.right-pk)e.scrollLeft+=r.right-c.right+pk})}
 function render(){needRender=false;hideTip();if(!S.ready)return;while(ros.length)ros.pop().disconnect();renderHeader();const F=flows();const main=$('#main');
   const a=document.activeElement,fk=a&&a.dataset&&a.dataset.f,sel=a&&a.selectionStart!=null&&a.type!=='date'&&a.type!=='month'?[a.selectionStart,a.selectionEnd]:null;
@@ -1036,7 +1044,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act],#prev
   const a=b.dataset.act,st=S.settings,M=S.cur;
   switch(a){
   case'who':S.user=b.dataset.u;savePrefs();renderHeader();break;
-  case'tSer':S.tSer=b.dataset.v;savePrefs();render();break;
+  case'tSer':{const k=b.dataset.v;S.tSers=S.tSers.includes(k)?S.tSers.filter(x=>x!==k):[...S.tSers,k];S.tLast=k;savePrefs();render();const e=document.querySelector(`[data-act=tSer][data-v=${k}]`);if(e)e.focus({preventScroll:true});break}
+  case'tAll':S.tSers=TSER().map(x=>x[0]);savePrefs();render();break;
+  case'tNone':S.tSers=[];savePrefs();render();break;
   case'aView':S.assetView=b.dataset.v;savePrefs();render();break;
   case'aRange':S.assetRange=b.dataset.v==='all'?'all':+b.dataset.v;savePrefs();render();break;
   case'accView':S.accViews[b.dataset.t]=b.dataset.v;savePrefs();render();break;
