@@ -356,6 +356,13 @@ section:not(.det)>.dg>.mon .row.p .nm{display:block;font-size:14px;color:var(--s
 /* signed-in person */
 .me{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border-radius:19px;background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}.me:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
 .mew{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 6px;font-size:15px;font-weight:600}.mew+.note{margin:0 0 14px;font-size:14px;color:var(--sub)}
+
+/* month picker */
+.mpk{border:0;background:none;color:inherit;font:inherit;text-align:center;cursor:pointer;padding:4px 6px;border-radius:12px;min-height:44px;white-space:nowrap}.mpk:hover{background:var(--fill)}.mpk b:after{content:"";display:inline-block;width:7px;height:7px;margin:0 2px 3px 8px;border:solid var(--sub);border-width:0 2px 2px 0;transform:rotate(45deg)}.mpk small{display:block}
+.pky{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.pky b{font-size:19px;font-weight:800}.pky .ib{border:0;background:none;color:var(--sub);font-size:26px;width:48px;height:44px;cursor:pointer}
+.pkg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.pkg button{position:relative;border:0;border-radius:14px;background:var(--fill);color:var(--ink);font:inherit;font-size:16px;font-weight:700;height:56px;cursor:pointer}.pkg .now{box-shadow:inset 0 0 0 2px var(--s1)}.pkg .has:after,.pkn i{content:"";width:5px;height:5px;border-radius:50%;background:var(--s3)}.pkg .has:after{position:absolute;left:50%;bottom:8px;margin-left:-2.5px}
+.pkg [aria-current]{background:var(--s1);color:#fff}.pkg [aria-current].has:after{background:#fff}.pkn{display:flex;align-items:center;gap:7px;margin:12px 0 0;font-size:13px;color:var(--sub)}
+@media(max-width:700px){.mpk{padding:4px 2px}.mpk small{display:none}.mpk b:after{margin-left:6px}}
 /* month-end check and loan preview */
 .simgo{display:inline-grid;place-items:center;border:0!important;background:color-mix(in srgb,var(--go) 11%,transparent)!important;color:var(--go)!important;border-radius:12px;font-size:15px!important;font-weight:700;min-height:44px;padding:0 18px!important;text-decoration:none;margin-top:8px}@media(max-width:700px){.simgo{width:100%}}
 .ck{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.ck:last-child{border:0}.ck b{display:block;font-size:16px}.ck small{display:block;font-size:14px;color:var(--sub);word-break:keep-all}
@@ -378,7 +385,7 @@ section:not(.det)>.dg>.mon .row.p .nm{display:block;font-size:14px;color:var(--s
   <div class="toprow">
     <div class="brand"><h1>우리집 가계부</h1><span id="sync" class="sync">불러오는 중</span></div>
     <div class="ctrls">
-      <div class="mnav"><button class="ib" id="prevM" aria-label="이전 달">‹</button><div><b id="mLabel"></b><small id="mPeriod"></small></div><button class="ib" id="nextM" aria-label="다음 달">›</button></div>
+      <div class="mnav"><button class="ib" id="prevM" aria-label="이전 달">‹</button><button class="mpk" data-act="pickM" aria-haspopup="dialog" title="달 선택"><b id="mLabel"></b><small id="mPeriod"></small></button><button class="ib" id="nextM" aria-label="다음 달">›</button></div>
       <div><span class="who-l">입력하는 사람</span><span class="seg" id="who" role="group" aria-label="입력하는 사람"></span></div>
     </div>
   </div>
@@ -1002,6 +1009,12 @@ function syncMe(){if(!BE||S.mode!=='db')return;const id=BE.uid(),w=S.settings.wh
   const used=['u1','u2'].filter(u=>Object.values(w).includes(u));if(used.length===1){if(asking){asking=false;$('#modal').style.display='none'}setMe(other(used[0]));return}
   const nm=BE.name().replace(/\s/g,''),hit=['u1','u2'].filter(u=>{const n=uname(u).replace(/\s/g,'');return n.length>1&&nm.includes(n)});if(asking)return;if(hit.length===1){setMe(hit[0]);return}
   asking=true;const pick=u=>()=>{asking=false;setMe(u);render()};modal('어느 분인가요?',`<p>${esc(BE.email())} 계정으로 입력한 내용을 누구 이름으로 남길지 골라 주세요.</p><p>한 번만 고르면 다음부터 자동이에요.</p>`,[[uname('u1'),pick('u1'),true],[uname('u2'),pick('u2'),true]])}
+/* month picker: year on top, twelve months below */
+const mHas=M=>{const d=S.months[M];if(!d)return false;const any=o=>Object.values(o||{}).some(v=>isO(v)?any(v):!mtv(v));return !!((d.expenses||[]).length||(d.transfers||[]).length||any(d.incomes)||any(d.balances)||any(d.loanBal)||any(d.loanPays))};
+function pickHTML(y){const now=ledgerOf(today());return`<div class="pky"><button class="ib" data-act="pkY" data-y="${y-1}" aria-label="이전 해" ${y<=1900?'disabled':''}>‹</button><b aria-live="polite">${y}년</b><button class="ib" data-act="pkY" data-y="${y+1}" aria-label="다음 해">›</button></div>
+  <div class="pkg">${[...Array(12)].map((_,i)=>{const M=`${y}-${String(i+1).padStart(2,'0')}`,h=mHas(M);return`<button data-act="pkM" data-m="${M}" class="${h?'has':''} ${M===now?'now':''}" ${M===S.cur?'aria-current="true"':''} aria-label="${mLabel(M)}${M===now?', 이번 달':''}${h?', 기록 있음':''}">${i+1}월</button>`}).join('')}</div><p class="pkn"><i></i>기록이 있는 달</p>`}
+function goMonth(M){$('#modal').style.display='none';S.edit=null;S.cur=M;render()}
+function openPick(){if(!S.cur)return;modal('달 선택',`<div id="pk">${pickHTML(pm(S.cur)[0])}</div>`,[['닫기',null],['이번 달로',()=>goMonth(ledgerOf(today()))]]);const e=document.querySelector('#pk [aria-current]');if(e)e.focus()}
 function render(){needRender=false;hideTip();if(!S.ready)return;syncMe();while(ros.length)ros.pop().disconnect();renderHeader();const F=flows();const main=$('#main');
   const a=document.activeElement,fk=a&&a.dataset&&a.dataset.f,sel=a&&a.selectionStart!=null&&a.type!=='date'&&a.type!=='month'?[a.selectionStart,a.selectionEnd]:null;
   const SX='.chips2,.scroll',sx=S.rt===S.tab+S.sub?[...main.querySelectorAll(SX)].map(e=>[e.className,e.scrollLeft]):[];S.rt=S.tab+S.sub;
@@ -1060,6 +1073,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act],#prev
   case'tSer':{const k=b.dataset.v;S.tSers=S.tSers.includes(k)?S.tSers.filter(x=>x!==k):[...S.tSers,k];S.tLast=k;savePrefs();render();const e=document.querySelector(`[data-act=tSer][data-v=${k}]`);if(e)e.focus({preventScroll:true});break}
   case'tAll':S.tSers=TSER().map(x=>x[0]);savePrefs();render();break;
   case'tNone':S.tSers=[];savePrefs();render();break;
+  case'pickM':openPick();break;
+  case'pkY':{const y=+b.dataset.y,nx=b.getAttribute('aria-label')==='다음 해';$('#pk').innerHTML=pickHTML(y);const e=document.querySelectorAll('#pk .pky .ib')[nx?1:0];if(e)e.focus();break}
+  case'pkM':goMonth(b.dataset.m);break;
   case'aView':S.assetView=b.dataset.v;savePrefs();render();break;
   case'aRange':S.assetRange=b.dataset.v==='all'?'all':+b.dataset.v;savePrefs();render();break;
   case'accView':S.accViews[b.dataset.t]=b.dataset.v;savePrefs();render();break;
