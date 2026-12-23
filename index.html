@@ -597,13 +597,13 @@ function flowHTML(A,M){const has1=A.income||A.spend||A.loan;if(!has1)return`<div
    <div class="halves"><div>${parts.map(([k,n,v])=>{const neg=k==='rest'&&A.rest<0;return pRow(FIC[k],k==='rest'?REST:CATC[k],k==='rest'?(neg?'모자란 돈':'남은 돈'):n,'',`<span class="${neg?'dn':''}">${won(neg?-A.rest:v)}</span><small>${neg?'수입보다 더 나갔어요':pc(v)?'수입의 '+pc(v):'&nbsp;'}</small>`,FHREF[k])}).join('')}</div></div></div>`}
 
 /* living budget: how much is left, and what used it */
-function budHTML(A,M,F){const B=A.budget,U=A.c.living;if(!B)return`<div class="pc bud"><div class="k">${mShort(M)} 생활비 예산</div><h2 style="margin:6px 0 14px">${U?`이번 달 생활비로 ${manwon(U)} 썼어요`:'예산을 정하면 얼마 남았는지 보여요'}</h2>${linkBtn('#setup-basic','예산 정하기')}</div>`;
+function budHTML(A,M,F){const B=A.budget,U=A.c.living;if(!B)return`<div class="pc bud"><div class="k">${mShort(M)} 공동 생활비 예산</div><h2 style="margin:6px 0 14px">${U?`이번 달 공동 생활비로 ${manwon(U)} 썼어요`:'예산을 정하면 얼마 남았는지 보여요'}</h2>${linkBtn('#setup-basic','예산 정하기')}</div>`;
   const r=U/B,over=r>1,L=B-U,by={};for(const f of F)if(f.m===M&&f.cat==='living'){const n=(f.r.name||'').trim()||'항목명 없음';by[n]=(by[n]||0)+f.amt}
   const top=Object.entries(by).sort((a,b)=>b[1]-a[1]),show=top.slice(0,top.length>4?3:4),etc=top.slice(show.length).reduce((a,x)=>a+x[1],0);if(etc)show.push([`그 밖에 ${top.length-3}개`,etc]);
   const c=over?'var(--crit)':'var(--s2)';
   const g=S.budgetView==='donut'?`<div class="donut"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="76" fill="none" stroke="var(--fill)" stroke-width="30"/>${U?`<circle cx="100" cy="100" r="76" fill="none" stroke="${c}" stroke-width="30" stroke-dasharray="${Math.min(1,r)*477.5} 478" transform="rotate(-90 100 100)"/>`:''}</svg><div class="dc"><small>사용</small><b>${pct1(r)}</b></div></div>`
    :`<div class="meter ${over?'over':''}" role="meter" aria-valuenow="${Math.round(r*100)}" aria-valuemin="0" aria-valuemax="100" aria-label="생활비 예산 사용률"><i style="width:${Math.min(100,r*100)}%"></i></div>`;
-  return`<div class="pc bud"><div class="chead"><span class="k">${mShort(M)} 생활비 예산</span>${segHTML('bView',S.budgetView,[['bar','막대'],['donut','도넛']],'예산 보기')}</div><div class="big ${over?'dn':''}">${won(Math.abs(L))} ${over?'초과':'남음'}</div>
+  return`<div class="pc bud"><div class="chead"><span class="k">${mShort(M)} 공동 생활비 예산</span>${segHTML('bView',S.budgetView,[['bar','막대'],['donut','도넛']],'예산 보기')}</div><div class="big ${over?'dn':''}">${won(Math.abs(L))} ${over?'초과':'남음'}</div>
    ${g}<div class="ends"><span><b>${won(U)}</b> 사용${S.budgetView==='donut'?'':` (${pct1(r)})`}</span><span>예산 ${won(B)}</span></div>
    ${show.length?`<div class="items">${show.map(([n,v])=>`<a href="#input-living"><span>${esc(n)}</span><i style="--w:${v/show.reduce((a,x)=>Math.max(a,x[1]),1)*100}%"></i><b>${won(v)}</b></a>`).join('')}</div>`:''}</div>`}
 
