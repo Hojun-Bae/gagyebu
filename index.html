@@ -258,6 +258,22 @@ details.pc summary{padding:22px 28px}details.pc .in{padding:0 28px 22px}details.
 
 @media(max-width:700px){.acts2 .btn{flex:1}.acts2 .btn.ghost{background:var(--card)}.ln .row.p{min-height:40px}}
 @media(min-width:701px){.bk{min-height:42px;margin-bottom:12px;background:var(--card)!important}.dg>.acts2{justify-content:flex-start}.dg>.acts2 .btn{padding-inline:26px}.dg>.acts2 .btn.ghost{background:var(--card)}}
+/* phone: assets and debts as two-column tiles so they fit one screen */
+@media(max-width:700px){
+.pc,.card{padding:16px}.net .big,.mon .big{font-size:28px;margin:1px 0 2px}.pc p{font-size:14px}.pc.net>.rows.halves{margin-top:4px}
+.halves>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.halves .gt{grid-column:1/-1;border:0;margin:0!important;padding:9px 2px 0;font-size:14px}
+.halves a.row{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr);gap:1px 7px;align-content:start;min-height:0;padding:9px 11px;background:var(--fill);border-radius:13px}
+.halves a.row .ic{width:22px;height:22px}.halves a.row .ic svg{width:13px;height:13px;stroke-width:2.4}.halves a.row .ch{display:none}
+.halves a.row .nm{font-size:14px;font-weight:600}.halves a.row .nm small{display:none}.halves a.row .vl{grid-column:1/-1;text-align:left;font-size:16px;line-height:1.35}.halves a.row .vl small{font-size:12px;line-height:1.3}
+.halves a.row:active{filter:brightness(.96)}.halves .row.p,.halves>div>p{grid-column:1/-1}
+section:not(.det)>.mon .rows,.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
+section:not(.det)>.mon .row.p,.trio div{display:block;min-height:0;padding:9px 8px;background:var(--fill);border-radius:13px}
+section:not(.det)>.mon .row.p .nm,.trio span{display:block;font-size:13px;color:var(--sub)}section:not(.det)>.mon .row.p .vl,.trio b{display:block;text-align:left;font-size:clamp(11.5px,3.45vw,14.5px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+details.pc{padding:0}details.pc summary{padding:14px 16px}details.pc .in{padding:0 16px 14px}
+details .halves a.row .nm small{display:block;font-size:12px;line-height:1.3}
+.card .big{font-size:28px}.meter{margin:8px 0 4px}
+}
 </style>
 </head>
 <body>
