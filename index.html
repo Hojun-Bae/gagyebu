@@ -328,6 +328,8 @@ section:not(.det)>.dg>.mon .row.p .nm{display:block;font-size:14px;color:var(--s
 @media(min-width:701px) and (max-width:1200px){.tl4>div{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:701px) and (max-width:880px){.brand h1{display:none}.tabs{gap:0}.tabs a{padding:9px 7px;font-size:14px}}
 @media(max-width:374px){.spk{grid-template-columns:36px minmax(72px,1fr) 40px auto;gap:0 8px}}
+/* text-only rows have no icon column, wherever they sit */
+.row.p,.halves .row.p{grid-template-columns:minmax(0,1fr) auto}
 </style>
 </head>
 <body>
