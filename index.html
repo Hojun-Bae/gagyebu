@@ -290,6 +290,9 @@ section:not(.det)>.dg>.mon .row.p .nm{display:block;font-size:14px;color:var(--s
 }
 @media(min-width:701px) and (max-width:1150px){details .halves>div{grid-template-columns:repeat(3,minmax(0,1fr))}.halves a.row .vl{font-size:17px}}
 @media(min-width:701px){section:not(.det)>.dg>.mon{display:flex;flex-direction:column}section:not(.det)>.dg>.mon .rows{flex:1;grid-auto-rows:1fr}section:not(.det)>.dg>.mon .row.p{display:grid;align-content:center;grid-template-columns:minmax(0,1fr)}}
+/* tiles: rows are split evenly in balance() and always fill the width */
+.halves>div,.hubs{--g:10px;display:flex!important;flex-wrap:wrap;gap:var(--g)!important}.halves>div>*{flex:0 0 100%}
+@media(max-width:700px){.halves>div{--g:7px}}
 </style>
 </head>
 <body>
@@ -543,6 +546,8 @@ function phoneAssets(){const st=S.settings,ks=Object.keys(S.months).filter(k=>sn
     return`<details class="pc" ${i===0?'open':''}><summary><b>${mLabel(M)}</b><span class="vl">${won(n.net)}${pDelta(n.net,pv?pv[1].net:null)}</span><i class="ch"></i></summary><div class="in halves"><div><div class="gt" style="margin-top:0"><span>자산</span><b>${won(n.asset)}</b></div>${st.accounts.map(a=>{const r=balAt(M,a);return pRow(a.type,TC[a.type],a.name,`${ATN[a.type]} · ${oname(a.owner)}${r&&!r.own?' · 지난 시세':''}`,r?won(r.v):'<span style="color:var(--sub)">미입력</span>','#assets-'+a.type)}).join('')}</div>
     <div><div class="gt" ${MOB?'':'style="margin-top:0"'}><span>부채</span><b>${won(n.debt)}</b></div>${st.loans.map(l=>{const r=loanBalAt(M,l);return r?pRow('debt','var(--s4)',l.name,r.own?'':'자동 계산',won(r.v),'#assets-debt'):''}).join('')}${pay.length?`<div class="gt"><span>대출 상환</span></div>${pay.map(([l,v])=>`<div class="row p"><span class="nm" style="font-weight:500">${esc(l.name)}</span><span class="vl">${won(num(v.principal)+num(v.interest))}<small>원금 ${manwon(num(v.principal))} · 이자 ${manwon(num(v.interest))}</small></span></div>`).join('')}`:''}</div></div></details>`}).join('')}</section>`}
 
+function balance(root){for(const g of root.querySelectorAll('.halves>div,.hubs')){const it=[...g.children].filter(e=>e.matches('a.row'));const n=it.length;if(!n)continue;const max=g.matches('.hubs')?(innerWidth<1000?3:5):MOB?2:g.closest('details')?4:3;
+  const rows=Math.ceil(n/max),lo=Math.floor(n/rows),ex=n%rows;let i=0;for(let r=0;r<rows;r++){const k=lo+(r<ex?1:0);for(let c=0;c<k;c++)it[i++].style.flex=`0 0 calc((100% - ${k-1} * var(--g)) / ${k} - .02px)`}}}
 function phoneFrame(){const on=MOB&&!!S.sub;document.body.classList.toggle('insub',on);document.body.dataset.tab=S.tab;const h=$('#subh');h.className=on?'on':'';h.innerHTML=on?`<button data-act="back" aria-label="뒤로">‹</button><b>${S.tab==='input'&&S.sub!=='bal'?mShort(S.cur)+' ':''}${esc(S.sub==='loan'?(S.tab==='input'?'대출 상환':'대출'):(S.tab==='assets'?ATN[S.sub]:'')||CATN[S.sub]||SUBT[S.sub]||'')}</b>`:''}
 
 function renderSheet(){const el=$('#sheet');const d=S.months[S.cur];const r=S.edit&&d&&(d.expenses||[]).find(x=>x.id===S.edit);if(!MOB||S.tab!=='input'||!r){S.edit=null;el.className='';el.innerHTML='';document.body.style.overflow='';return}
@@ -745,7 +750,7 @@ function updateOuts(){if(S.tab!=='input')return;const M=S.cur,F=flows(),A=agg(M,
   set('inc.u1',won(A.inc.u1));set('inc.u2',won(A.inc.u2));set('inc.all',won(A.income));for(const [k] of CATS)set('cat.'+k,won(A.c[k]));set('lp.all',won(A.loan));
   for(const [k,v] of Object.entries(d.loanPays||{}))set('lp.'+k,won(num(v.principal)+num(v.interest)));const sn=snap(M);set('net',sn?won(sn.net):'미입력');
   const s=$('#strip');if(s)s.innerHTML=stripHTML(A);
-  if(!MOB){const hb=$('#hub');if(hb)hb.innerHTML=hubHTML(F)}
+  if(!MOB){const hb=$('#hub');if(hb){hb.innerHTML=hubHTML(F);balance(hb)}}
   for(const r of d.expenses){const e=document.querySelector(`[data-o="badge.${CSS.escape(r.id)}"]`);if(e)e.innerHTML=badgeHTML(r,M,F);const pi=document.querySelector(`[data-f="exp.${CSS.escape(r.id)}.payDate"]`);if(pi&&pi!==document.activeElement){const v=effPay(r,M);if(pi.value!==v)pi.value=v}}}
 
 /* ---------- ASSETS ---------- */
@@ -809,7 +814,7 @@ function render(){needRender=false;hideTip();if(!S.ready)return;while(ros.length
   const a=document.activeElement,fk=a&&a.dataset&&a.dataset.f,sel=a&&a.selectionStart!=null&&a.type!=='date'&&a.type!=='month'?[a.selectionStart,a.selectionEnd]:null;
   main.innerHTML=S.tab==='dash'?renderDash(F):S.tab==='input'?renderInput(F):S.tab==='assets'?(S.sub?detailHTML(S.sub):phoneAssets()):S.tab==='setup'?renderSetup():renderHistory();
   if(S.tab==='dash'){const s=$('#aSvg');if(s)observe(s,drawAssets)}if(S.tab==='dash'||S.tab==='assets'){for(const c of document.querySelectorAll('svg[data-chart]'))observe(c,()=>drawAcc(c))}
-  if(S.tab==='dash')phoneDash(main,F);if(S.tab==='input'||S.tab==='setup')phoneSub(main,F);phoneTables(main);phoneFrame();renderSheet();
+  if(S.tab==='dash')phoneDash(main,F);if(S.tab==='input'||S.tab==='setup')phoneSub(main,F);phoneTables(main);balance(main);phoneFrame();renderSheet();
   if(fk){const e=document.querySelector(`[data-f="${CSS.escape(fk)}"]`);if(e){e.focus();if(sel)try{e.setSelectionRange(sel[0],sel[1])}catch(_){}}}}
 function boot(){if(!S.cur)S.cur=ledgerOf(today());route();addEventListener('hashchange',()=>{S.nav=true;route()})}
 function route(){const [h,sub]=location.hash.slice(1).split('-');S.tab=TABS.some(t=>t[0]===h)?h:'dash';S.sub=(SECK[S.tab]||S.tab==='assets'&&isDet(sub))&&sub||null;S.open='';const same=!MOB&&S.tab===S.last;S.last=S.tab;render();if(!same)scrollTo(0,0)}
