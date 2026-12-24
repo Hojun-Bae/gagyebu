@@ -1,6 +1,6 @@
 // 우리집 가계부: 인터넷이 없어도 화면이 열리게 한다. 가계부 내용은 여기에 담지 않는다.
-const C = 'gagyebu-shell-1', SDK = 'https://www.gstatic.com/firebasejs/13.4.0/firebase-';
-const SHELL = ['./', 'config.js', 'backend.js?v=3', SDK + 'app-compat.js', SDK + 'auth-compat.js', SDK + 'firestore-compat.js'];
+const C = 'gagyebu-shell-2', SDK = 'https://www.gstatic.com/firebasejs/13.4.0/firebase-';
+const SHELL = ['./', 'config.js', 'backend.js?v=4', SDK + 'app-compat.js', SDK + 'auth-compat.js', SDK + 'firestore-compat.js'];
 const keep = async (req, res) => { if (res && (res.ok || res.type === 'opaque')) (await caches.open(C)).put(req, res.clone()); return res; };
 self.addEventListener('install', e => e.waitUntil(Promise.all(SHELL.map(async u => {
   const r = new Request(u, u.startsWith('http') ? { mode: 'no-cors' } : { cache: 'no-cache' });

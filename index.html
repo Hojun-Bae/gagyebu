@@ -487,6 +487,13 @@ button.tyh{grid-template-columns:30px minmax(0,1fr) auto 14px!important;gap:10px
 #off{max-width:1360px;margin:10px auto 0;padding:0 max(2.5vw,20px);display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font-size:14px}#off[hidden]{display:none}#off b{font-weight:700}#off b:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--s4);margin-right:8px}#off span{color:var(--sub);font-size:13px}@media(max-width:700px){#off{padding:0 18px;margin-top:4px}}
 .cha .seg button+button{margin-right:0}
 .tyx>.ch{display:block!important;width:9px;height:9px;border:solid var(--sub);border-width:0 2px 2px 0;background:none;transform:rotate(45deg) translate(-2px,-2px)!important;justify-self:center}.tyx>.ch:before,.tyx>.ch:after{content:none}.tyx[aria-expanded=true]>.ch{transform:rotate(-135deg) translate(-2px,-2px)!important}
+
+/* tap a person to see only theirs */
+.owl>button{flex:1;min-width:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:12px}.owt{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.owt span{font-weight:500;font-size:12.500px;white-space:nowrap}.owt button{border:0;background:none;color:var(--go);font:inherit;font-size:13.500px;font-weight:700;padding:4px 0;margin:-4px 0;cursor:pointer}
+.owp .owl>button,.owp .owl>button:first-child{padding:10px 20px}.owp .owl{margin:0 -14px;gap:4px}.owp .owl>button+button{border-left:0}.owp .owl>button[aria-pressed=true]{background:var(--card);box-shadow:inset 0 0 0 2px var(--o)}.owp .owl>button:hover:not([aria-pressed=true]){background:color-mix(in srgb,var(--ink) 4%,transparent)}.owp .owl>button b,.owp .owl>button small{display:block}
+@media(max-width:700px){.owp .owl{margin:0 -7px}.owp .owl>button,.owp .owl>button:first-child{display:grid;width:100%;grid-template-columns:30px minmax(0,1fr) auto;gap:0 2px;align-items:center;padding:7px}.owp .owl>button+button{border-top:0}.owt span{font-size:12px}}
+.thm{display:flex;max-width:460px;margin-top:12px}.thm button{flex:1;min-height:46px}
+.tyb.one .tyh[aria-expanded=true]>b{visibility:hidden}
 </style>
 </head>
 <body>
@@ -513,7 +520,7 @@ button.tyh{grid-template-columns:30px minmax(0,1fr) auto 14px!important;gap:10px
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
-<script src="backend.js?v=3"></script>
+<script src="backend.js?v=4"></script>
 <script>
 {
 /* ---------- constants ---------- */
@@ -561,8 +568,8 @@ function defSettings(){return{users:[{name:'사용자1'},{name:'사용자2'}],st
 function defMonth(){return{incomes:{u1:{base:'',extra:'',bonus:''},u2:{base:'',extra:'',bonus:''}},expenses:[],loanPays:{},balances:{},loanBal:{},transfers:[],budget:''}}
 const prefs=lsGet('gagyebu-prefs',{});
 const S={settings:defSettings(),months:{},logs:[],cur:null,user:prefs.user||'u1',ready:false,mode:'loading',tab:'dash',
-  assetView:prefs.assetView||'line',assetRange:prefs.assetRange||12,allocView:prefs.allocView||'bar',budgetView:prefs.budgetView||'bar',accViews:Object.assign({invest:'line',pension:'line',realty:'line'},prefs.accViews||{}),sort:prefs.sort||{k:'',d:1},tSers:Array.isArray(prefs.tSers)&&prefs.tSers.length?prefs.tSers.map(String):[String(prefs.tSer||'net')],tLast:'',hide:!!prefs.hide,tyo:prefs.tyo||{},tPct:!!prefs.tPct,ro:false};
-function savePrefs(){lsSet('gagyebu-prefs',{user:S.user,assetView:S.assetView,assetRange:S.assetRange,allocView:S.allocView,budgetView:S.budgetView,accViews:S.accViews,sort:S.sort,tSers:S.tSers,hide:S.hide,tyo:S.tyo,tPct:S.tPct})}
+  assetView:prefs.assetView||'line',assetRange:prefs.assetRange||12,allocView:prefs.allocView||'bar',budgetView:prefs.budgetView||'bar',accViews:Object.assign({invest:'line',pension:'line',realty:'line'},prefs.accViews||{}),sort:prefs.sort||{k:'',d:1},tSers:Array.isArray(prefs.tSers)&&prefs.tSers.length?prefs.tSers.map(String):[String(prefs.tSer||'net')],tLast:'',hide:!!prefs.hide,tyo:prefs.tyo||{},tPct:!!prefs.tPct,ro:false,theme:prefs.theme||'',own:'',tyf:{}};
+function savePrefs(){lsSet('gagyebu-prefs',{user:S.user,assetView:S.assetView,assetRange:S.assetRange,allocView:S.allocView,budgetView:S.budgetView,accViews:S.accViews,sort:S.sort,tSers:S.tSers,hide:S.hide,tyo:S.tyo,tPct:S.tPct,theme:S.theme})}
 const uname=u=>(S.settings.users[u==='u2'?1:0]||{}).name||(u==='u2'?'사용자2':'사용자1');
 const oname=o=>o==='joint'?'공동':uname(o);
 const card=id=>S.settings.cards.find(c=>c.id===id);
@@ -656,19 +663,18 @@ let rTimer=0,needRender=false;
 function remoteRender(){if(asking)syncMe();clearTimeout(rTimer);rTimer=setTimeout(()=>{const a=document.activeElement;if(a&&a.closest&&a.closest(EDIT_AREA)&&/INPUT|TEXTAREA/.test(a.tagName)&&(composing||unsaved())){needRender=true;return}render()},120)}
 async function connect(){
   let db=null;
-  if(BE){db=await BE.connect($('#main'),setSync);$('#main').innerHTML='<div class="loading">불러오는 중…</div>'}
+  if(BE){openCached();db=await BE.connect($('#main'),setSync);if(S.ro&&S.roU!==BE.uid()){closeCached();dropCached()}if(!S.ro)$('#main').innerHTML='<div class="loading">불러오는 중…</div>'}
   else try{if(window.claude&&typeof window.claude.use==='function'){db=await window.claude.use('db');try{DL=await window.claude.use('downloads')}catch(_){}}}catch(e){db=null}
   if(!db){startLocal();return}
   DB=db;S.mode='db';let gotS=false,gotM=false;
   const tm=setTimeout(()=>{setSync('저장소 연결이 늦어지고 있어요',true);if(!S.ready)$('#main').innerHTML='<div class="loading">저장소에 연결하지 못했어요. 인터넷 연결을 확인해 주세요. 연결되면 자동으로 열려요.</div>'},10000);
-  const fail=e=>{clearTimeout(tm);clearTimeout(t2);if(/permission/.test((e&&e.code)||'')){dropCached();S.ready=false}setSync('불러오지 못했어요',true);if(BE)BE.explain($('#main'),e);else if(!S.ready)$('#main').innerHTML='<div class="loading">데이터를 불러오지 못했어요. 접근 권한을 확인한 뒤 다시 열어 주세요.</div>'};
-  const done=()=>{if(gotS&&gotM&&!S.ready){clearTimeout(tm);clearTimeout(t2);S.ready=true;setSync('저장됨');if(S.up){autoFill();render();toast('다시 연결됐어요. 이제 입력할 수 있어요')}else boot()}};
-  const t2=setTimeout(openCached,navigator.onLine===false?300:4000);
-  BASE['hb/settings']=clone(S.settings=normSettings(null));
-  DB.doc('hb/settings').onSnapshot(sn=>{const live=!sn.metadata.fromCache;if(S.ro){if(!live)return;leaveCached()}if(live)gotS=true;if(sn.exists&&absorb('hb/settings',normSettings(clone(sn.data())))&&S.ready)remoteRender();done();if(S.ready&&live)clearTimeout(tm)},fail);
-  DB.collection('months').onSnapshot(sn=>{const live=!sn.metadata.fromCache;if(S.ro){if(!live)return;leaveCached()}if(live)gotM=true;let ch=false;const seen=new Set();for(const d of sn.docs){seen.add(d.id);if(absorb(mp(d.id),clone(d.data()||{})))ch=true}
+  const fail=e=>{clearTimeout(tm);if(/permission/.test((e&&e.code)||'')){closeCached();dropCached();S.ready=false}else if(S.ro)return;setSync('불러오지 못했어요',true);if(BE)BE.explain($('#main'),e);else if(!S.ready)$('#main').innerHTML='<div class="loading">데이터를 불러오지 못했어요. 접근 권한을 확인한 뒤 다시 열어 주세요.</div>'};
+  const done=()=>{if(gotS&&gotM&&!S.ready){clearTimeout(tm);S.ready=true;setSync('저장됨');if(S.up)wentLive();else boot()}};
+  {const z=normSettings(null);BASE['hb/settings']=clone(z);if(S.ro)LV={s:z,m:{}};else S.settings=z}const both=()=>gotS&&gotM;
+  DB.doc('hb/settings').onSnapshot(sn=>{const live=!sn.metadata.fromCache;if(S.ro&&!live)return;liveStep(both,()=>{if(live)gotS=true;if(sn.exists&&absorb('hb/settings',normSettings(clone(sn.data())))&&S.ready)remoteRender();done();if(S.ready&&live)clearTimeout(tm)})},fail);
+  DB.collection('months').onSnapshot(sn=>{const live=!sn.metadata.fromCache;if(S.ro&&!live)return;liveStep(both,()=>{if(live)gotM=true;let ch=false;const seen=new Set();for(const d of sn.docs){seen.add(d.id);if(absorb(mp(d.id),clone(d.data()||{})))ch=true}
     if(live)for(const k of Object.keys(S.months)){const q=pend[mp(k)];if(!seen.has(k)&&BASE[mp(k)]&&!(q&&(q.timer||q.busy||q.reasons.size))){delete S.months[k];delete BASE[mp(k)];ch=true}}
-    if(ch&&S.ready)remoteRender();done()},fail);
+    if(ch&&S.ready)remoteRender();done()})},fail);
   DB.collection('logs').orderBy('t','desc').limit(200).onSnapshot(sn=>{S.logs=sn.docs.map(d=>d.data());if(S.ready&&S.tab==='history')remoteRender()},()=>{});
 }
 
@@ -691,7 +697,7 @@ document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.clo
 const MQ=matchMedia('(max-width:700px)');let MOB=MQ.matches;MQ.addEventListener('change',e=>{MOB=e.matches;S.edit=null;render()});
 const EDIT_AREA='#main,#sheet';
 const TICO={dash:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',input:'<path d="M5 4h14v16H5zM9 9h6M9 13h6"/>',assets:'<path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/>',setup:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',history:'<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.5"/>'};
-const ICO={checking:'<path d="M4 7h14a2 2 0 012 2v9H6a2 2 0 01-2-2zM4 7l11-3v3M16 13h1"/>',savings:'<ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.700 3.100 3 7 3s7-1.300 7-3V7M5 12v5c0 1.700 3.100 3 7 3s7-1.300 7-3v-5"/>',invest:'<path d="M4 17l5-5 4 3 7-8M15 7h5v5"/>',pension:'<path d="M4 12a8 8 0 0116 0zM12 12v6a2 2 0 004 0M12 4V3"/>',realty:'<path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/>',
+const ICO={look:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/>',checking:'<path d="M4 7h14a2 2 0 012 2v9H6a2 2 0 01-2-2zM4 7l11-3v3M16 13h1"/>',savings:'<ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.700 3.100 3 7 3s7-1.300 7-3V7M5 12v5c0 1.700 3.100 3 7 3s7-1.300 7-3v-5"/>',invest:'<path d="M4 17l5-5 4 3 7-8M15 7h5v5"/>',pension:'<path d="M4 12a8 8 0 0116 0zM12 12v6a2 2 0 004 0M12 4V3"/>',realty:'<path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/>',
 debt:'<path d="M4 9l8-5 8 5zM6 9v8M10 9v8M14 9v8M18 9v8M4 20h16"/>',income:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',fixed:'<path d="M4 12a8 8 0 0114-5l2 2M20 4v5h-5M20 12a8 8 0 01-14 5l-2-2M4 20v-5h5"/>',living:'<path d="M3 5h3l2 10h10l2-7H7"/><circle cx="9" cy="19" r="1.300"/><circle cx="17" cy="19" r="1.300"/>',allow:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/>',save:'<path d="M12 20V9M7 13l5-5 5 5M5 4h14"/>',
 carry:'<path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"/>',bal:'<path d="M5 12l5 5L20 7"/>',tr:'<path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>',card:'<path d="M3 6h18v12H3zM3 10h18M7 15h3"/>',tag:'<path d="M4 4h8l8 8-8 8-8-8zM8 8h.010"/>',copy:'<path d="M8 8h12v12H8zM16 8V4H4v12h4"/>'};
 const pIcon=(k,c)=>`<span class="ic" style="--c:${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg></span>`;
@@ -774,8 +780,8 @@ function typesHTML(M){const ms=assetMonths();const T=['invest','pension','realty
 function dashHTML(F){const M=S.cur,A=agg(M,F);return`<section class="band dash"><div class="dg">${closeBanner(M,F)}${netHTML(M)}${/*flow*/flowHTML(A,M)}${/*bud*/budHTML(A,M,F)}${indHTML(M,F)}${/*trend*/trendHTML()}${/*types*/typesHTML(M)}</div></section>`}
 
 /* month input and settings: a list first, then one section per page */
-const SECK={input:[[/^수입/,'income'],[/고정비$/,'fixed'],[/생활비$/,'living'],[/용돈$/,'allow'],[/^정기/,'save'],[/^다른 달/,'carry'],[/^대출/,'loan'],[/^월말 마감/,'close'],[/^월말/,'bal'],[/^내부/,'tr']],setup:[[/^기본/,'basic'],[/^월 기준일/,'day'],[/^계좌/,'acc'],[/^카드/,'card'],[/^대출/,'loan'],[/^매달/,'rec'],[/^자주/,'pre'],[/^계정/,'me']]};
-const SUBT={income:'수입',carry:'이월 출금',bal:'월말 잔액',close:'마감 확인',tr:'내부 이체',basic:'이름과 예산',day:'월 기준일',rec:'매달 나가는 돈',acc:'계좌',card:'카드',pre:'자주 쓰는 항목명',me:'계정'};
+const SECK={input:[[/^수입/,'income'],[/고정비$/,'fixed'],[/생활비$/,'living'],[/용돈$/,'allow'],[/^정기/,'save'],[/^다른 달/,'carry'],[/^대출/,'loan'],[/^월말 마감/,'close'],[/^월말/,'bal'],[/^내부/,'tr']],setup:[[/^기본/,'basic'],[/^월 기준일/,'day'],[/^계좌/,'acc'],[/^카드/,'card'],[/^대출/,'loan'],[/^화면/,'look'],[/^매달/,'rec'],[/^자주/,'pre'],[/^계정/,'me']]};
+const SUBT={income:'수입',carry:'이월 출금',bal:'월말 잔액',close:'마감 확인',tr:'내부 이체',basic:'이름과 예산',day:'월 기준일',rec:'매달 나가는 돈',look:'화면 밝기',acc:'계좌',card:'카드',pre:'자주 쓰는 항목명',me:'계정'};
 function phoneSub(main,F){const T=S.tab,sec=main.querySelector('section'),M=S.cur,st=S.settings;const by={};for(const x of sec.querySelectorAll('.sec')){const t=x.querySelector('h3').textContent.trim();const f=SECK[T].find(([re])=>re.test(t));if(f)by[f[1]]=x}
   if(S.sub&&!by[S.sub])S.sub=null;
   if(!MOB){if(!S.sub)S.sub=T==='input'?'income':'basic';sec.classList.add('pane');if(T==='setup')sec.classList.add('two');by[S.sub].classList.add('cur');sec.insertAdjacentHTML('afterbegin',`<div id="hub">${hubHTML(F)}</div>`);return}
@@ -794,7 +800,7 @@ function hubHTML(F){const T=S.tab,M=S.cur,st=S.settings;let h;const G='light-dar
     <div class="pc"><h2>월말 정리</h2><div class="rows">${R.bal}${R.cl}${R.tr}
     <button class="row" data-act="importPrev">${pIcon('copy',G)}<span class="nm">지난달 항목 불러오기<small>반복되는 항목을 복사해요</small></span><span class="vl"></span><i class="ch"></i></button></div></div>
     <div class="cta tab"><button class="btn" data-act="addExp" data-cat="living">지출 추가하기</button></div>`}
-  else{const pc=Object.values(st.presets).reduce((a,x)=>a+x.length,0);h=`<div class="pc"><h2>기본</h2><div class="rows">${pRow('allow','var(--s1)','이름과 예산','',esc(st.users.map(u=>u.name).join(', ')),'#setup-basic',1)}${pRow('carry','var(--s1)','월 기준일','',`매달 ${startDay(M)}일`,'#setup-day',1)}</div></div>
+  else{const pc=Object.values(st.presets).reduce((a,x)=>a+x.length,0);h=`<div class="pc"><h2>기본</h2><div class="rows">${pRow('allow','var(--s1)','이름과 예산','',esc(st.users.map(u=>u.name).join(', ')),'#setup-basic',1)}${pRow('carry','var(--s1)','월 기준일','',`매달 ${startDay(M)}일`,'#setup-day',1)}${pRow('look','var(--s1)','화면 밝기','',THEMES.find(x=>x[0]===(S.theme||''))[1],'#setup-look',1)}</div></div>
     <div class="pc"><h2>자산과 부채</h2><div class="rows">${pRow('checking','var(--s3)','계좌','',st.accounts.length+'개','#setup-acc',1)}${pRow('card','var(--s2)','카드','',st.cards.length+'개','#setup-card',1)}${pRow('debt','var(--s4)','대출','',st.loans.length+'개','#setup-loan',1)}</div></div>
     <div class="pc"><h2>입력 편하게</h2><div class="rows">${pRow('copy','var(--s3)','매달 나가는 돈','',st.recur.length?st.recur.length+'개':'등록하기','#setup-rec',1)}${pRow('tag',G,'자주 쓰는 항목명','',pc+'개','#setup-pre',1)}</div></div>${BE?`<div class="pc"><h2>그 밖에</h2><div class="rows">${pRow('allow',G,'계정','',esc(BE.email()),'#setup-me',1)}</div></div>`:''}`}
   return h}
@@ -831,20 +837,21 @@ const loanOwner=l=>l.owner||(acct(l.accountId)||{}).owner||'joint';
 const ownTag=o=>`<em class="ow" style="--o:${OWNC[o]||OWNC.joint}">${esc(oname(o||'joint'))}</em>`;
 const ownRow=(html,o)=>html.replace('class="row"',`class="row own" style="--o:${OWNC[o]||OWNC.joint}"`).replace('@@OWN@@',ownTag(o));
 function ownLegend(M){const sh=v=>innerWidth<1100&&!S.hide&&v>=1e8?+(v/1e8).toFixed(2)+'억':manwon(v);const n={joint:[0,0],u1:[0,0],u2:[0,0]},on=new Set();for(const a of S.settings.accounts){const r=balAt(M,a),o=n[a.owner]?a.owner:'joint';on.add(o);if(r)n[o][0]+=r.v}for(const l of S.settings.loans){const r=loanBalAt(M,l),o=n[loanOwner(l)]?loanOwner(l):'joint';on.add(o);if(r)n[o][1]+=r.v}
-  return`<div class="owp"><div class="owt">사람별 순자산</div><div class="owl">${['joint','u1','u2'].filter(o=>on.has(o)).map(o=>`<div style="--o:${OWNC[o]}"><span><i aria-hidden="true">${esc([...oname(o)][0]||'')}</i>${esc(oname(o))}</span><b>${won(n[o][0]-n[o][1])}</b><small>자산 ${sh(n[o][0])}${n[o][1]?` · 부채 ${sh(n[o][1])}`:''}</small></div>`).join('')}</div></div>`}
+  return`<div class="owp"><div class="owt">사람별 순자산<span>${S.own?`<button data-act="own" data-o="${S.own}">전체 보기</button>`:'이름을 누르면 그 사람 것만 보여요'}</span></div><div class="owl">${['joint','u1','u2'].filter(o=>on.has(o)).map(o=>`<button data-act="own" data-o="${o}" aria-pressed="${S.own===o}" style="--o:${OWNC[o]}"><span><i aria-hidden="true">${esc([...oname(o)][0]||'')}</i>${esc(oname(o))}</span><b>${won(n[o][0]-n[o][1])}</b><small>자산 ${sh(n[o][0])}${n[o][1]?` · 부채 ${sh(n[o][1])}`:''}</small></button>`).join('')}</div></div>`}
 
 /* each kind folds; the choice is kept on this device and used for every month */
 const TYK=['checking','savings','invest','pension','realty','debt','pay'];
-const tyKeys=()=>TYK.filter(k=>k==='debt'||k==='pay'?S.settings.loans.length:S.settings.accounts.some(a=>a.type===k));
-const tyLbl=()=>tyKeys().every(k=>S.tyo[k])?'모두 접기':'모두 펼치기';
-const tyHid=k=>S.tyo[k]?'':'hidden';
-const tyBtn=(c,k,h)=>`<button class="${c} tyx" data-act="ty" data-k="${k}" aria-expanded="${!!S.tyo[k]}">${h}<i class="ch"></i></button>`;
-function tySync(){for(const b of document.querySelectorAll('.tyx')){const o=!!S.tyo[b.dataset.k];b.setAttribute('aria-expanded',o);const g=(b.classList.contains('tyh')?b.parentElement:b.nextElementSibling).querySelector('.tg');if(g)g.hidden=!o}for(const b of document.querySelectorAll('.tya'))b.textContent=tyLbl();savePrefs()}
+const tyKeys=()=>TYK.filter(k=>k==='debt'||k==='pay'?S.settings.loans.some(l=>!S.own||loanOwner(l)===S.own):S.settings.accounts.some(a=>a.type===k&&(!S.own||(OWNC[a.owner]?a.owner:'joint')===S.own)));
+const tyO=()=>S.own?S.tyf:S.tyo;
+const tyLbl=()=>tyKeys().every(k=>tyO()[k])?'모두 접기':'모두 펼치기';
+const tyHid=k=>tyO()[k]?'':'hidden';
+const tyBtn=(c,k,h)=>`<button class="${c} tyx" data-act="ty" data-k="${k}" aria-expanded="${!!tyO()[k]}">${h}<i class="ch"></i></button>`;
+function tySync(){for(const b of document.querySelectorAll('.tyx')){const o=!!tyO()[b.dataset.k];b.setAttribute('aria-expanded',o);const g=(b.classList.contains('tyh')?b.parentElement:b.nextElementSibling).querySelector('.tg');if(g)g.hidden=!o}for(const b of document.querySelectorAll('.tya'))b.textContent=tyLbl();savePrefs()}
 function phoneAssets(){const st=S.settings,ks=Object.keys(S.months).filter(k=>snap(k)).sort().reverse();if(!ks.length)return`<section class="band"><div class="pc"><h2>아직 자산 기록이 없어요</h2><p style="margin:6px 0 16px">월말 잔액을 넣으면 달마다 쌓여요.</p><a class="btn" style="display:grid;place-items:center;text-decoration:none" href="#input-bal">잔액 입력하기</a></div></section>`;
-  return`<section class="band">${MOB?'':`<details class="pc" ${S.cmp?'open':''}><summary data-act="cmp"><b>모든 달을 표로 비교</b><span></span><i class="ch"></i></summary><div class="in">${(()=>{const x=document.createElement('div');x.innerHTML=renderAssets();return[...x.querySelectorAll('.sec')].map(q=>q.innerHTML).join('<div style="height:20px"></div>')})()}</div></details>`}${ks.map((M,i)=>{const n=snap(M),pv=lastSnapBefore(M),d=S.months[M];const pay=st.loans.map(l=>[l,(d.loanPays||{})[l.id]||{}]).filter(([,v])=>num(v.principal)||num(v.interest));
-    return`<details class="pc" ${i===0?'open':''}><summary><b>${mLabel(M)}</b><span class="vl">${won(n.net)}${pDelta(n.net,pv?pv[1].net:null)}</span><i class="ch"></i></summary>${`<div class="in" style="padding-bottom:0">${ownLegend(M)}</div>`}<div class="in halves ast"><div><div class="gt" style="margin-top:0"><span>자산<button class="tya" data-act="tyAll">${tyLbl()}</button></span><b>${won(n.asset)}</b></div><div class="tys">${ATYPES.map(([k,nm])=>{const L=st.accounts.filter(a=>a.type===k);if(!L.length)return'';const t=accTotal(M,k);
+  return`<section class="band">${MOB?'':`<details class="pc" ${S.cmp?'open':''}><summary data-act="cmp"><b>모든 달을 표로 비교</b><span></span><i class="ch"></i></summary><div class="in">${(()=>{const x=document.createElement('div');x.innerHTML=renderAssets();return[...x.querySelectorAll('.sec')].map(q=>q.innerHTML).join('<div style="height:20px"></div>')})()}</div></details>`}${ks.map((M,i)=>{const n=snap(M),pv=lastSnapBefore(M),d=S.months[M],who=S.own,mine=o=>!who||(OWNC[o]?o:'joint')===who,AC=st.accounts.filter(a=>mine(a.owner)),LN=st.loans.filter(l=>mine(loanOwner(l))),sumA=L=>L.reduce((a,x)=>{const r=balAt(M,x);return r?(a||0)+r.v:a},null),nA=who?sumA(AC)||0:n.asset,nD=who?LN.reduce((a,l)=>{const r=loanBalAt(M,l);return a+(r?r.v:0)},0):n.debt,pf=who?esc(oname(who))+' ':'';const pay=LN.map(l=>[l,(d.loanPays||{})[l.id]||{}]).filter(([,v])=>num(v.principal)||num(v.interest));
+    return`<details class="pc" ${i===0?'open':''}><summary><b>${mLabel(M)}</b><span class="vl">${won(n.net)}${pDelta(n.net,pv?pv[1].net:null)}</span><i class="ch"></i></summary>${`<div class="in" style="padding-bottom:0">${ownLegend(M)}</div>`}<div class="in halves ast"><div><div class="gt" style="margin-top:0"><span>${pf}자산<button class="tya" data-act="tyAll">${tyLbl()}</button></span><b>${won(nA)}</b></div><div class="tys">${ATYPES.map(([k,nm])=>{const L=AC.filter(a=>a.type===k);if(!L.length)return'';const t=who?sumA(L):accTotal(M,k);
       return`<div class="tyb w ${L.length===1?'one':''}">${tyBtn('tyh',k,`${pIcon(k,TC[k])}<span>${nm}<small>${L.length}개</small></span><b>${t==null?'<span class="na">미입력</span>':won(t)}</b>`)}<div class="tg" ${tyHid(k)}>${L.map(a=>{const r=balAt(M,a);return ownRow(pRow(a.type,OWNC[a.owner]||OWNC.joint,a.name||'(이름 없음)',`@@OWN@@${r&&!r.own?' · 지난 시세':''}`,r?won(r.v):'<span class="na">미입력</span>','#assets-'+a.type),a.owner)}).join('')}</div></div>`}).join('')}</div></div>
-    <div>${tyBtn('gt gi','debt',`<span>${pIcon('debt','var(--s4)')}부채</span><b>${won(n.debt)}</b>`)}<div class="tyb w"><div class="tg" ${tyHid('debt')}>${st.loans.map(l=>{const r=loanBalAt(M,l);return r?ownRow(pRow('debt',OWNC[loanOwner(l)]||OWNC.joint,l.name,`@@OWN@@${r.own?'':' · 자동 계산'}`,won(r.v),'#assets-debt'),loanOwner(l)):''}).join('')}</div></div>${pay.length?`${tyBtn('gt','pay',`<span>대출 상환</span><b>${won(pay.reduce((a,[,v])=>a+num(v.principal)+num(v.interest),0))}</b>`)}<div class="tyb w"><div class="tg lpy" ${tyHid('pay')}>${pay.map(([l,v])=>{const sh=x=>innerWidth<1100&&!S.hide&&x>=1e4&&x<1e8?Math.round(x/1e4).toLocaleString('ko-KR')+'만':manwon(x);return ownRow(pRow('debt','var(--s5)',(l.name||'(이름 없음)')+'@@OWN@@','@@PI@@',won(num(v.principal)+num(v.interest)),'#assets-debt'),loanOwner(l)).replace('@@PI@@',`원금 ${sh(num(v.principal))} · 이자 ${sh(num(v.interest))}`)}).join('')}</div></div>`:''}</div></div></details>`}).join('')}</section>`}
+    <div>${who&&!LN.length?'':`${tyBtn('gt gi','debt',`<span>${pIcon('debt','var(--s4)')}${pf}부채</span><b>${won(nD)}</b>`)}<div class="tyb w"><div class="tg" ${tyHid('debt')}>${LN.map(l=>{const r=loanBalAt(M,l);return r?ownRow(pRow('debt',OWNC[loanOwner(l)]||OWNC.joint,l.name,`@@OWN@@${r.own?'':' · 자동 계산'}`,won(r.v),'#assets-debt'),loanOwner(l)):''}).join('')}</div></div>`}${pay.length?`${tyBtn('gt','pay',`<span>대출 상환</span><b>${won(pay.reduce((a,[,v])=>a+num(v.principal)+num(v.interest),0))}</b>`)}<div class="tyb w"><div class="tg lpy" ${tyHid('pay')}>${pay.map(([l,v])=>{const sh=x=>innerWidth<1100&&!S.hide&&x>=1e4&&x<1e8?Math.round(x/1e4).toLocaleString('ko-KR')+'만':manwon(x);return ownRow(pRow('debt','var(--s5)',(l.name||'(이름 없음)')+'@@OWN@@','@@PI@@',won(num(v.principal)+num(v.interest)),'#assets-debt'),loanOwner(l)).replace('@@PI@@',`원금 ${sh(num(v.principal))} · 이자 ${sh(num(v.interest))}`)}).join('')}</div></div>`:''}</div></div></details>`}).join('')}</section>`}
 
 function balance(root){  for(const g of root.querySelectorAll('.halves>div,.hubs,.tg')){const it=[...g.children].filter(e=>e.matches('.row:not(.p)'));const n=it.length;if(!n)continue;if(g.matches('.tg'))g.classList.toggle('solo',n===1);const max=g.matches('.tg')?(!MOB&&g.parentElement.matches('.w')?4:2):g.matches('.hubs')?(innerWidth<1000?3:5):MOB||g.closest('.flow')&&innerWidth>1000?2:g.closest('details')?4:3;
   const rows=Math.ceil(n/max),lo=Math.floor(n/rows),ex=n%rows;let i=0;for(let r=0;r<rows;r++){const k=lo+(r<ex?1:0);for(let c=0;c<k;c++)it[i++].style.flex=`0 0 calc((100% - ${k-1} * var(--g)) / ${k} - .02px)`}}}
@@ -1094,6 +1101,7 @@ function renderSetup(){const st=S.settings,M=S.cur;const own=[['u1',uname('u1')]
   <div class="sec"><div class="sh"><h3>계좌</h3><span class="tot">입출금 · 예적금 · 투자 · 연금 · 부동산</span></div><div class="scroll"><table class="t m" style="min-width:520px"><thead><tr><th>이름</th><th>종류</th><th>소유자</th><th></th></tr></thead><tbody>${accRows||`<tr><td colspan="4" class="hint" style="padding:10px 8px">계좌를 추가하세요.</td></tr>`}</tbody></table></div><button class="add" data-act="addAcc">+ 계좌 추가</button></div>
   <div class="sec"><div class="sh"><h3>카드</h3><span class="tot">신용카드는 결제일과 이용기간으로 출금일을 자동 계산해요</span></div><div class="scroll"><table class="t m" style="min-width:1100px"><thead><tr><th>이름</th><th>종류</th><th>소유자</th><th>연결 계좌</th><th>결제일</th><th>이용기간 시작</th><th>이용기간 끝</th><th>예시</th><th></th></tr></thead><tbody>${cardRows||`<tr><td colspan="9" class="hint" style="padding:10px 8px">카드를 추가하세요.</td></tr>`}</tbody></table></div><button class="add" data-act="addCard">+ 카드 추가</button></div>
   <div class="sec"><div class="sh"><h3>대출</h3><span class="tot">금리·상환 방식·만기로 매달 예상 원금과 이자를 계산해요</span></div><p class="hint">거치가 있으면 대출 시작 월과 거치 기간(개월)을 넣으세요. 거치 기간에는 이자만, 끝난 뒤에는 고른 상환 방식으로 만기까지 계산해요. (예: 3년 거치 후 원리금균등 → 원리금균등 + 거치 36)</p><div class="scroll"><table class="t m" style="min-width:1320px"><thead><tr><th>이름</th><th class="num">시작 잔액</th><th class="num">금리(연 %)</th><th>상환 방식</th><th>대출 시작</th><th class="num">거치(개월)</th><th>만기</th><th>소유자</th><th>상환 계좌</th><th>${mShort(M)} 예상 상환</th><th></th></tr></thead><tbody>${loanRows||`<tr><td colspan="11" class="hint" style="padding:10px 8px">대출이 있으면 추가하세요.</td></tr>`}</tbody></table></div><button class="add" data-act="addLoan">+ 대출 추가</button></div>
+  <div class="sec"><div class="sh"><h3>화면 밝기</h3></div>${themeHTML()}</div>
   <div class="sec"><div class="sh"><h3>매달 나가는 돈</h3></div>${recHTML()}</div>
   <div class="sec"><div class="sh"><h3>자주 쓰는 항목명</h3><span class="tot">한 줄에 하나씩 · 입력할 때 자동완성돼요</span></div><div class="pres">${CATS.map(([k,n])=>`<label class="lbl">${n}<textarea data-f="s.pre.${k}">${esc((st.presets[k]||[]).join('\n'))}</textarea></label>`).join('')}</div></div>
   ${BE?`<div class="sec"><div class="sh"><h3>계정</h3><span class="tot">${esc(BE.email())}</span></div><div class="mew"><span>이 계정으로 입력하는 사람</span><span class="seg" role="group" aria-label="이 계정으로 입력하는 사람">${['u1','u2'].map(u=>`<button data-act="me" data-u="${u}" aria-pressed="${S.user===u}">${esc(uname(u))}</button>`).join('')}</span></div><p class="note">로그인하면 자동으로 정해져요. 잘못 연결됐을 때만 바꿔 주세요.</p><button class="btn ghost" data-act="signOut">로그아웃</button></div>`:''}
@@ -1129,7 +1137,7 @@ function keepX(L,sx){L.forEach((e,i)=>{const had=sx[i]&&sx[i][0]===e.className;i
 const other=u=>u==='u1'?'u2':'u1';
 function setMe(u){const w=S.settings.who,id=BE.uid();for(const k of Object.keys(w))if(k!==id&&w[k]===u)w[k]=other(u);w[id]=u;S.user=u;savePrefs();touch('hb/settings','Google 계정 연결')}
 let asking=false;
-function syncMe(){if(!BE||S.mode!=='db')return;const id=BE.uid(),w=S.settings.who;if(!id)return;if(S.ro){if(w[id])S.user=w[id];return}if(w[id]){if(asking){asking=false;$('#modal').style.display='none'}S.user=w[id];return}
+function syncMe(){if(!BE||S.mode!=='db'&&!S.ro)return;const id=S.ro?S.roU:BE.uid(),w=S.settings.who;if(!id)return;if(S.ro){if(w[id])S.user=w[id];return}if(w[id]){if(asking){asking=false;$('#modal').style.display='none'}S.user=w[id];return}
   const used=['u1','u2'].filter(u=>Object.values(w).includes(u));if(used.length===1){if(asking){asking=false;$('#modal').style.display='none'}setMe(other(used[0]));return}
   const nm=BE.name().replace(/\s/g,''),hit=['u1','u2'].filter(u=>{const n=uname(u).replace(/\s/g,'');return n.length>1&&nm.includes(n)});if(asking)return;if(hit.length===1){setMe(hit[0]);return}
   asking=true;const pick=u=>()=>{asking=false;setMe(u);render()};modal('어느 분인가요?',`<p>${esc(BE.email())} 계정으로 입력한 내용을 누구 이름으로 남길지 골라 주세요.</p><p>한 번만 고르면 다음부터 자동이에요.</p>`,[[uname('u1'),pick('u1'),true],[uname('u2'),pick('u2'),true]])}
@@ -1225,12 +1233,24 @@ if(window.CloseWatcher){let w=null;const sh=$('#sheet'),md=$('#modal'),up=()=>md
 const CK='gagyebu-last';let keepT=0,LV=null;
 function keepCopy(){if(!BE||S.mode!=='db'||S.ro||!S.ready)return;clearTimeout(keepT);keepT=setTimeout(()=>{if(S.ro||!S.ready)return;try{localStorage.setItem(CK,JSON.stringify({u:BE.uid(),t:Date.now(),s:S.settings,m:S.months}))}catch(_){}},1500)}
 function dropCached(){clearTimeout(keepT);try{localStorage.removeItem(CK)}catch(_){}}
-function openCached(){if(S.ready||!BE)return;let c=null;try{c=JSON.parse(localStorage.getItem(CK)||'null')}catch(_){}if(!c||!c.u||c.u!==BE.uid())return;LV={s:S.settings,m:S.months};S.settings=normSettings(c.s);S.months=c.m||{};S.ro=true;S.roT=c.t;S.ready=true;setSync('인터넷 연결 안 됨',true);boot()}
-function leaveCached(){S.settings=LV.s;S.months=LV.m;LV=null;S.ro=false;S.ready=false;S.edit=null;S.quick=false}
-const roStop=()=>toast('지금은 볼 수만 있어요. 인터넷에 연결되면 입력할 수 있어요');
-const LOOK=new Set('ty tyAll tMode aView aRange alView bView tSer tAll tNone pickM pkY pkM search sq sgo hide cmp back fold sort editExp closeSheet simLoan simAdd simAll expJSON expCSV simMode signOut accView'.split(' '));
-function afterDraw(){const o=$('#off');o.hidden=!S.ro;if(S.ro){const d=new Date(S.roT);o.innerHTML=`<b>${navigator.onLine===false?'인터넷이 없어':'연결이 늦어져서'} 마지막으로 본 내용이에요</b><span>${d.getMonth()+1}월 ${d.getDate()}일 ${p2(d.getHours())}:${p2(d.getMinutes())} 기준 · 보기만 돼요</span>`;for(const e of document.querySelectorAll('#main [data-f],#main .dp,#sheet [data-f],#main #sdDay,#main #sdFrom'))e.disabled=true}else keepCopy()}
-document.addEventListener('click',e=>{if(!S.ro)return;const b=e.target.closest&&e.target.closest('[data-act]');if(b&&!LOOK.has(b.dataset.act)){e.preventDefault();e.stopImmediatePropagation();roStop()}},true);
+/* the last copy opens at once; the live data replaces it as a whole when both parts have arrived */
+function openCached(){if(S.ready||!BE)return;let c=null;try{c=JSON.parse(localStorage.getItem(CK)||'null')}catch(_){}if(!c||!c.u||!c.s)return;LV={s:S.settings,m:S.months};S.settings=normSettings(c.s);S.months=c.m||{};S.ro=true;S.late=false;S.roT=c.t;S.roU=c.u;S.ready=true;setSync('최신 내용 확인 중');boot();const late=()=>{if(S.ro&&!S.late){S.late=true;afterDraw();setSync('인터넷 연결 안 됨',true)}};setTimeout(late,navigator.onLine===false?0:6000)}
+function closeCached(){if(!S.ro)return;S.settings=LV.s;S.months=LV.m;LV=null;S.ro=false;S.late=false;S.ready=false;S.want='';$('#off').hidden=true}
+/* run a live update against the real data while the copy stays on screen */
+function liveStep(both,fn){if(!S.ro){fn();return}const c={s:S.settings,m:S.months};S.settings=LV.s;S.months=LV.m;S.ro=false;S.ready=false;try{fn()}finally{if(!S.ready&&!both()){LV={s:S.settings,m:S.months};S.settings=c.s;S.months=c.m;S.ro=true;S.ready=true}}}
+function wentLive(){const w=S.want,l=S.late;S.want='';S.late=false;autoFill();render();if(w==='quick')quickAdd();else if(l)toast('다시 연결됐어요. 이제 입력할 수 있어요')}
+window.GAGYEBU_SHOWN=()=>!!S.ro;window.GAGYEBU_CLEAR=()=>{closeCached();dropCached()};
+const roStop=()=>toast(S.late?'지금은 볼 수만 있어요. 인터넷에 연결되면 입력할 수 있어요':'최신 내용을 확인하고 있어요. 잠깐만 기다려 주세요');
+const LOOK=new Set('own theme ty tyAll tMode aView aRange alView bView tSer tAll tNone pickM pkY pkM search sq sgo hide cmp back fold sort editExp closeSheet simLoan simAdd simAll expJSON expCSV simMode accView'.split(' '));
+function afterDraw(){const o=$('#off');o.hidden=!(S.ro&&S.late);if(S.ro){const d=new Date(S.roT);o.innerHTML=`<b>${navigator.onLine===false?'인터넷이 없어':'연결이 늦어져서'} 마지막으로 본 내용이에요</b><span>${d.getMonth()+1}월 ${d.getDate()}일 ${p2(d.getHours())}:${p2(d.getMinutes())} 기준 · 보기만 돼요</span>`;for(const e of document.querySelectorAll('#main [data-f],#main .dp,#sheet [data-f],#main #sdDay,#main #sdFrom'))e.disabled=true}else keepCopy()}
+document.addEventListener('click',e=>{if(!S.ro)return;const b=e.target.closest&&e.target.closest('[data-act]');if(b&&!LOOK.has(b.dataset.act)){e.preventDefault();e.stopImmediatePropagation();if(b.dataset.act==='quick'&&!S.late)S.want='quick';roStop()}},true);
+
+/* light, dark, or whatever the phone uses; kept on this device */
+const THEMES=[['','기기 설정대로'],['light','밝게'],['dark','어둡게']];
+function applyTheme(){const r=document.documentElement;r.style.colorScheme=S.theme||'';let m=$('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}m.content=getComputedStyle(document.body).backgroundColor}
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>applyTheme());
+const themeHTML=()=>`<p class="hint">이 기기에만 적용돼요. 상대방 화면은 그대로예요.</p><div class="seg thm" role="group" aria-label="화면 밝기">${THEMES.map(([v,n])=>`<button data-act="theme" data-v="${v}" aria-pressed="${(S.theme||'')===v}">${n}</button>`).join('')}</div>`;
+function setOwn(o){const op=[...document.querySelectorAll('#main details')].map(d=>d.open),y=scrollY;S.own=S.own===o?'':o;S.tyf=Object.fromEntries(TYK.map(k=>[k,true]));render();toSpot({op,y})}
 
 function render(){needRender=false;hideTip();document.body.classList.toggle('hid',!!S.hide);if(!S.ready)return;syncMe();if(!S.ro&&S.tab==='input'&&S.cur===ledgerOf(today()))fillBase();while(ros.length)ros.pop().disconnect();renderHeader();const F=flows();const main=$('#main');
   const a=document.activeElement,fk=a&&a.dataset&&a.dataset.f,sel=a&&a.selectionStart!=null&&a.type!=='date'&&a.type!=='month'?[a.selectionStart,a.selectionEnd]:null;
@@ -1303,8 +1323,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act],#prev
   case'sgo':searchGo(b.dataset.m,b.dataset.id);break;
   case'quick':quickAdd();break;
   case'hide':S.hide=!S.hide;savePrefs();render();break;
-  case'ty':S.tyo={...S.tyo,[b.dataset.k]:!S.tyo[b.dataset.k]};tySync();break;
-  case'tyAll':{const o=!tyKeys().every(k=>S.tyo[k]);S.tyo=Object.fromEntries(tyKeys().map(k=>[k,o]));tySync();break}
+  case'own':setOwn(b.dataset.o);break;
+  case'theme':S.theme=b.dataset.v;savePrefs();applyTheme();render();break;
+  case'ty':{const o=tyO(),n={...o,[b.dataset.k]:!o[b.dataset.k]};if(S.own)S.tyf=n;else S.tyo=n;tySync();break}
+  case'tyAll':{const o=!tyKeys().every(k=>tyO()[k]),n=Object.fromEntries(tyKeys().map(k=>[k,o]));if(S.own)S.tyf=n;else S.tyo=n;tySync();break}
   case'tMode':S.tPct=b.dataset.v==='pct';savePrefs();render();break;
   case'aView':S.assetView=b.dataset.v;savePrefs();render();break;
   case'aRange':S.assetRange=b.dataset.v==='all'?'all':+b.dataset.v;savePrefs();render();break;
@@ -1346,7 +1368,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act],#prev
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.style.display='none'});
 
-connect();
+applyTheme();connect();
 }
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>

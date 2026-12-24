@@ -42,6 +42,7 @@
     signOut,
     connect: (main, setSync) => new Promise(resolve => {
       if (!cfg || !window.firebase) {
+        if (window.GAGYEBU_SHOWN && window.GAGYEBU_SHOWN()) return;
         setSync('연결 전', true);
         screen(main, '아직 준비 중이에요', cfg ? 'Firebase를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.' : 'Firebase 설정값이 아직 들어 있지 않아요.');
         return;
@@ -53,6 +54,7 @@
       auth.onAuthStateChanged(u => {
         if (u) { user = u; if (!opened) { opened = true; setSync('불러오는 중'); resolve(wrap(firebase.firestore())); } return; }
         if (opened) { location.reload(); return; }
+        if (window.GAGYEBU_CLEAR) window.GAGYEBU_CLEAR();
         setSync('로그인 필요');
         screen(main, '우리집 가계부', '등록된 Google 계정으로 로그인하면 열려요.', 'Google로 로그인', msg => {
           const g = new firebase.auth.GoogleAuthProvider();
