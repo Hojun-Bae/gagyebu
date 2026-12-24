@@ -529,6 +529,13 @@ button.tyh{grid-template-columns:30px minmax(0,1fr) auto 14px!important;gap:10px
 #endW{color:var(--crit);font-weight:600}#endW:empty{display:none}
 .dash .meter>i[style="width:0%"],.dash .meter>i[style="width:0%;"]{min-width:0}
 #who button,#who span,#who b{max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* entry tables on desktop: the amount is never squeezed; the table scrolls sideways instead */
+@media(min-width:701px){.ex input[data-f$=".amount"]{min-width:112px}.ex input[data-f$=".name"]{min-width:122px}.ex select[data-f$=".cardId"],.ex select[data-f$=".accId"]{min-width:136px}.ex select[data-f$=".toAcc"]{min-width:140px}.ex select[data-f$=".method"]{min-width:102px}.ex select[data-f$=".who"]{min-width:78px}.ex input[data-f$=".memo"]{min-width:76px}input[data-f="budget"]{width:172px!important}}
+.t.asc tr.trw{padding-top:50px}.t.asc tr.trw::before{content:'이체';position:absolute;left:18px;top:16px;font-weight:800;font-size:16px}.t.asc tr.trw td:has(>.x){top:6px}
+@media(max-width:700px){.sync:not(.warn){font-size:11px;letter-spacing:-.04em;padding-right:4px}}
+@media(min-width:701px){.ex{min-width:1130px}.ex:has([data-f$=".toAcc"]) .c-inst,.ex:has([data-f$=".toAcc"]) td:has(>[data-f$=".inst"]){display:none}}
+@media(min-width:701px) and (max-width:1365px){.ex input[data-f$=".name"]{min-width:108px}.ex input[data-f$=".memo"]{min-width:60px}.ex select[data-f$=".cardId"],.ex select[data-f$=".accId"]{min-width:126px}.ex select[data-f$=".toAcc"]{min-width:122px}.ex select[data-f$=".method"]{min-width:98px}}
 </style>
 </head>
 <body>
@@ -910,7 +917,7 @@ function renderSheet(){const el=$('#sheet');const d=S.months[S.cur];const r=S.ed
    <div class="w" data-o="badge.${id}">${badgeHTML(r,M,flows())}</div>${(parseInt(r.inst)||1)>1?'':`<button class="rpt w" data-act="rpt" aria-pressed="${S.rpt==null?!!recOf(r):S.rpt}"><span>매달 자동으로 넣기<small>다음 달부터 같은 금액으로 들어가요</small></span><i></i></button>`}${S.quick?`<datalist id="pl-${r.cat}">${[...new Set([...(S.settings.presets[r.cat]||[]),...Object.values(S.months).flatMap(d=>(d.expenses||[]).filter(x=>x.cat===r.cat&&x.name).map(x=>x.name))])].map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`:''}</div>
    <div class="ft"><button class="btn ghost del" data-act="delExp" data-id="${id}">삭제</button><button class="btn" data-act="closeSheet">완료</button></div></div>`;
   el.className='on';document.body.style.overflow='hidden';el.querySelector('.bd').scrollTop=top}
-function closeSheet(){if(S.ro){S.edit=null;render();return}let ok='';const d=S.months[S.cur],i=d?d.expenses.findIndex(r=>r.id===S.edit):-1;if(i>=0){const r=d.expenses[i];if(!String(r.name||'').trim()&&!num(r.amount)){d.expenses.splice(i,1);touch(mp(S.cur),'빈 항목 정리')}else{ok=mShort(S.cur)+' '+CATN[r.cat];if(S.rpt===true&&!recOf(r)&&!((parseInt(r.inst)||1)>1)){if(String(r.name||'').trim())recOn(r,S.cur);else toast('항목명이 있어야 매달 넣을 수 있어요')}else if(S.rpt===false&&recOf(r))recOff(r,S.cur)}}S.edit=null;S.rpt=null;if(S.quick){S.quick=false;S.cur=S.qb;if(ok)toast(`${ok}에 저장했어요`)}render()}
+function closeSheet(){if(S.ro){S.edit=null;render();return}let ok='';const d=S.months[S.cur],i=d?d.expenses.findIndex(r=>r.id===S.edit):-1;if(i>=0){const r=d.expenses[i];if(!String(r.name||'').trim()&&!num(r.amount)){d.expenses.splice(i,1);touch(mp(S.cur),'빈 항목 정리')}else{ok=savedMsg(r,S.cur);if(S.rpt===true&&!recOf(r)&&!((parseInt(r.inst)||1)>1)){if(String(r.name||'').trim())recOn(r,S.cur);else toast('항목명이 있어야 매달 넣을 수 있어요')}else if(S.rpt===false&&recOf(r))recOff(r,S.cur)}}S.edit=null;S.rpt=null;if(S.quick){S.quick=false;S.cur=S.qb;if(ok)toast(ok)}render()}
 
 /* ---------- month-end check ---------- */
 function closeItems(M,F){const d=S.months[M]||defMonth(),st=S.settings,P=S.months[addMon(M,-1)],A=agg(M,F),sk=d.skip||{},ex=d.expenses||[],pex=(P&&P.expenses)||[],out=[];
@@ -1083,7 +1090,7 @@ function renderInput(F){const M=S.cur,d=ensureMonth(M),A=agg(M,F);const st=S.set
   const sn=snap(M);
   const bal=balsHTML(M,d,sn);
   const accOpts=st.accounts.map(a=>[a.id,a.name]);
-  const trs=`<div class="scroll"><table class="t m" style="min-width:640px"><thead><tr><th>보낸 계좌</th><th>받은 계좌</th><th class="num">금액</th><th>메모</th><th></th></tr></thead><tbody>${d.transfers.map(t=>`<tr><td><select data-f="tr.${esc(t.id)}.from">${optList(accOpts,t.from,'선택')}</select></td><td><select data-f="tr.${esc(t.id)}.to">${optList(accOpts,t.to,'선택')}</select></td><td><input class="n" inputmode="numeric" data-f="tr.${esc(t.id)}.amount" value="${esc(fmtN(t.amount))}" placeholder="0"></td><td><input data-f="tr.${esc(t.id)}.memo" value="${esc(t.memo)}"></td><td><button class="x" data-act="delTr" data-id="${esc(t.id)}" aria-label="삭제">×</button></td></tr>`).join('')||`<tr><td colspan="5" class="hint" style="padding:10px 8px">기록된 이체가 없어요.</td></tr>`}</tbody></table></div><button class="add" data-act="addTr">+ 이체 추가</button>`;
+  const trs=`<div class="scroll"><table class="t m" style="min-width:640px"><thead><tr><th>보낸 계좌</th><th>받은 계좌</th><th class="num">금액</th><th>메모</th><th></th></tr></thead><tbody>${d.transfers.map(t=>`<tr class="trw"><td><select data-f="tr.${esc(t.id)}.from">${optList(accOpts,t.from,'선택')}</select></td><td><select data-f="tr.${esc(t.id)}.to">${optList(accOpts,t.to,'선택')}</select></td><td><input class="n" inputmode="numeric" data-f="tr.${esc(t.id)}.amount" value="${esc(fmtN(t.amount))}" placeholder="0"></td><td><input data-f="tr.${esc(t.id)}.memo" value="${esc(t.memo)}"></td><td><button class="x" data-act="delTr" data-id="${esc(t.id)}" aria-label="삭제">×</button></td></tr>`).join('')||`<tr><td colspan="5" class="hint" style="padding:10px 8px">기록된 이체가 없어요.</td></tr>`}</tbody></table></div><button class="add" data-act="addTr">+ 이체 추가</button>`;
   return`<section class="band ">${dls}
   <div class="bar"><div><h2 class="title" style="font-size:26px">${mLabel(M)} 입력</h2><p class="hint" style="margin:0">${pStart(M)} ~ ${pEnd(M)} · 지출은 출금일이 속한 달에 집계돼요.</p></div>
   <button class="btn ghost" data-act="importPrev">전월 항목 불러오기</button></div>
@@ -1093,7 +1100,7 @@ function renderInput(F){const M=S.cur,d=ensureMonth(M),A=agg(M,F);const st=S.set
   ${MOB?`<div class="sorts">지출 정렬 ${sbtn('use','사용일')}${sbtn('pay','출금일')}</div>`:''}${secs}${carried}
   <div class="sec"><div class="sh"><h3>대출 상환</h3><span class="tot">지출과 별도로 집계</span></div>${loans}</div>
   ${closeSec(M,F)}
-  <div class="sec"><div class="sh"><h3>월말 잔액</h3><span class="tot">${sn?'입력됨':'미입력 달은 자산 추이에서 비워 둬요'}</span></div>${bal}</div>
+  <div class="sec"><div class="sh"><h3>월말 잔액</h3><span class="tot">${balSub(M,d)}</span></div>${bal}</div>
   <div class="sec"><div class="sh"><h3>내부 이체</h3><span class="tot">지출로 집계하지 않는 기록용</span></div>${trs}</div>
   </section>`}
 function stripHTML(A){return`<span>수입 <b>${won(A.income)}</b></span><span>지출 <b>${won(A.spend)}</b></span><span>대출 상환 <b>${won(A.loan)}</b></span><span>미배분/잉여 <b class="${A.rest<0?'neg':''}">${A.rest<0?'−':''}${won(Math.abs(A.rest))}</b></span>`}
@@ -1413,6 +1420,10 @@ function leaveInput(){if(!S.ready)return;if(S.cur&&!S.fl)sweep(S.cur);if(S.quick
 function dayCheck(){if(document.hidden||!S.ready||fday===today())return;const a=document.activeElement;if(S.edit||S.quick||$('#modal').style.display==='grid'||a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;
   const now=ledgerOf(today()),mv=S.mon&&now!==S.mon&&S.cur===S.mon;if(mv)S.cur=now;S.mon=now;const n=autoFill();if(mv)render();else if(n)remoteRender();if(mv&&!n)toast(`${mLabel(now)}이 시작됐어요`)}
 setInterval(dayCheck,60000);
+
+/* how far the month-end balances are filled, and where a saved expense will be counted */
+function balSub(M,d){const L=S.settings.accounts.filter(a=>a.type!=='realty'&&!shut(a,M)),n=L.filter(a=>has((d.balances||{})[a.id])||savBal(M,a)).length;return!L.length?'':n===L.length?'모두 입력했어요':n?`계좌 ${L.length}개 중 ${n}개 입력`:'아직 입력하지 않았어요'}
+function savedMsg(r,M){const p=effPay(r,M),m=p?ledgerOf(p):M;return m===M?`${mShort(M)} ${CATN[r.cat]}에 저장했어요`:`저장했어요. ${dShort(p)}에 빠져나가서 ${mShort(m)} 지출에 들어가요`}
 
 function render(){needRender=false;hideTip();document.body.classList.toggle('hid',!!S.hide);if(!S.ready)return;syncMe();if(!S.ro&&S.tab==='input'&&S.cur===ledgerOf(today()))fillBase();while(ros.length)ros.pop().disconnect();renderHeader();const F=flows();const main=$('#main');
   const a=document.activeElement,fk=a&&a.dataset&&a.dataset.f,sel=a&&a.selectionStart!=null&&a.type!=='date'&&a.type!=='month'?[a.selectionStart,a.selectionEnd]:null;
