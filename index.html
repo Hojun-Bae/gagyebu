@@ -497,6 +497,9 @@ button.tyh{grid-template-columns:30px minmax(0,1fr) auto 14px!important;gap:10px
 /* monthly income and outgo */
 .mflow .legend{margin:12px 0 4px}.mflow .fig{min-height:250px}.mflow .fig svg{display:block;width:100%;height:250px;touch-action:pan-y}.dash .mflow .big{font-size:34px}
 @media(max-width:700px){.dash .mflow .big{font-size:28px}.mflow .fig{min-height:200px}.mflow .fig svg{height:200px}.mflow .legend{gap:4px 12px;font-size:13px}}
+@media(max-width:700px){.mflow{display:flex;flex-direction:column}.mflow .chead{display:contents}.mflow .ops{order:9;width:100%;justify-content:space-between;margin-top:10px}}
+@media(max-width:700px){.mflow .legend{gap:4px 8px}.mflow .legend .sw{margin-right:4px}.mflow .legend .sw.ln{width:11px}}
+@media(max-width:375px){.mflow .legend{font-size:12px;gap:4px 6px}}
 </style>
 </head>
 <body>
@@ -571,8 +574,8 @@ function defSettings(){return{users:[{name:'사용자1'},{name:'사용자2'}],st
 function defMonth(){return{incomes:{u1:{base:'',extra:'',bonus:''},u2:{base:'',extra:'',bonus:''}},expenses:[],loanPays:{},balances:{},loanBal:{},transfers:[],budget:''}}
 const prefs=lsGet('gagyebu-prefs',{});
 const S={settings:defSettings(),months:{},logs:[],cur:null,user:prefs.user||'u1',ready:false,mode:'loading',tab:'dash',
-  assetView:prefs.assetView||'line',assetRange:prefs.assetRange||12,allocView:prefs.allocView||'bar',budgetView:prefs.budgetView||'bar',accViews:Object.assign({invest:'line',pension:'line',realty:'line'},prefs.accViews||{}),sort:prefs.sort||{k:'',d:1},tSers:Array.isArray(prefs.tSers)&&prefs.tSers.length?prefs.tSers.map(String):[String(prefs.tSer||'net')],tLast:'',hide:!!prefs.hide,tyo:prefs.tyo||{},tPct:!!prefs.tPct,ro:false,theme:prefs.theme||'',flowRange:prefs.flowRange||6,own:'',tyf:{}};
-function savePrefs(){lsSet('gagyebu-prefs',{user:S.user,assetView:S.assetView,assetRange:S.assetRange,allocView:S.allocView,budgetView:S.budgetView,accViews:S.accViews,sort:S.sort,tSers:S.tSers,hide:S.hide,tyo:S.tyo,tPct:S.tPct,theme:S.theme,flowRange:S.flowRange})}
+  assetView:prefs.assetView||'line',assetRange:prefs.assetRange||12,allocView:prefs.allocView||'bar',budgetView:prefs.budgetView||'bar',accViews:Object.assign({invest:'line',pension:'line',realty:'line'},prefs.accViews||{}),sort:prefs.sort||{k:'',d:1},tSers:Array.isArray(prefs.tSers)&&prefs.tSers.length?prefs.tSers.map(String):[String(prefs.tSer||'net')],tLast:'',hide:!!prefs.hide,tyo:prefs.tyo||{},tPct:!!prefs.tPct,ro:false,theme:prefs.theme||'',flowRange:prefs.flowRange||6,flowView:prefs.flowView||'bar',own:'',tyf:{}};
+function savePrefs(){lsSet('gagyebu-prefs',{user:S.user,assetView:S.assetView,assetRange:S.assetRange,allocView:S.allocView,budgetView:S.budgetView,accViews:S.accViews,sort:S.sort,tSers:S.tSers,hide:S.hide,tyo:S.tyo,tPct:S.tPct,theme:S.theme,flowRange:S.flowRange,flowView:S.flowView})}
 const uname=u=>(S.settings.users[u==='u2'?1:0]||{}).name||(u==='u2'?'사용자2':'사용자1');
 const oname=o=>o==='joint'?'공동':uname(o);
 const card=id=>S.settings.cards.find(c=>c.id===id);
@@ -1244,7 +1247,7 @@ function liveStep(both,fn){if(!S.ro){fn();return}const c={s:S.settings,m:S.month
 function wentLive(){const w=S.want,l=S.late;S.want='';S.late=false;autoFill();render();if(w==='quick')quickAdd();else if(l)toast('다시 연결됐어요. 이제 입력할 수 있어요')}
 window.GAGYEBU_SHOWN=()=>!!S.ro;window.GAGYEBU_CLEAR=()=>{closeCached();dropCached()};
 const roStop=()=>toast(S.late?'지금은 볼 수만 있어요. 인터넷에 연결되면 입력할 수 있어요':'최신 내용을 확인하고 있어요. 잠깐만 기다려 주세요');
-const LOOK=new Set('own theme ty tyAll tMode aView aRange fRange alView bView tSer tAll tNone pickM pkY pkM search sq sgo hide cmp back fold sort editExp closeSheet simLoan simAdd simAll expJSON expCSV simMode accView'.split(' '));
+const LOOK=new Set('own theme ty tyAll tMode aView aRange fRange fView alView bView tSer tAll tNone pickM pkY pkM search sq sgo hide cmp back fold sort editExp closeSheet simLoan simAdd simAll expJSON expCSV simMode accView'.split(' '));
 function afterDraw(){const o=$('#off');o.hidden=!(S.ro&&S.late);if(S.ro){const d=new Date(S.roT);o.innerHTML=`<b>${navigator.onLine===false?'인터넷이 없어':'연결이 늦어져서'} 마지막으로 본 내용이에요</b><span>${d.getMonth()+1}월 ${d.getDate()}일 ${p2(d.getHours())}:${p2(d.getMinutes())} 기준 · 보기만 돼요</span>`;for(const e of document.querySelectorAll('#main [data-f],#main .dp,#sheet [data-f],#main #sdDay,#main #sdFrom'))e.disabled=true}else keepCopy()}
 document.addEventListener('click',e=>{if(!S.ro)return;const b=e.target.closest&&e.target.closest('[data-act]');if(b&&!LOOK.has(b.dataset.act)){e.preventDefault();e.stopImmediatePropagation();if(b.dataset.act==='quick'&&!S.late)S.want='quick';roStop()}},true);
 
@@ -1257,23 +1260,26 @@ function setOwn(o){const op=[...document.querySelectorAll('#main details')].map(
 
 /* income and outgo by month: is spending creeping up? Saving and loan payments are stacked apart from what was spent */
 const FSER=[['inc','수입','var(--s3)'],['use','쓴 돈','var(--s2)'],['save','저축·투자','var(--s4)'],['loan','대출 상환','var(--s5)']];
+const FLN=[...FSER,['rest','남은 돈','var(--ink)']];
 function flowMonths(){const F=flows(),has1=new Map();for(const k of Object.keys(S.months))if(k<=S.cur){const A=agg(k,F);if(A.income||A.spend||A.loan)has1.set(k,{inc:A.income,use:A.c.fixed+A.c.living+A.c.allow,save:A.c.save,loan:A.loan,rest:A.rest,out:A.spend+A.loan})}
   const ks=[...has1.keys()].sort();if(!ks.length)return[];let a=S.flowRange==='all'?ks[0]:addMon(S.cur,-(S.flowRange-1));if(a<ks[0])a=ks[0];const out=[];for(let k=a;k<=S.cur;k=addMon(k,1))out.push([k,has1.get(k)||null]);return out}
 function mflowHTML(){const L=flowMonths(),D=L.filter(x=>x[1]);if(!D.length)return'';const z=L[L.length-1],now=z[1],pv=D.filter(x=>x[0]<S.cur&&x[1].use),avg=pv.length?pv.reduce((a,x)=>a+x[1].use,0)/pv.length:0,d=now&&avg?Math.round(now.use-avg):null,going=S.cur===ledgerOf(today())&&today()<pEnd(S.cur);
-  return`<div class="pc mflow wide"><div class="chead"><span class="k">${mShort(S.cur)}에 쓴 돈</span><span class="ops">${segHTML('fRange',S.flowRange,[[6,'6개월'],[12,'1년'],['all','전체']],'기간')}</span></div>
+  return`<div class="pc mflow wide"><div class="chead"><span class="k">${mShort(S.cur)}에 쓴 돈</span><span class="ops">${segHTML('fView',S.flowView,[['line','꺾은선'],['bar','막대']],'그래프 모양')}${segHTML('fRange',S.flowRange,[[6,'6개월'],[12,'1년'],['all','전체']],'기간')}</span></div>
    <div class="big">${won(now?now.use:0)}</div><p>${d==null?'':going&&d<=0?`지난 ${pv.length}개월 평균은 ${manwon(avg)}이에요 · `:`${going?'벌써 ':''}지난 ${pv.length}개월 ${Math.abs(d)<1e4?'평균과 <span>비슷해요</span>':`평균보다 <span class="${d>0?'dn':'up'}">${manwon(Math.abs(d))} ${d>0?'많아요':'적어요'}</span>`} · `}저축·대출 제외</p>
-   <div class="legend">${FSER.map(([,n,c])=>`<span><i class="sw" style="background:${c}"></i>${n}</span>`).join('')}</div>
+   <div class="legend">${(S.flowView==='line'?FLN:FSER).map(([,n,c])=>`<span><i class="sw ${S.flowView==='line'?'ln':''}" style="background:${c}"></i>${n}</span>`).join('')}</div>
    <div class="fig" id="mFig"><svg id="mSvg" role="img" aria-label="월별 수입과 나간 돈"></svg></div></div>`}
 function drawFlow(){const s=$('#mSvg');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=flowMonths(),n=L.length;if(!n)return;
-  let mx=Math.max(1,...L.map(x=>x[1]?Math.max(x[1].inc,x[1].out):0));const st=niceStep(mx/4);mx=Math.ceil(mx/st)*st;let lw=0;for(let v=0;v<=mx+st/2;v+=st)lw=Math.max(lw,fmtAxis(v,st).length);
-  const X0=Math.round(lw*7.6+14),R=14,T=12,B=28,bw=(W-X0-R)/n,x=i=>X0+bw*(i+.5),y=v=>T+(H-T-B)*(1-v/mx),w=Math.max(4,Math.min(26,bw*.34)),gap=Math.min(4,Math.max(1.5,bw*.05));
-  let g='';for(let v=0;v<=mx+st/2;v+=st)g+=`<line x1="${X0}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'var(--line)':'var(--axis)'}"/><text x="${X0-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--sub)">${fmtAxis(v,st)}</text>`;
+  const ln=S.flowView==='line',few=ln&&L.filter(x=>x[1]).length<2,fg=$('#mFig'),old=fg.querySelector('.empty');if(old)old.remove();if(few){s.innerHTML='';const e=document.createElement('div');e.className='empty';e.textContent='두 달 이상 쌓이면 선이 그려져요.';fg.appendChild(e);return}
+  let mx=Math.max(1,...L.map(x=>x[1]?Math.max(x[1].inc,x[1].out):0)),mn=ln?Math.min(0,...L.map(x=>x[1]?x[1].rest:0)):0;if(ln)mx=Math.max(1,...L.flatMap(x=>x[1]?FLN.map(f=>x[1][f[0]]):[]));const st=niceStep((mx-mn)/4);mx=Math.ceil(mx/st)*st;mn=Math.floor(mn/st)*st;let lw=0;for(let v=mn;v<=mx+st/2;v+=st)lw=Math.max(lw,fmtAxis(v,st).length);
+  const X0=Math.round(lw*7.6+14),R=14,T=12,B=28,bw=(W-X0-R)/n,x=i=>X0+bw*(i+.5),y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn)),w=Math.max(4,Math.min(26,bw*.34)),gap=Math.min(4,Math.max(1.5,bw*.05));
+  let g='';for(let v=mn;v<=mx+st/2;v+=st)g+=`<line x1="${X0}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'var(--line)':'var(--axis)'}"/><text x="${X0-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--sub)">${fmtAxis(v,st)}</text>`;
   const every=Math.max(1,Math.ceil(n/Math.floor((W-X0-R)/(W<520?40:54))));L.forEach(([k],i)=>{if(i%every===0)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--sub)">${mAxis(k)}</text>`});
   const bar=(l,a,b,c)=>b>a?`<rect x="${l}" y="${y(b)}" width="${w}" height="${Math.max(.8,y(a)-y(b)-1.2)}" rx="2.500" fill="${c}"/>`:'';
-  L.forEach(([,m],i)=>{if(!m)return;const l=x(i)-gap/2-w,r=x(i)+gap/2;g+=bar(l,0,m.inc,FSER[0][2]);let a=0;for(const [k,,c] of FSER.slice(1)){g+=bar(r,a,a+m[k],c);a+=m[k]}});
+  if(ln)for(const [k,,c] of [...FLN]){let d='',pen=false,dots='';L.forEach(([,m],i)=>{if(!m){pen=false;return}d+=(pen?'L':'M')+x(i)+','+y(m[k]);if(!pen&&!(L[i+1]&&L[i+1][1])||n<=24&&W>=520)dots+=`<circle cx="${x(i)}" cy="${y(m[k])}" r="3.500" fill="${c}" stroke="var(--card)" stroke-width="1.500"/>`;pen=true});g+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${k==='rest'?2.75:2.25}" stroke-linejoin="round" stroke-linecap="round"/>`+dots}
+  else L.forEach(([,m],i)=>{if(!m)return;const l=x(i)-gap/2-w,r=x(i)+gap/2;g+=bar(l,0,m.inc,FSER[0][2]);let a=0;for(const [k,,c] of FSER.slice(1)){g+=bar(r,a,a+m[k],c);a+=m[k]}});
   s.innerHTML=`<rect class="xh" y="${T}" width="${bw}" height="${H-T-B}" fill="var(--ink)" opacity=".05" rx="6" style="display:none"/>`+g+`<rect class="hit" x="${X0}" y="${T}" width="${W-X0-R}" height="${H-T-B}" fill="transparent"/>`;
   const hit=s.querySelector('.hit'),xh=s.querySelector('.xh');hit.onpointerdown=hit.onpointermove=e=>{S.tipOn=hit;const b=s.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.floor((e.clientX-b.left-X0)/bw))),m=L[i][1];xh.setAttribute('x',X0+bw*i);xh.style.display='';
-    showTip(`<b>${mLabel(L[i][0])}</b>`+(m?FSER.map(([k,nm,c])=>`<div class="r"><span>${tsw(c)}${nm}</span><span>${won(m[k])}<em class="tpc">${m.inc&&k!=='inc'?(m[k]/m.inc*100).toFixed(1)+'%':''}</em></span></div>`).join('')+`<div class="r sep"><b>${m.rest<0?'모자란 돈':'남은 돈'}</b><b>${won(Math.abs(m.rest))}<em class="tpc">${m.inc?(Math.abs(m.rest)/m.inc*100).toFixed(1)+'%':''}</em></b></div>`:'<div>기록 없음</div>'),e.clientX,e.clientY)};
+    showTip(`<b>${mLabel(L[i][0])}</b>`+(m?FSER.map(([k,nm,c])=>`<div class="r"><span>${tsw(c,ln)}${nm}</span><span>${won(m[k])}<em class="tpc">${m.inc&&k!=='inc'?(m[k]/m.inc*100).toFixed(1)+'%':''}</em></span></div>`).join('')+`<div class="r sep"><b>${ln?tsw('var(--ink)',true):''}${m.rest<0?'모자란 돈':'남은 돈'}</b><b>${won(Math.abs(m.rest))}<em class="tpc">${m.inc?(Math.abs(m.rest)/m.inc*100).toFixed(1)+'%':''}</em></b></div>`:'<div>기록 없음</div>'),e.clientX,e.clientY)};
   hit.onpointerleave=e=>{if(e.pointerType!=='mouse')return;xh.style.display='none';if(S.tipOn===hit)hideTip()}}
 
 function render(){needRender=false;hideTip();document.body.classList.toggle('hid',!!S.hide);if(!S.ready)return;syncMe();if(!S.ro&&S.tab==='input'&&S.cur===ledgerOf(today()))fillBase();while(ros.length)ros.pop().disconnect();renderHeader();const F=flows();const main=$('#main');
@@ -1353,6 +1359,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act],#prev
   case'tyAll':{const o=!tyKeys().every(k=>tyO()[k]),n=Object.fromEntries(tyKeys().map(k=>[k,o]));if(S.own)S.tyf=n;else S.tyo=n;tySync();break}
   case'tMode':S.tPct=b.dataset.v==='pct';savePrefs();render();break;
   case'fRange':S.flowRange=b.dataset.v==='all'?'all':+b.dataset.v;savePrefs();render();break;
+  case'fView':S.flowView=b.dataset.v;savePrefs();render();break;
   case'aView':S.assetView=b.dataset.v;savePrefs();render();break;
   case'aRange':S.assetRange=b.dataset.v==='all'?'all':+b.dataset.v;savePrefs();render();break;
   case'accView':S.accViews[b.dataset.t]=b.dataset.v;savePrefs();render();break;
