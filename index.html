@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>우리집 가계부</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
 <style>
 /* VOICE: 차분한 회계 장부. 숫자가 주인공, 장식 없음.
    IDEA: 월말에 펼치는 부부 공동 장부 — 결론(순자산)이 맨 위, 표는 그 아래.
@@ -408,6 +408,19 @@ tr.fl td{animation:fl 2.6s}@keyframes fl{0%,60%{background:color-mix(in srgb,var
 .halves.ast .gt{color:var(--ink);font-size:18px;font-weight:800}.halves.ast .gt b{font-size:19px;font-weight:800}
 @media(max-width:700px){.owp{border-radius:16px;padding:11px 12px 6px;margin-bottom:6px}.owt{font-size:13px;margin-bottom:2px}.owp .owl{display:block}.owp .owl>div,.owp .owl>div:first-child{padding:7px 0;align-items:center;gap:0 8px}.owp .owl>div+div{border-left:0;border-top:1px solid var(--line)}.owp .owl span{margin:0;font-size:14.500px;gap:7px}.owp .owl i{width:24px;height:24px;font-size:12px}.owp .owl b{font-size:15px}.halves.ast .gt{font-size:16.500px}.halves.ast .gt b{font-size:17px}}
 @media(max-width:700px){.owp .owl>div,.owp .owl>div:first-child{grid-template-columns:30px minmax(0,1fr) auto;padding:6px 0;gap:0 2px}.owp .owl span{display:contents}.owp .owl span{font-size:14.500px;line-height:1.3}.owp .owl i{grid-row:1/3;grid-column:1}.owp .owl small{grid-column:2;grid-row:2;font-size:12px;line-height:1.3;overflow:visible}.owp .owl b{grid-row:1/3;grid-column:3}}
+
+/* colour means a person: kind icons go neutral, except the income bar whose icons are its legend */
+.ic{background:color-mix(in srgb,var(--ink) 7%,transparent);color:color-mix(in srgb,var(--ink) 66%,var(--card))}.flow .ic{background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+/* weight: headlines and totals bold, single amounts medium-bold, names and notes regular */
+.nm,.k,.hubs .nm,.owt,.row.own .nm,.spk .nm,.gt~* .nm,.halves .nm,.tl4 span,.tyh span,.row.p .nm,.pkl span,.owp .owl span,.legend{font-weight:500!important}
+.vl,.halves .vl,.halves a.row .vl,.row.p .vl,.hubs .vl,.spk .am,.items b,.ac b,.ends b,.sum .s b,.rl .vl,.pkl b,.strip b{font-weight:600!important}.vl.soft{font-weight:500!important}
+.vl small,.nm small,.vl .up,.vl .dn,.vl small.up,.vl small.dn,.tl4 em,.spk em,.spk small,.ow,.todo{font-weight:500!important}.tl4 b,.owp .owl b,.tyh b,.flow .vl>span{font-weight:700!important}
+summary .vl,summary>b{font-weight:800!important}summary .vl small{font-weight:500!important}
+.tabs a{font-weight:500}.tabs a[aria-current]{font-weight:700}.seg button,.chips2 button{font-weight:500}.seg button[aria-pressed=true],.chips2 button[aria-pressed=true]{font-weight:700}
+.badge,th,.sorts button,.cats button,.lbl{font-weight:500!important}#sheet .cats [aria-pressed=true]{font-weight:700!important}.todo{color:var(--go)}
+/* quick-add button steps aside while reading down */
+#fab{width:50px;height:50px;right:12px;transition:transform .2s,opacity .2s}#fab.away{transform:translateY(90px);opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#fab{transition:none}}
 </style>
 </head>
 <body>
@@ -1109,6 +1122,8 @@ document.addEventListener('touchmove',e=>{if(!sw)return;const t=e.touches[0];if(
 document.addEventListener('touchcancel',()=>{sw=null},{passive:true});
 document.addEventListener('touchend',e=>{const s=sw;sw=null;if(!s)return;const t=e.changedTouches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.8||Date.now()-s.t>700)return;
   const i=TABS.findIndex(x=>x[0]===S.tab)+(dx<0?1:-1);if(i<0||i>=TABS.length)return;hideTip();S.sw=dx<0?'swl':'swr';location.hash='#'+TABS[i][0]},{passive:true});
+{let y0=0;addEventListener('scroll',()=>{const y=Math.max(0,scrollY),f=$('#fab');if(!f)return;if(y<8)f.classList.remove('away');else if(y>y0+8)f.classList.add('away');else if(y<y0-8)f.classList.remove('away');else return;y0=y},{passive:true});
+document.addEventListener('focusin',e=>{if(e.target.id==='fab')e.target.classList.remove('away')})}
 
 function render(){needRender=false;hideTip();document.body.classList.toggle('hid',!!S.hide);if(!S.ready)return;syncMe();if(S.tab==='input'&&S.cur===ledgerOf(today()))fillBase();while(ros.length)ros.pop().disconnect();renderHeader();const F=flows();const main=$('#main');
   const a=document.activeElement,fk=a&&a.dataset&&a.dataset.f,sel=a&&a.selectionStart!=null&&a.type!=='date'&&a.type!=='month'?[a.selectionStart,a.selectionEnd]:null;
