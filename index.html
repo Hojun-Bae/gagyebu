@@ -474,6 +474,19 @@ input.n{font-weight:700;font-size:17px}input.n::placeholder{font-weight:500}.t t
 @media(max-width:700px){.trio b{font-size:clamp(11.500px,3.300vw,16px)!important;letter-spacing:-.03em}.trio div{padding-inline:7px!important}}
 .row:has(>.vl.soft)>.nm{font-weight:700!important;color:var(--ink)}.row>.vl.soft{color:var(--sub);font-weight:500!important}
 .owp .owl span{font-weight:700!important}
+
+/* foldable kinds */
+.tys{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}.tyx{border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:left;width:100%}.tyx .ch{transition:transform .18s;transform:rotate(90deg);justify-self:end;flex:none}.tyx[aria-expanded=true] .ch{transform:rotate(-90deg)}
+button.tyh{grid-template-columns:30px minmax(0,1fr) auto 14px!important;gap:10px!important;min-height:56px;padding:8px 16px 8px 14px;margin:0;background:var(--fill);border-radius:16px}button.tyh .ic{width:30px;height:30px}button.tyh>span:nth-child(2){font-size:15px;font-weight:600!important}button.tyh small{margin-left:7px;font-size:13px;font-weight:500;color:var(--sub)}.halves.ast button.tyh b{font-size:19px}
+.tyb .tg{margin:8px 0 6px}.tg[hidden]{display:none!important}button.gt.tyx{display:grid!important;grid-template-columns:minmax(0,1fr) auto 14px;gap:10px;align-items:center;min-height:48px;padding-top:8px!important}.halves>div>.tyb{flex:0 0 100%}
+.tya{border:0;background:none;color:var(--go);font:inherit;font-size:14px;font-weight:600;margin-left:12px;padding:6px 0;cursor:pointer;white-space:nowrap}
+@media(max-width:700px){button.tyh{min-height:50px;padding:6px 12px 6px 10px;border-radius:14px;grid-template-columns:26px minmax(0,1fr) auto 12px!important;gap:8px!important}button.tyh .ic{width:26px;height:26px}.halves.ast button.tyh b{font-size:17px}button.tyh>span:nth-child(2){font-size:14.500px}.tys{gap:7px!important}.tyb .tg{margin:7px 0 4px}button.gt.tyx{min-height:44px}.tya{font-size:13px;margin-left:10px}}
+/* growth switch */
+.cha .seg{margin-right:6px}.cha{align-items:center}@media(max-width:900px){.cha{justify-content:flex-start!important;margin-top:8px}.cha .seg{margin-right:auto}}@media(max-width:700px){.cha .seg button{padding:4px 11px;min-height:32px;font-size:13px}.cha button{padding-inline:8px}}
+/* offline notice */
+#off{max-width:1360px;margin:10px auto 0;padding:0 max(2.5vw,20px);display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font-size:14px}#off[hidden]{display:none}#off b{font-weight:700}#off b:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--s4);margin-right:8px}#off span{color:var(--sub);font-size:13px}@media(max-width:700px){#off{padding:0 18px;margin-top:4px}}
+.cha .seg button+button{margin-right:0}
+.tyx>.ch{display:block!important;width:9px;height:9px;border:solid var(--sub);border-width:0 2px 2px 0;background:none;transform:rotate(45deg) translate(-2px,-2px)!important;justify-self:center}.tyx>.ch:before,.tyx>.ch:after{content:none}.tyx[aria-expanded=true]>.ch{transform:rotate(-135deg) translate(-2px,-2px)!important}
 </style>
 </head>
 <body>
@@ -490,6 +503,7 @@ input.n{font-weight:700;font-size:17px}input.n::placeholder{font-weight:500}.t t
   <nav class="tabs scroll" id="tabs" aria-label="탭"></nav>
 </div></header>
 <button id="fab" data-act="quick" aria-label="지출 빠르게 추가"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<div id="off" role="status" hidden></div>
 <main id="main"><div class="loading">불러오는 중…</div></main>
 <div id="tip" role="tooltip"></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-label="지출 항목 편집"></div>
@@ -547,8 +561,8 @@ function defSettings(){return{users:[{name:'사용자1'},{name:'사용자2'}],st
 function defMonth(){return{incomes:{u1:{base:'',extra:'',bonus:''},u2:{base:'',extra:'',bonus:''}},expenses:[],loanPays:{},balances:{},loanBal:{},transfers:[],budget:''}}
 const prefs=lsGet('gagyebu-prefs',{});
 const S={settings:defSettings(),months:{},logs:[],cur:null,user:prefs.user||'u1',ready:false,mode:'loading',tab:'dash',
-  assetView:prefs.assetView||'line',assetRange:prefs.assetRange||12,allocView:prefs.allocView||'bar',budgetView:prefs.budgetView||'bar',accViews:Object.assign({invest:'line',pension:'line',realty:'line'},prefs.accViews||{}),sort:prefs.sort||{k:'',d:1},tSers:Array.isArray(prefs.tSers)&&prefs.tSers.length?prefs.tSers.map(String):[String(prefs.tSer||'net')],tLast:'',hide:!!prefs.hide};
-function savePrefs(){lsSet('gagyebu-prefs',{user:S.user,assetView:S.assetView,assetRange:S.assetRange,allocView:S.allocView,budgetView:S.budgetView,accViews:S.accViews,sort:S.sort,tSers:S.tSers,hide:S.hide})}
+  assetView:prefs.assetView||'line',assetRange:prefs.assetRange||12,allocView:prefs.allocView||'bar',budgetView:prefs.budgetView||'bar',accViews:Object.assign({invest:'line',pension:'line',realty:'line'},prefs.accViews||{}),sort:prefs.sort||{k:'',d:1},tSers:Array.isArray(prefs.tSers)&&prefs.tSers.length?prefs.tSers.map(String):[String(prefs.tSer||'net')],tLast:'',hide:!!prefs.hide,tyo:prefs.tyo||{},tPct:!!prefs.tPct,ro:false};
+function savePrefs(){lsSet('gagyebu-prefs',{user:S.user,assetView:S.assetView,assetRange:S.assetRange,allocView:S.allocView,budgetView:S.budgetView,accViews:S.accViews,sort:S.sort,tSers:S.tSers,hide:S.hide,tyo:S.tyo,tPct:S.tPct})}
 const uname=u=>(S.settings.users[u==='u2'?1:0]||{}).name||(u==='u2'?'사용자2':'사용자1');
 const oname=o=>o==='joint'?'공동':uname(o);
 const card=id=>S.settings.cards.find(c=>c.id===id);
@@ -619,7 +633,7 @@ function noteConf(path,cf,by){const t=Date.now();cf=cf.filter(q=>{const k=path+q
 function absorb(path,remote){const cur=dataFor(path),cf=[];const m=cur?merge3(BASE[path],cur,remote,cf):clone(remote);BASE[path]=clone(remote);noteConf(path,cf,remote._by);if(cur&&bare(m)===bare(cur)){cur._by=remote._by;cur._at=remote._at;return false}putData(path,clone(m));
   if(S.ready&&remote._by&&remote._by!==S.user)setSync(uname(remote._by)+'님이 수정한 내용을 반영했어요');return true}
 const offline=e=>/unavailable|deadline|network|failed-precondition|aborted/.test((e&&e.code)||'')||navigator.onLine===false;
-function touch(path,reason){const p=pend[path]||(pend[path]={reasons:new Set(),timer:0,busy:false});p.reasons.add(reason);clearTimeout(p.timer);p.timer=setTimeout(()=>flush(path),700);setSync('저장 중…')}
+function touch(path,reason){if(S.ro)return;const p=pend[path]||(pend[path]={reasons:new Set(),timer:0,busy:false});p.reasons.add(reason);clearTimeout(p.timer);p.timer=setTimeout(()=>flush(path),700);setSync('저장 중…')}
 const unsaved=()=>Object.values(pend).some(p=>p.timer||p.busy||p.reasons.size);
 async function flush(path){const p=pend[path];if(!p)return;clearTimeout(p.timer);p.timer=0;if(p.busy){p.again=true;return}const now=dataFor(path);if(!now)return;p.busy=true;const reasons=[...p.reasons];p.reasons.clear();
   const sent=clone(now),base=BASE[path];let cf=[],theirs='';const stamp=v=>Object.assign(v,{_by:S.user,_at:new Date().toISOString()});
@@ -647,11 +661,12 @@ async function connect(){
   if(!db){startLocal();return}
   DB=db;S.mode='db';let gotS=false,gotM=false;
   const tm=setTimeout(()=>{setSync('저장소 연결이 늦어지고 있어요',true);if(!S.ready)$('#main').innerHTML='<div class="loading">저장소에 연결하지 못했어요. 인터넷 연결을 확인해 주세요. 연결되면 자동으로 열려요.</div>'},10000);
-  const fail=e=>{clearTimeout(tm);setSync('불러오지 못했어요',true);if(BE)BE.explain($('#main'),e);else if(!S.ready)$('#main').innerHTML='<div class="loading">데이터를 불러오지 못했어요. 접근 권한을 확인한 뒤 다시 열어 주세요.</div>'};
-  const done=()=>{if(gotS&&gotM&&!S.ready){clearTimeout(tm);S.ready=true;setSync('저장됨');boot()}};
+  const fail=e=>{clearTimeout(tm);clearTimeout(t2);if(/permission/.test((e&&e.code)||'')){dropCached();S.ready=false}setSync('불러오지 못했어요',true);if(BE)BE.explain($('#main'),e);else if(!S.ready)$('#main').innerHTML='<div class="loading">데이터를 불러오지 못했어요. 접근 권한을 확인한 뒤 다시 열어 주세요.</div>'};
+  const done=()=>{if(gotS&&gotM&&!S.ready){clearTimeout(tm);clearTimeout(t2);S.ready=true;setSync('저장됨');if(S.up){autoFill();render();toast('다시 연결됐어요. 이제 입력할 수 있어요')}else boot()}};
+  const t2=setTimeout(openCached,navigator.onLine===false?300:4000);
   BASE['hb/settings']=clone(S.settings=normSettings(null));
-  DB.doc('hb/settings').onSnapshot(sn=>{const live=!sn.metadata.fromCache;if(live)gotS=true;if(sn.exists&&absorb('hb/settings',normSettings(clone(sn.data())))&&S.ready)remoteRender();done();if(S.ready&&live)clearTimeout(tm)},fail);
-  DB.collection('months').onSnapshot(sn=>{const live=!sn.metadata.fromCache;if(live)gotM=true;let ch=false;const seen=new Set();for(const d of sn.docs){seen.add(d.id);if(absorb(mp(d.id),clone(d.data()||{})))ch=true}
+  DB.doc('hb/settings').onSnapshot(sn=>{const live=!sn.metadata.fromCache;if(S.ro){if(!live)return;leaveCached()}if(live)gotS=true;if(sn.exists&&absorb('hb/settings',normSettings(clone(sn.data())))&&S.ready)remoteRender();done();if(S.ready&&live)clearTimeout(tm)},fail);
+  DB.collection('months').onSnapshot(sn=>{const live=!sn.metadata.fromCache;if(S.ro){if(!live)return;leaveCached()}if(live)gotM=true;let ch=false;const seen=new Set();for(const d of sn.docs){seen.add(d.id);if(absorb(mp(d.id),clone(d.data()||{})))ch=true}
     if(live)for(const k of Object.keys(S.months)){const q=pend[mp(k)];if(!seen.has(k)&&BASE[mp(k)]&&!(q&&(q.timer||q.busy||q.reasons.size))){delete S.months[k];delete BASE[mp(k)];ch=true}}
     if(ch&&S.ready)remoteRender();done()},fail);
   DB.collection('logs').orderBy('t','desc').limit(200).onSnapshot(sn=>{S.logs=sn.docs.map(d=>d.data());if(S.ready&&S.tab==='history')remoteRender()},()=>{});
@@ -736,12 +751,16 @@ const spanText=n=>n%12===0?`${n/12}년`:`${n}개월`;
 /* chosen chart lines in display order; debt is drawn below zero unless it is alone */
 const TSEL=()=>TSER().filter(x=>S.tSers.includes(x[0]));
 const tVal=(d,k,n)=>k==='debt'&&n>1?-d.debt:d[k];
+/* growth since the first month on screen that has a value */
+const pctBase=(D,k)=>{for(const d of D)if(d&&d[k])return d[k];return 0};
+const pctOf=(D,d,k)=>{const b=pctBase(D,k);if(!b||!d[k]&&D.indexOf(d)<D.findIndex(x=>x&&x[k]))return null;return(d[k]-b)/Math.abs(b)*100};
+const pctTxt=(v,dp=1)=>{const r=+v.toFixed(dp);return(r>0?'+':r<0?'−':'')+Math.abs(r).toLocaleString('ko-KR',{minimumFractionDigits:0,maximumFractionDigits:dp})+'%'};
 function trendHTML(){const line=S.assetView==='line',SR=TSER();const SL=TSEL(),cur=SL[0]||SR[0],none=line&&!SL.length;
   const pts=assetMonths().map(m=>[m,snap(m)]).filter(x=>x[1]);const key=line?cur[0]:'net',a=pts[0],z=pts[pts.length-1];const d=pts.length>1?Math.round(z[1][key]-a[1][key]):null,inv=key==='debt';
   const gap=pts.length>1?(pm(z[0])[0]-pm(a[0])[0])*12+pm(z[0])[1]-pm(a[0])[1]:0;
   return`<div class="pc trend wide"><div class="chead"><span class="k">${none?'자산':line?esc(cur[1])+(SL.length>1?` 외 ${SL.length-1}개`:''):'자산 구성과 순자산'} 추이</span><span class="ops">${segHTML('aView',S.assetView,[['line','꺾은선'],['bar','막대']],'그래프 모양')}${segHTML('aRange',S.assetRange,[[6,'6개월'],[12,'1년'],['all','전체']],'기간')}</span></div>
-   ${none?'<div class="big">&nbsp;</div><p>선택한 항목이 없어요</p>':z?`<div class="big">${won(z[1][key])}</div><p>${line&&SL.length>1?esc(cur[1])+' · ':''}${d!=null?`${spanText(gap)} 동안 <span class="${d===0?'':(d>0)!==inv?'up':'dn'}">${diffText(d)}</span>`:'기록이 두 달 이상 쌓이면 변화가 보여요'}</p>`:''}
-   ${line?`<div class="chw"><div class="chips2" role="group" aria-label="그래프에 볼 항목">${SR.map(([k,n,c])=>`<button data-act="tSer" data-v="${k}" aria-pressed="${S.tSers.includes(k)}" style="--c:${c}">${n}</button>`).join('')}</div><div class="cha"><button data-act="tAll" ${SL.length===SR.length?'disabled':''}>전체 선택</button><button data-act="tNone" ${none?'disabled':''}>전체 해제</button></div></div>`:'<div class="legend" id="aLeg"></div>'}
+   ${none?'<div class="big">&nbsp;</div><p>선택한 항목이 없어요</p>':z?`<div class="big">${line&&S.tPct?(()=>{const v=pctOf(pts.map(x=>x[1]),z[1],key);return v==null?'–':pctTxt(v)})():won(z[1][key])}</div><p>${line&&SL.length>1?esc(cur[1])+' · ':''}${d!=null?`${spanText(gap)} 동안 <span class="${d===0?'':(d>0)!==inv?'up':'dn'}">${diffText(d)}</span>`:'기록이 두 달 이상 쌓이면 변화가 보여요'}</p>`:''}
+   ${line?`<div class="chw"><div class="chips2" role="group" aria-label="그래프에 볼 항목">${SR.map(([k,n,c])=>`<button data-act="tSer" data-v="${k}" aria-pressed="${S.tSers.includes(k)}" style="--c:${c}">${n}</button>`).join('')}</div><div class="cha">${segHTML('tMode',S.tPct?'pct':'won',[['won','금액'],['pct','변화율']],'그래프 값')}<button data-act="tAll" ${SL.length===SR.length?'disabled':''}>전체 선택</button><button data-act="tNone" ${none?'disabled':''}>전체 해제</button></div></div>`:'<div class="legend" id="aLeg"></div>'}
    <div class="fig" id="aFig"><svg id="aSvg" role="img" aria-label="월별 자산 추이"></svg></div></div>`}
 
 /* investments, pension, property: sparkline tiles that open the detail page */
@@ -814,14 +833,20 @@ const ownRow=(html,o)=>html.replace('class="row"',`class="row own" style="--o:${
 function ownLegend(M){const sh=v=>innerWidth<1100&&!S.hide&&v>=1e8?+(v/1e8).toFixed(2)+'억':manwon(v);const n={joint:[0,0],u1:[0,0],u2:[0,0]},on=new Set();for(const a of S.settings.accounts){const r=balAt(M,a),o=n[a.owner]?a.owner:'joint';on.add(o);if(r)n[o][0]+=r.v}for(const l of S.settings.loans){const r=loanBalAt(M,l),o=n[loanOwner(l)]?loanOwner(l):'joint';on.add(o);if(r)n[o][1]+=r.v}
   return`<div class="owp"><div class="owt">사람별 순자산</div><div class="owl">${['joint','u1','u2'].filter(o=>on.has(o)).map(o=>`<div style="--o:${OWNC[o]}"><span><i aria-hidden="true">${esc([...oname(o)][0]||'')}</i>${esc(oname(o))}</span><b>${won(n[o][0]-n[o][1])}</b><small>자산 ${sh(n[o][0])}${n[o][1]?` · 부채 ${sh(n[o][1])}`:''}</small></div>`).join('')}</div></div>`}
 
+/* each kind folds; the choice is kept on this device and used for every month */
+const TYK=['checking','savings','invest','pension','realty','debt','pay'];
+const tyKeys=()=>TYK.filter(k=>k==='debt'||k==='pay'?S.settings.loans.length:S.settings.accounts.some(a=>a.type===k));
+const tyLbl=()=>tyKeys().every(k=>S.tyo[k])?'모두 접기':'모두 펼치기';
+const tyHid=k=>S.tyo[k]?'':'hidden';
+const tyBtn=(c,k,h)=>`<button class="${c} tyx" data-act="ty" data-k="${k}" aria-expanded="${!!S.tyo[k]}">${h}<i class="ch"></i></button>`;
+function tySync(){for(const b of document.querySelectorAll('.tyx')){const o=!!S.tyo[b.dataset.k];b.setAttribute('aria-expanded',o);const g=(b.classList.contains('tyh')?b.parentElement:b.nextElementSibling).querySelector('.tg');if(g)g.hidden=!o}for(const b of document.querySelectorAll('.tya'))b.textContent=tyLbl();savePrefs()}
 function phoneAssets(){const st=S.settings,ks=Object.keys(S.months).filter(k=>snap(k)).sort().reverse();if(!ks.length)return`<section class="band"><div class="pc"><h2>아직 자산 기록이 없어요</h2><p style="margin:6px 0 16px">월말 잔액을 넣으면 달마다 쌓여요.</p><a class="btn" style="display:grid;place-items:center;text-decoration:none" href="#input-bal">잔액 입력하기</a></div></section>`;
   return`<section class="band">${MOB?'':`<details class="pc" ${S.cmp?'open':''}><summary data-act="cmp"><b>모든 달을 표로 비교</b><span></span><i class="ch"></i></summary><div class="in">${(()=>{const x=document.createElement('div');x.innerHTML=renderAssets();return[...x.querySelectorAll('.sec')].map(q=>q.innerHTML).join('<div style="height:20px"></div>')})()}</div></details>`}${ks.map((M,i)=>{const n=snap(M),pv=lastSnapBefore(M),d=S.months[M];const pay=st.loans.map(l=>[l,(d.loanPays||{})[l.id]||{}]).filter(([,v])=>num(v.principal)||num(v.interest));
-    return`<details class="pc" ${i===0?'open':''}><summary><b>${mLabel(M)}</b><span class="vl">${won(n.net)}${pDelta(n.net,pv?pv[1].net:null)}</span><i class="ch"></i></summary>${`<div class="in" style="padding-bottom:0">${ownLegend(M)}</div>`}<div class="in halves ast"><div><div class="gt" style="margin-top:0"><span>자산</span><b>${won(n.asset)}</b></div><div class="tys">${ATYPES.map(([k,nm])=>{const L=st.accounts.filter(a=>a.type===k);if(!L.length)return'';const t=accTotal(M,k);
-      return`<div class="tyb"><div class="tyh">${pIcon(k,TC[k])}<span>${nm}</span>${L.length>1?`<b>${t==null?'<span class="na">미입력</span>':won(t)}</b>`:''}</div><div class="tg">${L.map(a=>{const r=balAt(M,a);return ownRow(pRow(a.type,OWNC[a.owner]||OWNC.joint,a.name||'(이름 없음)',`@@OWN@@${r&&!r.own?' · 지난 시세':''}`,r?won(r.v):'<span class="na">미입력</span>','#assets-'+a.type),a.owner)}).join('')}</div></div>`}).join('')}</div></div>
-    <div><div class="gt gi" ${MOB?'':'style="margin-top:0"'}><span>${pIcon('debt','var(--s4)')}부채</span><b>${won(n.debt)}</b></div>${st.loans.map(l=>{const r=loanBalAt(M,l);return r?ownRow(pRow('debt',OWNC[loanOwner(l)]||OWNC.joint,l.name,`@@OWN@@${r.own?'':' · 자동 계산'}`,won(r.v),'#assets-debt'),loanOwner(l)):''}).join('')}${pay.length?`<div class="gt"><span>대출 상환</span><b>${won(pay.reduce((a,[,v])=>a+num(v.principal)+num(v.interest),0))}</b></div><div class="tg lpy">${pay.map(([l,v])=>{const sh=x=>innerWidth<1100&&!S.hide&&x>=1e4&&x<1e8?Math.round(x/1e4).toLocaleString('ko-KR')+'만':manwon(x);return ownRow(pRow('debt','var(--s5)',(l.name||'(이름 없음)')+'@@OWN@@','@@PI@@',won(num(v.principal)+num(v.interest)),'#assets-debt'),loanOwner(l)).replace('@@PI@@',`원금 ${sh(num(v.principal))} · 이자 ${sh(num(v.interest))}`)}).join('')}</div>`:''}</div></div></details>`}).join('')}</section>`}
+    return`<details class="pc" ${i===0?'open':''}><summary><b>${mLabel(M)}</b><span class="vl">${won(n.net)}${pDelta(n.net,pv?pv[1].net:null)}</span><i class="ch"></i></summary>${`<div class="in" style="padding-bottom:0">${ownLegend(M)}</div>`}<div class="in halves ast"><div><div class="gt" style="margin-top:0"><span>자산<button class="tya" data-act="tyAll">${tyLbl()}</button></span><b>${won(n.asset)}</b></div><div class="tys">${ATYPES.map(([k,nm])=>{const L=st.accounts.filter(a=>a.type===k);if(!L.length)return'';const t=accTotal(M,k);
+      return`<div class="tyb w ${L.length===1?'one':''}">${tyBtn('tyh',k,`${pIcon(k,TC[k])}<span>${nm}<small>${L.length}개</small></span><b>${t==null?'<span class="na">미입력</span>':won(t)}</b>`)}<div class="tg" ${tyHid(k)}>${L.map(a=>{const r=balAt(M,a);return ownRow(pRow(a.type,OWNC[a.owner]||OWNC.joint,a.name||'(이름 없음)',`@@OWN@@${r&&!r.own?' · 지난 시세':''}`,r?won(r.v):'<span class="na">미입력</span>','#assets-'+a.type),a.owner)}).join('')}</div></div>`}).join('')}</div></div>
+    <div>${tyBtn('gt gi','debt',`<span>${pIcon('debt','var(--s4)')}부채</span><b>${won(n.debt)}</b>`)}<div class="tyb w"><div class="tg" ${tyHid('debt')}>${st.loans.map(l=>{const r=loanBalAt(M,l);return r?ownRow(pRow('debt',OWNC[loanOwner(l)]||OWNC.joint,l.name,`@@OWN@@${r.own?'':' · 자동 계산'}`,won(r.v),'#assets-debt'),loanOwner(l)):''}).join('')}</div></div>${pay.length?`${tyBtn('gt','pay',`<span>대출 상환</span><b>${won(pay.reduce((a,[,v])=>a+num(v.principal)+num(v.interest),0))}</b>`)}<div class="tyb w"><div class="tg lpy" ${tyHid('pay')}>${pay.map(([l,v])=>{const sh=x=>innerWidth<1100&&!S.hide&&x>=1e4&&x<1e8?Math.round(x/1e4).toLocaleString('ko-KR')+'만':manwon(x);return ownRow(pRow('debt','var(--s5)',(l.name||'(이름 없음)')+'@@OWN@@','@@PI@@',won(num(v.principal)+num(v.interest)),'#assets-debt'),loanOwner(l)).replace('@@PI@@',`원금 ${sh(num(v.principal))} · 이자 ${sh(num(v.interest))}`)}).join('')}</div></div>`:''}</div></div></details>`}).join('')}</section>`}
 
-function balance(root){for(const t of root.querySelectorAll('.tys')){const bs=[...t.children],n=b=>b.querySelectorAll('.tg>.row').length;for(let i=0;i<bs.length;i++){const pair=!MOB&&innerWidth>900&&n(bs[i])<3&&bs[i+1]&&n(bs[i+1])<3;bs[i].classList.toggle('w',!pair);if(pair){bs[++i].classList.remove('w')}}}
-  for(const g of root.querySelectorAll('.halves>div,.hubs,.tg')){const it=[...g.children].filter(e=>e.matches('.row:not(.p)'));const n=it.length;if(!n)continue;if(g.matches('.tg'))g.classList.toggle('solo',n===1);const max=g.matches('.tg')?(!MOB&&g.parentElement.matches('.w')?4:2):g.matches('.hubs')?(innerWidth<1000?3:5):MOB||g.closest('.flow')&&innerWidth>1000?2:g.closest('details')?4:3;
+function balance(root){  for(const g of root.querySelectorAll('.halves>div,.hubs,.tg')){const it=[...g.children].filter(e=>e.matches('.row:not(.p)'));const n=it.length;if(!n)continue;if(g.matches('.tg'))g.classList.toggle('solo',n===1);const max=g.matches('.tg')?(!MOB&&g.parentElement.matches('.w')?4:2):g.matches('.hubs')?(innerWidth<1000?3:5):MOB||g.closest('.flow')&&innerWidth>1000?2:g.closest('details')?4:3;
   const rows=Math.ceil(n/max),lo=Math.floor(n/rows),ex=n%rows;let i=0;for(let r=0;r<rows;r++){const k=lo+(r<ex?1:0);for(let c=0;c<k;c++)it[i++].style.flex=`0 0 calc((100% - ${k-1} * var(--g)) / ${k} - .02px)`}}}
 function phoneFrame(){const on=MOB&&!!S.sub;document.body.classList.toggle('insub',on);document.body.dataset.tab=S.tab;const h=$('#subh');h.className=on?'on':'';h.innerHTML=on?`<button data-act="back" aria-label="뒤로">‹</button><b>${S.tab==='input'&&S.sub!=='bal'?mShort(S.cur)+' ':''}${esc(S.sub==='loan'?(S.tab==='input'?'대출 상환':'대출'):(S.tab==='assets'?ATN[S.sub]:'')||CATN[S.sub]||SUBT[S.sub]||'')}</b>`:''}
 
@@ -843,7 +868,7 @@ function renderSheet(){const el=$('#sheet');const d=S.months[S.cur];const r=S.ed
    <div class="w" data-o="badge.${id}">${badgeHTML(r,M,flows())}</div>${(parseInt(r.inst)||1)>1?'':`<button class="rpt w" data-act="rpt" aria-pressed="${S.rpt==null?!!recOf(r):S.rpt}"><span>매달 자동으로 넣기<small>다음 달부터 같은 금액으로 들어가요</small></span><i></i></button>`}${S.quick?`<datalist id="pl-${r.cat}">${[...new Set([...(S.settings.presets[r.cat]||[]),...Object.values(S.months).flatMap(d=>(d.expenses||[]).filter(x=>x.cat===r.cat&&x.name).map(x=>x.name))])].map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`:''}</div>
    <div class="ft"><button class="btn ghost del" data-act="delExp" data-id="${id}">삭제</button><button class="btn" data-act="closeSheet">완료</button></div></div>`;
   el.className='on';document.body.style.overflow='hidden';el.querySelector('.bd').scrollTop=top}
-function closeSheet(){let ok='';const d=S.months[S.cur],i=d?d.expenses.findIndex(r=>r.id===S.edit):-1;if(i>=0){const r=d.expenses[i];if(!String(r.name||'').trim()&&!num(r.amount)){d.expenses.splice(i,1);touch(mp(S.cur),'빈 항목 정리')}else{ok=mShort(S.cur)+' '+CATN[r.cat];if(S.rpt===true&&!recOf(r)&&!((parseInt(r.inst)||1)>1)){if(String(r.name||'').trim())recOn(r,S.cur);else toast('항목명이 있어야 매달 넣을 수 있어요')}else if(S.rpt===false&&recOf(r))recOff(r,S.cur)}}S.edit=null;S.rpt=null;if(S.quick){S.quick=false;S.cur=S.qb;if(ok)toast(`${ok}에 저장했어요`)}render()}
+function closeSheet(){if(S.ro){S.edit=null;render();return}let ok='';const d=S.months[S.cur],i=d?d.expenses.findIndex(r=>r.id===S.edit):-1;if(i>=0){const r=d.expenses[i];if(!String(r.name||'').trim()&&!num(r.amount)){d.expenses.splice(i,1);touch(mp(S.cur),'빈 항목 정리')}else{ok=mShort(S.cur)+' '+CATN[r.cat];if(S.rpt===true&&!recOf(r)&&!((parseInt(r.inst)||1)>1)){if(String(r.name||'').trim())recOn(r,S.cur);else toast('항목명이 있어야 매달 넣을 수 있어요')}else if(S.rpt===false&&recOf(r))recOff(r,S.cur)}}S.edit=null;S.rpt=null;if(S.quick){S.quick=false;S.cur=S.qb;if(ok)toast(`${ok}에 저장했어요`)}render()}
 
 /* ---------- month-end check ---------- */
 function closeItems(M,F){const d=S.months[M]||defMonth(),st=S.settings,P=S.months[addMon(M,-1)],A=agg(M,F),sk=d.skip||{},ex=d.expenses||[],pex=(P&&P.expenses)||[],out=[];
@@ -958,13 +983,13 @@ function drawAssets(){const s=$('#aSvg'),fig=$('#aFig');if(!s)return;const W=s.c
   const SL=S.assetView==='line'?TSEL():null,nl=SL?SL.length:0;const leg=$('#aLeg');if(leg)leg.innerHTML=SER.map(([k,n,c])=>`<span><i class="sw ${S.assetView==='line'?'ln':''}" style="background:${c}"></i>${n}</span>`).join('')+`<span><i class="sw ln" style="background:var(--ink)"></i>순자산</span>`;
   const old=fig.querySelector('.empty');if(old)old.remove();
   const few=SL&&ms.filter(m=>snap(m)).length===1,no=SL&&!nl&&ms.length;if(!ms.length||few||no){s.innerHTML='';const e=document.createElement('div');e.className='empty';e.textContent=no?'위에서 보고 싶은 항목을 눌러 주세요. 여러 개를 함께 볼 수 있어요.':few?'다음 달 잔액까지 넣으면 그래프가 그려져요.':'월 입력 탭의 "월말 잔액"을 입력하면 자산 추이가 그려져요.';fig.appendChild(e);return}
-  const D=ms.map(m=>snap(m));const vals=SL?[]:[0];for(const d of D)if(d){if(SL)for(const x of SL)vals.push(tVal(d,x[0],nl));else vals.push(d.asset,-d.debt,d.net)}
+  const D=ms.map(m=>snap(m)),pct=!!(SL&&S.tPct),tv=(d,k)=>pct?pctOf(D,d,k):tVal(d,k,nl),fa=(v,st)=>pct?pctTxt(v,st<1?1:0):fmtAxis(v,st);const vals=SL&&!pct?[]:[0];for(const d of D)if(d){if(SL)for(const x of SL){const v=tv(d,x[0]);if(v!=null)vals.push(v)}else vals.push(d.asset,-d.debt,d.net)}
   let mn=Math.min(...vals),mx=Math.max(...vals);const st=niceStep((mx-mn||1)/4);mn=Math.floor(mn/st)*st;mx=Math.ceil(mx/st)*st;if(mx===mn)mx=mn+st;
-  const narrow=W<520;let lw=0;for(let v=mn;v<=mx+st/2;v+=st)lw=Math.max(lw,fmtAxis(v,st).length);const L=Math.round(lw*7.6+14),R=14,T=12,B=28,n=ms.length,bw=(W-L-R)/n;const x=i=>L+bw*(i+.5),y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn));
-  let g='';for(let v=mn;v<=mx+st/2;v+=st){g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'var(--axis)':'var(--line)'}" stroke-width="1"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--sub)">${fmtAxis(v,st)}</text>`}
+  const narrow=W<520;let lw=0;for(let v=mn;v<=mx+st/2;v+=st)lw=Math.max(lw,fa(v,st).length);const L=Math.round(lw*7.6+14),R=14,T=12,B=28,n=ms.length,bw=(W-L-R)/n;const x=i=>L+bw*(i+.5),y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn));
+  let g='';for(let v=mn;v<=mx+st/2;v+=st){g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'var(--axis)':'var(--line)'}" stroke-width="1"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--sub)">${fa(v,st)}</text>`}
   const every=Math.max(1,Math.ceil(n/Math.floor((W-L-R)/(narrow?40:54))));ms.forEach((m,i)=>{if(i%every===0||i===n-1&&n<=every*1)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--sub)">${mAxis(m)}</text>`});
   let body='';
-  if(S.assetView==='line'){const line=(key,c,w)=>{let d='',pen=false,dots='';D.forEach((s2,i)=>{if(!s2){pen=false;return}const yy=y(tVal(s2,key,nl));d+=(pen?'L':'M')+x(i)+','+yy;pen=true;dots+=`<circle cx="${x(i)}" cy="${yy}" r="${nl>3?3.5:4.5}" fill="${c}" stroke="var(--card)" stroke-width="2"/>`});return`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`+(n<=24&&!(narrow&&nl>3)?dots:'')};
+  if(S.assetView==='line'){const line=(key,c,w)=>{let d='',pen=false,dots='';D.forEach((s2,i)=>{const tvv=s2&&tv(s2,key);if(tvv==null){pen=false;return}const yy=y(tvv);d+=(pen?'L':'M')+x(i)+','+yy;pen=true;dots+=`<circle cx="${x(i)}" cy="${yy}" r="${nl>3?3.5:4.5}" fill="${c}" stroke="var(--card)" stroke-width="2"/>`});return`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`+(n<=24&&!(narrow&&nl>3)?dots:'')};
     body=[...SL].reverse().map(x=>line(x[0],x[2],nl===1||x[0]==='net'?3:2.25)).join('')}
   else{const w=Math.max(4,Math.min(34,bw*.62));D.forEach((s2,i)=>{if(!s2)return;let acc=0;for(const [k,,c] of SER.slice(0,5)){const v=s2[k];if(v<=0)continue;const y1=y(acc+v),y0=y(acc);body+=`<rect x="${x(i)-w/2}" y="${y1}" width="${w}" height="${Math.max(0,y0-y1)}" rx="2" fill="${c}" stroke="var(--bg)" stroke-width="1.5"/>`;acc+=v}
       if(s2.debt>0){const y0=y(0),y1=y(-s2.debt);body+=`<rect x="${x(i)-w/2}" y="${y0}" width="${w}" height="${Math.max(0,y1-y0)}" rx="2" fill="var(--s4)" stroke="var(--bg)" stroke-width="1.5"/>`}});
@@ -972,7 +997,7 @@ function drawAssets(){const s=$('#aSvg'),fig=$('#aFig');if(!s)return;const W=s.c
   s.innerHTML=g+body+`<line id="xh" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="var(--sub)" stroke-width="1" stroke-dasharray="3 3" style="display:none"/><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent" id="hit"/>`;
   const hit=s.querySelector('#hit'),xh=s.querySelector('#xh');
   hit.onpointerdown=hit.onpointermove=e=>{S.tipOn=hit;const r=s.getBoundingClientRect();const i=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r.left-L)/bw)));xh.setAttribute('x1',x(i));xh.setAttribute('x2',x(i));xh.style.display='';const s2=D[i];
-    showTip(`<b>${mLabel(ms[i])}</b>`+(s2?SER.map(([k,nm,c])=>`<div class="r"><span>${tsw(c,S.assetView==='line')}${nm}</span><span>${won(s2[k])}<em class="tpc">${s2.asset?(s2[k]/s2.asset*100).toFixed(1)+'%':''}</em></span></div>`).join('')+`<div class="r sep"><span>${S.assetView==='line'?tsw('var(--s7)',true):''}전체 자산</span><span>${won(s2.asset)}<em class="tpc">100.0%</em></span></div>`+`<div class="r"><b>${tsw('var(--ink)',true)}순자산</b><b>${won(s2.net)}</b></div>`:'<div>미입력</div>'),e.clientX,e.clientY)};
+    const tp=k=>{const v=s2&&pctOf(D,s2,k);return v==null?'–':pctTxt(v)};showTip(`<b>${mLabel(ms[i])}${pct?' · 변화율':''}</b>`+(s2?SER.map(([k,nm,c])=>`<div class="r"><span>${tsw(c,S.assetView==='line')}${nm}</span><span>${won(s2[k])}<em class="tpc">${pct?tp(k):s2.asset?(s2[k]/s2.asset*100).toFixed(1)+'%':''}</em></span></div>`).join('')+`<div class="r sep"><span>${S.assetView==='line'?tsw('var(--s7)',true):''}전체 자산</span><span>${won(s2.asset)}<em class="tpc">${pct?tp('asset'):'100.0%'}</em></span></div>`+`<div class="r"><b>${tsw('var(--ink)',true)}순자산</b><b>${won(s2.net)}${pct?`<em class="tpc">${tp('net')}</em>`:''}</b></div>`:'<div>미입력</div>'),e.clientX,e.clientY)};
   hit.onpointerleave=e=>{if(e.pointerType!=='mouse')return;xh.style.display='none';if(S.tipOn===hit)hideTip()}}
 
 /* ---------- MONTH INPUT ---------- */
@@ -1104,7 +1129,7 @@ function keepX(L,sx){L.forEach((e,i)=>{const had=sx[i]&&sx[i][0]===e.className;i
 const other=u=>u==='u1'?'u2':'u1';
 function setMe(u){const w=S.settings.who,id=BE.uid();for(const k of Object.keys(w))if(k!==id&&w[k]===u)w[k]=other(u);w[id]=u;S.user=u;savePrefs();touch('hb/settings','Google 계정 연결')}
 let asking=false;
-function syncMe(){if(!BE||S.mode!=='db')return;const id=BE.uid(),w=S.settings.who;if(!id)return;if(w[id]){if(asking){asking=false;$('#modal').style.display='none'}S.user=w[id];return}
+function syncMe(){if(!BE||S.mode!=='db')return;const id=BE.uid(),w=S.settings.who;if(!id)return;if(S.ro){if(w[id])S.user=w[id];return}if(w[id]){if(asking){asking=false;$('#modal').style.display='none'}S.user=w[id];return}
   const used=['u1','u2'].filter(u=>Object.values(w).includes(u));if(used.length===1){if(asking){asking=false;$('#modal').style.display='none'}setMe(other(used[0]));return}
   const nm=BE.name().replace(/\s/g,''),hit=['u1','u2'].filter(u=>{const n=uname(u).replace(/\s/g,'');return n.length>1&&nm.includes(n)});if(asking)return;if(hit.length===1){setMe(hit[0]);return}
   asking=true;const pick=u=>()=>{asking=false;setMe(u);render()};modal('어느 분인가요?',`<p>${esc(BE.email())} 계정으로 입력한 내용을 누구 이름으로 남길지 골라 주세요.</p><p>한 번만 고르면 다음부터 자동이에요.</p>`,[[uname('u1'),pick('u1'),true],[uname('u2'),pick('u2'),true]])}
@@ -1196,15 +1221,26 @@ document.addEventListener('click',e=>{const a=MOB&&e.target.closest&&e.target.cl
 if(window.CloseWatcher){let w=null;const sh=$('#sheet'),md=$('#modal'),up=()=>md.style.display==='grid'?'m':sh.className.includes('on')?'s':'';const sync=()=>{const o=MOB&&up();if(o&&!w){try{w=new CloseWatcher()}catch(_){return}w.onclose=()=>{w=null;const k=up();if(k==='m')md.style.display='none';else if(k==='s')closeSheet();setTimeout(sync)}}else if(!o&&w){const x=w;w=null;x.onclose=null;x.destroy()}};
   const ob=new MutationObserver(sync);ob.observe(sh,{attributes:true,attributeFilter:['class']});ob.observe(md,{attributes:true,attributeFilter:['style']})}
 
-function render(){needRender=false;hideTip();document.body.classList.toggle('hid',!!S.hide);if(!S.ready)return;syncMe();if(S.tab==='input'&&S.cur===ledgerOf(today()))fillBase();while(ros.length)ros.pop().disconnect();renderHeader();const F=flows();const main=$('#main');
+/* without internet: show the last copy kept on this device, look only. Nothing is written, so nothing can clash later */
+const CK='gagyebu-last';let keepT=0,LV=null;
+function keepCopy(){if(!BE||S.mode!=='db'||S.ro||!S.ready)return;clearTimeout(keepT);keepT=setTimeout(()=>{if(S.ro||!S.ready)return;try{localStorage.setItem(CK,JSON.stringify({u:BE.uid(),t:Date.now(),s:S.settings,m:S.months}))}catch(_){}},1500)}
+function dropCached(){clearTimeout(keepT);try{localStorage.removeItem(CK)}catch(_){}}
+function openCached(){if(S.ready||!BE)return;let c=null;try{c=JSON.parse(localStorage.getItem(CK)||'null')}catch(_){}if(!c||!c.u||c.u!==BE.uid())return;LV={s:S.settings,m:S.months};S.settings=normSettings(c.s);S.months=c.m||{};S.ro=true;S.roT=c.t;S.ready=true;setSync('인터넷 연결 안 됨',true);boot()}
+function leaveCached(){S.settings=LV.s;S.months=LV.m;LV=null;S.ro=false;S.ready=false;S.edit=null;S.quick=false}
+const roStop=()=>toast('지금은 볼 수만 있어요. 인터넷에 연결되면 입력할 수 있어요');
+const LOOK=new Set('ty tyAll tMode aView aRange alView bView tSer tAll tNone pickM pkY pkM search sq sgo hide cmp back fold sort editExp closeSheet simLoan simAdd simAll expJSON expCSV simMode signOut accView'.split(' '));
+function afterDraw(){const o=$('#off');o.hidden=!S.ro;if(S.ro){const d=new Date(S.roT);o.innerHTML=`<b>${navigator.onLine===false?'인터넷이 없어':'연결이 늦어져서'} 마지막으로 본 내용이에요</b><span>${d.getMonth()+1}월 ${d.getDate()}일 ${p2(d.getHours())}:${p2(d.getMinutes())} 기준 · 보기만 돼요</span>`;for(const e of document.querySelectorAll('#main [data-f],#main .dp,#sheet [data-f],#main #sdDay,#main #sdFrom'))e.disabled=true}else keepCopy()}
+document.addEventListener('click',e=>{if(!S.ro)return;const b=e.target.closest&&e.target.closest('[data-act]');if(b&&!LOOK.has(b.dataset.act)){e.preventDefault();e.stopImmediatePropagation();roStop()}},true);
+
+function render(){needRender=false;hideTip();document.body.classList.toggle('hid',!!S.hide);if(!S.ready)return;syncMe();if(!S.ro&&S.tab==='input'&&S.cur===ledgerOf(today()))fillBase();while(ros.length)ros.pop().disconnect();renderHeader();const F=flows();const main=$('#main');
   const a=document.activeElement,fk=a&&a.dataset&&a.dataset.f,sel=a&&a.selectionStart!=null&&a.type!=='date'&&a.type!=='month'?[a.selectionStart,a.selectionEnd]:null;
   const SX='.chips2,.scroll',sx=S.rt===S.tab+S.sub?[...main.querySelectorAll(SX)].map(e=>[e.className,e.scrollLeft]):[];S.rt=S.tab+S.sub;
   main.innerHTML=S.tab==='dash'?dashHTML(F):S.tab==='input'?renderInput(F):S.tab==='assets'?(S.sub?detailHTML(S.sub):phoneAssets()):S.tab==='setup'?renderSetup():renderHistory();
   if(S.tab==='dash'){const s=$('#aSvg');if(s)observe(s,drawAssets)}if(S.tab==='dash'||S.tab==='assets'){for(const c of document.querySelectorAll('svg[data-chart]'))observe(c,()=>drawAcc(c))}
-  if(S.tab==='input'||S.tab==='setup')phoneSub(main,F);phoneTables(main);balance(main);phoneFrame();renderSheet();keepX([...main.querySelectorAll(SX)],sx);
+  if(S.tab==='input'||S.tab==='setup')phoneSub(main,F);phoneTables(main);balance(main);phoneFrame();renderSheet();afterDraw();keepX([...main.querySelectorAll(SX)],sx);
   if(fk){const e=document.querySelector(`[data-f="${CSS.escape(fk)}"]`);if(e){e.focus();if(sel)try{e.setSelectionRange(sel[0],sel[1])}catch(_){}}}}
-let fday='';function autoFill(){fday=today();const n=fillRecur(),b=fillBase();if(n||b)setTimeout(()=>toast(`${[b?'지난달 기본급':'',n?`매달 나가는 돈 ${n}개`:''].filter(Boolean).join('과 ')}${n?'를':'을'} 자동으로 넣었어요`),300);return n+b}
-function boot(){if(!S.cur)S.cur=ledgerOf(today());autoFill();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.ready&&fday!==today()&&autoFill())remoteRender()});startDepth();route();addEventListener('hashchange',()=>{noteDepth();route()})}
+let fday='';function autoFill(){fday=today();if(S.ro)return 0;const n=fillRecur(),b=fillBase();if(n||b)setTimeout(()=>toast(`${[b?'지난달 기본급':'',n?`매달 나가는 돈 ${n}개`:''].filter(Boolean).join('과 ')}${n?'를':'을'} 자동으로 넣었어요`),300);return n+b}
+function boot(){S.up=true;if(!S.cur)S.cur=ledgerOf(today());autoFill();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.ready&&fday!==today()&&autoFill())remoteRender()});startDepth();route();addEventListener('hashchange',()=>{noteDepth();route()})}
 function route(){const spot=leaveSpot();const [h,sub]=location.hash.slice(1).split('-');S.tab=TABS.some(t=>t[0]===h)?h:'dash';S.sub=(SECK[S.tab]||S.tab==='assets'&&isDet(sub))&&sub||null;S.open='';const same=!MOB&&S.tab===S.last;S.last=S.tab;S.quick=false;{const m=$('#main');m.className=S.sw||'';S.sw=''}render();if(spot)toSpot(spot);else if(!same)scrollTo(0,0);if(S.fl)flash();if(S.qadd){S.qadd=false;addExp('living',today())}}
 
 /* ---------- events ---------- */
@@ -1267,6 +1303,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act],#prev
   case'sgo':searchGo(b.dataset.m,b.dataset.id);break;
   case'quick':quickAdd();break;
   case'hide':S.hide=!S.hide;savePrefs();render();break;
+  case'ty':S.tyo={...S.tyo,[b.dataset.k]:!S.tyo[b.dataset.k]};tySync();break;
+  case'tyAll':{const o=!tyKeys().every(k=>S.tyo[k]);S.tyo=Object.fromEntries(tyKeys().map(k=>[k,o]));tySync();break}
+  case'tMode':S.tPct=b.dataset.v==='pct';savePrefs();render();break;
   case'aView':S.assetView=b.dataset.v;savePrefs();render();break;
   case'aRange':S.assetRange=b.dataset.v==='all'?'all':+b.dataset.v;savePrefs();render();break;
   case'accView':S.accViews[b.dataset.t]=b.dataset.v;savePrefs();render();break;
@@ -1292,7 +1331,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act],#prev
   case'back':if(depth>0)history.back();else{swap=true;location.replace('#'+S.tab)}break;
   case'cmp':S.cmp=!S.cmp;break;
   case'fold':S.open=b.dataset.id;render();break;
-  case'signOut':if(BE)BE.signOut();break;
+  case'signOut':dropCached();if(BE)BE.signOut();break;
   case'importPrev':importPrev();break;
   case'fillLoan':{const l=st.loans.find(x=>x.id===b.dataset.id);const E=l&&loanEst(M,l);if(!E)break;const d=ensureMonth(M);const v=d.loanPays[l.id]||(d.loanPays[l.id]={});if(!has(v.principal)&&E.P!=null)v.principal=E.P;if(!has(v.interest))v.interest=E.I;touch(mp(M),'대출 상환');render();break}
   case'addAcc':st.accounts.push({id:uid(),name:'',type:'checking',owner:S.user});S.open=st.accounts[st.accounts.length-1].id;touch('hb/settings','계좌 추가');render();{const e2=document.querySelector(`[data-f="acc.${CSS.escape(st.accounts[st.accounts.length-1].id)}.name"]`);e2&&e2.focus()}break;
@@ -1310,5 +1349,6 @@ $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarge
 connect();
 }
 </script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
 </html>
