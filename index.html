@@ -1174,7 +1174,7 @@ document.addEventListener('touchstart',e=>{sw=null;if(!MOB||!S.ready||S.sub||S.e
 document.addEventListener('touchmove',e=>{if(!sw)return;const t=e.touches[0];if(e.touches.length>1||Math.abs(t.clientY-sw.y)>30&&Math.abs(t.clientY-sw.y)>Math.abs(t.clientX-sw.x))sw=null},{passive:true});
 document.addEventListener('touchcancel',()=>{sw=null},{passive:true});
 document.addEventListener('touchend',e=>{const s=sw;sw=null;if(!s)return;const t=e.changedTouches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.8||Date.now()-s.t>700)return;
-  const i=TABS.findIndex(x=>x[0]===S.tab)+(dx<0?1:-1);if(i<0||i>=TABS.length)return;hideTip();S.sw=dx<0?'swl':'swr';location.hash='#'+TABS[i][0]},{passive:true});
+  const i=TABS.findIndex(x=>x[0]===S.tab)+(dx<0?1:-1);if(i<0||i>=TABS.length)return;hideTip();S.sw=dx<0?'swl':'swr';goTab('#'+TABS[i][0])},{passive:true});
 {let y0=0;addEventListener('scroll',()=>{const y=Math.max(0,scrollY),f=$('#fab');if(!f)return;if(y<8)f.classList.remove('away');else if(y>y0+8)f.classList.add('away');else if(y<y0-8)f.classList.remove('away');else return;y0=y},{passive:true});
 document.addEventListener('focusin',e=>{if(e.target.id==='fab')e.target.classList.remove('away')})}
 /* going into an item and back out returns to the same spot; switching tabs still starts at the top */
@@ -1186,6 +1186,16 @@ function leaveSpot(){const h=location.hash||'#dash',o=curH;curH=h;if(o===null||o
   POS[o]={y:scrollY,op:[...document.querySelectorAll('#main details')].map(d=>d.open),card:!tab};const p=POS[h],go=p&&(back&&(sub||!tab)||p.card)?p:null;if(tab)for(const k in POS)if(k!==h)POS[k].card=false;if(p)p.card=false;return go}
 function toSpot(p){const D=document.querySelectorAll('#main details');if(p.op.length===D.length)D.forEach((d,i)=>{d.open=p.op[i]});scrollTo(0,p.y);requestAnimationFrame(()=>scrollTo(0,p.y))}
 
+/* phone history stays shallow: dashboard, then at most one tab, then the screens opened from it. So back leaves the app from the dashboard */
+let depth=0,swap=false;
+function noteDepth(){const s=history.state;if(s&&typeof s.d==='number')depth=s.d;else{if(!swap)depth++;try{history.replaceState({d:depth},'')}catch(_){}}swap=false}
+function startDepth(){const s=history.state;depth=s&&typeof s.d==='number'?s.d:0;try{history.replaceState({d:depth},'')}catch(_){}}
+function goTab(h){if((location.hash||'#dash')===h)return;if(h==='#dash'&&depth>0){history.go(-depth);return}if(depth>0||h==='#dash'){swap=true;location.replace(h)}else location.hash=h}
+document.addEventListener('click',e=>{const a=MOB&&e.target.closest&&e.target.closest('#tabs a');if(!a||e.ctrlKey||e.metaKey)return;e.preventDefault();const h=a.getAttribute('href');if((location.hash||'#dash')===h){viaTab=false;scrollTo({top:0,behavior:'smooth'})}else goTab(h)});
+/* back closes an open sheet or dialog first */
+if(window.CloseWatcher){let w=null;const sh=$('#sheet'),md=$('#modal'),up=()=>md.style.display==='grid'?'m':sh.className.includes('on')?'s':'';const sync=()=>{const o=MOB&&up();if(o&&!w){try{w=new CloseWatcher()}catch(_){return}w.onclose=()=>{w=null;const k=up();if(k==='m')md.style.display='none';else if(k==='s')closeSheet();setTimeout(sync)}}else if(!o&&w){const x=w;w=null;x.onclose=null;x.destroy()}};
+  const ob=new MutationObserver(sync);ob.observe(sh,{attributes:true,attributeFilter:['class']});ob.observe(md,{attributes:true,attributeFilter:['style']})}
+
 function render(){needRender=false;hideTip();document.body.classList.toggle('hid',!!S.hide);if(!S.ready)return;syncMe();if(S.tab==='input'&&S.cur===ledgerOf(today()))fillBase();while(ros.length)ros.pop().disconnect();renderHeader();const F=flows();const main=$('#main');
   const a=document.activeElement,fk=a&&a.dataset&&a.dataset.f,sel=a&&a.selectionStart!=null&&a.type!=='date'&&a.type!=='month'?[a.selectionStart,a.selectionEnd]:null;
   const SX='.chips2,.scroll',sx=S.rt===S.tab+S.sub?[...main.querySelectorAll(SX)].map(e=>[e.className,e.scrollLeft]):[];S.rt=S.tab+S.sub;
@@ -1194,7 +1204,7 @@ function render(){needRender=false;hideTip();document.body.classList.toggle('hid
   if(S.tab==='input'||S.tab==='setup')phoneSub(main,F);phoneTables(main);balance(main);phoneFrame();renderSheet();keepX([...main.querySelectorAll(SX)],sx);
   if(fk){const e=document.querySelector(`[data-f="${CSS.escape(fk)}"]`);if(e){e.focus();if(sel)try{e.setSelectionRange(sel[0],sel[1])}catch(_){}}}}
 let fday='';function autoFill(){fday=today();const n=fillRecur(),b=fillBase();if(n||b)setTimeout(()=>toast(`${[b?'지난달 기본급':'',n?`매달 나가는 돈 ${n}개`:''].filter(Boolean).join('과 ')}${n?'를':'을'} 자동으로 넣었어요`),300);return n+b}
-function boot(){if(!S.cur)S.cur=ledgerOf(today());autoFill();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.ready&&fday!==today()&&autoFill())remoteRender()});route();addEventListener('hashchange',()=>{S.nav=true;route()})}
+function boot(){if(!S.cur)S.cur=ledgerOf(today());autoFill();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.ready&&fday!==today()&&autoFill())remoteRender()});startDepth();route();addEventListener('hashchange',()=>{noteDepth();route()})}
 function route(){const spot=leaveSpot();const [h,sub]=location.hash.slice(1).split('-');S.tab=TABS.some(t=>t[0]===h)?h:'dash';S.sub=(SECK[S.tab]||S.tab==='assets'&&isDet(sub))&&sub||null;S.open='';const same=!MOB&&S.tab===S.last;S.last=S.tab;S.quick=false;{const m=$('#main');m.className=S.sw||'';S.sw=''}render();if(spot)toSpot(spot);else if(!same)scrollTo(0,0);if(S.fl)flash();if(S.qadd){S.qadd=false;addExp('living',today())}}
 
 /* ---------- events ---------- */
@@ -1279,7 +1289,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act],#prev
   case'simAdd':S.sim.amt=num(S.sim.amt)+ +b.dataset.v;render();break;
   case'simAll':{const l=st.loans.find(x=>x.id===S.sim.id),r=loanBalAt(M,l);S.sim.amt=r?r.v:'';render();break}
   case'simMode':S.sim.mode=b.dataset.v;render();break;
-  case'back':if(S.nav){history.back()}else location.hash='#'+S.tab;break;
+  case'back':if(depth>0)history.back();else{swap=true;location.replace('#'+S.tab)}break;
   case'cmp':S.cmp=!S.cmp;break;
   case'fold':S.open=b.dataset.id;render();break;
   case'signOut':if(BE)BE.signOut();break;
