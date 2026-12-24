@@ -1177,6 +1177,14 @@ document.addEventListener('touchend',e=>{const s=sw;sw=null;if(!s)return;const t
   const i=TABS.findIndex(x=>x[0]===S.tab)+(dx<0?1:-1);if(i<0||i>=TABS.length)return;hideTip();S.sw=dx<0?'swl':'swr';location.hash='#'+TABS[i][0]},{passive:true});
 {let y0=0;addEventListener('scroll',()=>{const y=Math.max(0,scrollY),f=$('#fab');if(!f)return;if(y<8)f.classList.remove('away');else if(y>y0+8)f.classList.add('away');else if(y<y0-8)f.classList.remove('away');else return;y0=y},{passive:true});
 document.addEventListener('focusin',e=>{if(e.target.id==='fab')e.target.classList.remove('away')})}
+/* going into an item and back out returns to the same spot; switching tabs still starts at the top */
+try{history.scrollRestoration='manual'}catch(_){}
+const POS={},trail=[];let viaTab=false,curH=null;
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#tabs a'))viaTab=true},true);
+function leaveSpot(){const h=location.hash||'#dash',o=curH;curH=h;if(o===null||o===h){viaTab=false;if(!trail.length)trail.push(h);return null}
+  const tab=viaTab||!!S.sw,sub=o.includes('-'),back=trail[trail.length-2]===h;viaTab=false;if(back)trail.pop();else trail.push(h);if(trail.length>60)trail.shift();
+  POS[o]={y:scrollY,op:[...document.querySelectorAll('#main details')].map(d=>d.open),card:!tab};const p=POS[h],go=p&&(back&&(sub||!tab)||p.card)?p:null;if(tab)for(const k in POS)if(k!==h)POS[k].card=false;if(p)p.card=false;return go}
+function toSpot(p){const D=document.querySelectorAll('#main details');if(p.op.length===D.length)D.forEach((d,i)=>{d.open=p.op[i]});scrollTo(0,p.y);requestAnimationFrame(()=>scrollTo(0,p.y))}
 
 function render(){needRender=false;hideTip();document.body.classList.toggle('hid',!!S.hide);if(!S.ready)return;syncMe();if(S.tab==='input'&&S.cur===ledgerOf(today()))fillBase();while(ros.length)ros.pop().disconnect();renderHeader();const F=flows();const main=$('#main');
   const a=document.activeElement,fk=a&&a.dataset&&a.dataset.f,sel=a&&a.selectionStart!=null&&a.type!=='date'&&a.type!=='month'?[a.selectionStart,a.selectionEnd]:null;
@@ -1187,7 +1195,7 @@ function render(){needRender=false;hideTip();document.body.classList.toggle('hid
   if(fk){const e=document.querySelector(`[data-f="${CSS.escape(fk)}"]`);if(e){e.focus();if(sel)try{e.setSelectionRange(sel[0],sel[1])}catch(_){}}}}
 let fday='';function autoFill(){fday=today();const n=fillRecur(),b=fillBase();if(n||b)setTimeout(()=>toast(`${[b?'지난달 기본급':'',n?`매달 나가는 돈 ${n}개`:''].filter(Boolean).join('과 ')}${n?'를':'을'} 자동으로 넣었어요`),300);return n+b}
 function boot(){if(!S.cur)S.cur=ledgerOf(today());autoFill();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.ready&&fday!==today()&&autoFill())remoteRender()});route();addEventListener('hashchange',()=>{S.nav=true;route()})}
-function route(){const [h,sub]=location.hash.slice(1).split('-');S.tab=TABS.some(t=>t[0]===h)?h:'dash';S.sub=(SECK[S.tab]||S.tab==='assets'&&isDet(sub))&&sub||null;S.open='';const same=!MOB&&S.tab===S.last;S.last=S.tab;S.quick=false;{const m=$('#main');m.className=S.sw||'';S.sw=''}render();if(!same)scrollTo(0,0);if(S.fl)flash();if(S.qadd){S.qadd=false;addExp('living',today())}}
+function route(){const spot=leaveSpot();const [h,sub]=location.hash.slice(1).split('-');S.tab=TABS.some(t=>t[0]===h)?h:'dash';S.sub=(SECK[S.tab]||S.tab==='assets'&&isDet(sub))&&sub||null;S.open='';const same=!MOB&&S.tab===S.last;S.last=S.tab;S.quick=false;{const m=$('#main');m.className=S.sw||'';S.sw=''}render();if(spot)toSpot(spot);else if(!same)scrollTo(0,0);if(S.fl)flash();if(S.qadd){S.qadd=false;addExp('living',today())}}
 
 /* ---------- events ---------- */
 const NUMF=/^(inc|lp|bal|lbal)\.|\.amount$|\.inst$|^budget$|^s\.budget$|^sl\..*\.start$/;
