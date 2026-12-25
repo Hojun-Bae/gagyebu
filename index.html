@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="ver" content="b01b51cde9" data-d="2026-12-25">
+<meta name="ver" content="538f5d7134" data-d="2026-12-25">
 <title>우리집 가계부</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
@@ -726,6 +726,10 @@ a[href^="#"],button{-webkit-touch-callout:none;-webkit-user-select:none;user-sel
 @media(min-width:1240px){.ex select:is([data-f$=".cardId"],[data-f$=".accId"]){min-width:156px}.ex select[data-f$=".who"]{min-width:96px}}
 @media(min-width:1261px) and (max-width:1400px){.hubs .it{grid-template-columns:32px minmax(0,1fr);gap:0 9px;padding:12px 10px}.hubs .it .ic{width:32px;height:32px}}
 .nch button:focus-visible{outline-offset:-2px}
+
+/* income: deeper than the blue of buttons and of the first person */
+:root{--inc:light-dark(#1062a0,#7accf2)}
+.inc{color:var(--inc)}
 </style>
 </head>
 <body>
@@ -1581,7 +1585,7 @@ function flowHTML(A,M){const has1=A.income||A.spend||A.loan;if(!has1)return`<div
   const parts=allocParts(A),out=A.spend+A.loan,T=Math.max(A.income,out),pc=v=>A.income?pct1(v/A.income):'';
   const bar=`<div class="sbar" role="img" aria-label="수입 배분">${parts.filter(p=>p[2]>0).map(([k,n,v])=>`<i style="flex:${v} 0 0;background:${CATC[k]}" data-tip="${esc(`${tsw(CATC[k])}<b>${esc(n)}</b><br>${won(v)}${pc(v)?' · 수입의 '+pc(v):''}`)}"></i>`).join('')}</div>`;
   const donut=`<div class="donut">${donutSVG(parts,T)}<div class="dc"><small>${A.rest<0?'모자란 돈':'남은 돈'}</small><b>${manwon(Math.abs(A.rest))}</b></div></div>`;
-  return`<div class="pc flow">${chead(`${mShort(M)} 수입`,dot3('flow','수입 배분'))}<div class="big">${won(A.income)}</div>
+  return`<div class="pc flow">${chead(`${mShort(M)} 수입`,dot3('flow','수입 배분'))}<div class="big${A.income?' inc':''}">${won(A.income)}</div>
    <p>${A.rest<0?`<span class="dn">${manwon(-A.rest)} 모자라요</span>`:`<span class="up">${manwon(A.rest)} 남았어요</span>`}${A.income?` · ${esc(uname('u1'))} ${manwon(A.inc.u1)}, ${esc(uname('u2'))} ${manwon(A.inc.u2)}`:''}</p>
    ${S.allocView==='donut'?donut:bar}
    <div class="halves"><div>${parts.map(([k,n,v])=>{const neg=k==='rest'&&A.rest<0;return pRow(FIC[k],k==='rest'?REST:CATC[k],k==='rest'?(neg?'모자란 돈':'남은 돈'):n,'',`<span class="${neg?'dn':''}">${won(neg?-A.rest:v)}</span><small>${neg?'수입보다 더 나갔어요':pc(v)?'수입의 '+pc(v):'&nbsp;'}</small>`,FHREF[k])}).join('')}</div></div></div>`}
@@ -1656,7 +1660,7 @@ function renderInput(F){const M=S.cur,d=ensureMonth(M),A=agg(M,F),st=S.settings,
   const sn=snap(M),acs=st.accounts.map(a=>[a.id,a.name||'(이름 없음)']),tt=d.transfers.reduce((a,t)=>a+num(t.amount),0);
   const trs=MOB?trPhone(d)+add('trEdit','이체 추가하기',' data-id=""'):(d.transfers.length?`<div class="scroll"><table class="t m trt"><thead><tr><th>보낸 계좌</th><th>받은 계좌</th><th class="num">금액</th><th>메모</th><th></th></tr></thead><tbody>${d.transfers.map(t=>`<tr class="trw"><td><select data-f="tr.${esc(t.id)}.from">${optList(acs,t.from,'선택')}</select></td><td><select data-f="tr.${esc(t.id)}.to">${optList(acs,t.to,'선택')}</select></td><td><input class="n" inputmode="numeric" data-f="tr.${esc(t.id)}.amount" value="${esc(fmtN(t.amount))}" placeholder="0"></td><td><input data-f="tr.${esc(t.id)}.memo" value="${esc(t.memo)}"></td><td><button class="tdel" data-act="delTr" data-id="${esc(t.id)}">삭제</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="pc gl"><p class="none">아직 없어요.</p></div>')+add('addTr','이체 추가하기');
   return`<section class="band">${dls}
-  ${sec('income',topBox('수입',M,won(A.income),{k:'inc.all',sk:'inc.s',sub:incSub(A)}),`<div class="scroll"><table class="t m"><thead><tr><th>이름</th><th class="num">기본급</th><th class="num">추가수당</th><th class="num">상여·부수입</th><th class="num">합계</th></tr></thead><tbody>${inc}</tbody></table></div>`)}
+  ${sec('income',topBox('수입',M,won(A.income),{cls:A.income?'inc':'',k:'inc.all',sk:'inc.s',sub:incSub(A)}),`<div class="scroll"><table class="t m"><thead><tr><th>이름</th><th class="num">기본급</th><th class="num">추가수당</th><th class="num">상여·부수입</th><th class="num">합계</th></tr></thead><tbody>${inc}</tbody></table></div>`)}
   ${cats}
   ${sec('loan',topBox('대출 상환',M,won(A.loan),{k:'lp.all',sk:'lp.s',sub:lpSub(A)}),loans+loanAutoHTML())}
   ${sec('bal',topBox('월말 잔액',M,sn?won(sn.net):'아직 없어요',{k:'net',sk:'bal.s',sub:balLine(M,d)}),balsHTML(M,d,sn))}
@@ -1666,7 +1670,7 @@ function renderInput(F){const M=S.cur,d=ensureMonth(M),A=agg(M,F),st=S.settings,
   </section>`}
 const balLine=(M,d)=>`${snap(M)?'순자산 · ':''}${balSub(M,d)}`;
 function updateOuts(){if(pressing){owedDraw=owedDraw||1;return}if(owedDraw<2)owedDraw=0;if(S.quick||S.edit){sheetSync();return}if(S.tab!=='input')return;const M=S.cur,F=flows(),A=agg(M,F),d=S.months[M]||defMonth();const el=k=>document.querySelector(`[data-o="${k}"]`),set=(k,v)=>{const e=el(k);if(e)e.textContent=v},put=(k,v)=>{const e=el(k);if(e)e.innerHTML=v};
-  set('inc.u1',won(A.inc.u1));set('inc.u2',won(A.inc.u2));set('inc.all',won(A.income));put('inc.s',incSub(A));for(const [k] of CATS)set('cat.'+k,won(A.c[k]));set('lp.all',won(A.loan));put('lp.s',lpSub(A));put('bud.s',budSub(A));{const b=el('bud.w');if(b){b.style.width=Math.min(100,A.c.living/A.budget*100)+'%';b.className=A.c.living>A.budget?'ov':''}}
+  set('inc.u1',won(A.inc.u1));set('inc.u2',won(A.inc.u2));set('inc.all',won(A.income));{const b=el('inc.all');if(b)b.classList.toggle('inc',A.income>0)}put('inc.s',incSub(A));for(const [k] of CATS)set('cat.'+k,won(A.c[k]));set('lp.all',won(A.loan));put('lp.s',lpSub(A));put('bud.s',budSub(A));{const b=el('bud.w');if(b){b.style.width=Math.min(100,A.c.living/A.budget*100)+'%';b.className=A.c.living>A.budget?'ov':''}}
   for(const [k,v] of Object.entries(d.loanPays||{}))set('lp.'+k,won(num(v.principal)+num(v.interest)));if(S.sub==='loan')loanSync(M);const sn=snap(M);set('net',sn?won(sn.net):'아직 없어요');put('bal.s',balLine(M,d));set('tr.all',won(d.transfers.reduce((a,t)=>a+num(t.amount),0)));if(document.querySelector('.bals'))for(const [k,t] of Object.entries(balTotals(M)))set('bt.'+k,t);
   if(!MOB){const hb=$('#hub');if(hb){hb.innerHTML=hubHTML(F);balance(hb)}
     if(CATN[S.sub]){const G=catGroups(S.sub,M,F);if(S.sub!=='living')put('cs.'+S.sub,catSub(S.sub,M,F,G[0].L.length))}if(CATN[S.sub])for(const g of catGroups(S.sub,M,F)){set('gt.'+g.m,won(g.t));for(const x of g.L)set('im.'+x.r.id,shareTxt(x,g.m))}}
@@ -1688,7 +1692,7 @@ function hubHTML(F){const T=S.tab,M=S.cur,st=S.settings;
   if(T==='input'){const d=ensureMonth(M),A=agg(M,F),G='var(--k7)',out=A.spend+A.loan;
     const row=(k,ic,c,nm,v,x)=>it({href:'#input-'+k,cls:x?'':'no',ic,c,b:x||(k==='bal'?'넣기 전':'0원'),s:nm,r:x?'':'넣기'});
     const L=blankAccs(M),nb=st.accounts.filter(a=>a.type!=='realty'&&!shut(a,M)&&!unborn(a,M)).length,ci=closeItems(M,F),cl=closeLeft(ci),cd=d.closed&&d.closed.at,tt=d.transfers.reduce((a,t)=>a+num(t.amount),0);
-    const R={inc:row('income','income',INC,'수입',0,A.income?won(A.income):''),cats:CATS.map(([k,nm])=>row(k,k,CATC[k],nm,0,A.c[k]||d.expenses.some(r=>r.cat===k)?won(A.c[k]):'')).join(''),loan:st.loans.some(l=>payRow(l,M))||A.loan?row('loan','debt',DEBT,'대출 상환',0,A.loan?won(A.loan):''):'',
+    const R={inc:row('income','income','var(--inc)','수입',0,A.income?`<span class="inc">${won(A.income)}</span>`:''),cats:CATS.map(([k,nm])=>row(k,k,CATC[k],nm,0,A.c[k]||d.expenses.some(r=>r.cat===k)?won(A.c[k]):'')).join(''),loan:st.loans.some(l=>payRow(l,M))||A.loan?row('loan','debt',DEBT,'대출 상환',0,A.loan?won(A.loan):''):'',
       bal:row('bal','ledger',INC,'월말 잔액',0,!nb||!begun(M)?'':L.length?`${L.length}개 남음`:'다 넣었어요'),cl:it({href:'#input-close',ic:'done',c:CATC.allow,b:cd&&!cl?'마감했어요':cl?`${cl}개 남음`:'마감하기',s:'월말 마감'}),bill:st.cards.some(c=>c.kind==='credit')||cardBills(M,F).length?it({href:'#input-bill',ic:'card',c:G,b:(t=>t?won(t):'없음')(cardBills(M,F).reduce((a,b)=>a+b.t,0)),s:'카드 대금'}):'',tr:it({href:'#input-tr',ic:'tr',c:G,b:d.transfers.length?won(tt):'없음',s:'내부 이체'})};
     const top=`${chead(`${mShort(M)}에 ${A.rest<0?'모자란 돈':'남은 돈'}`)}<div class="big ${A.rest<0?'dn':''}">${won(Math.abs(A.rest))}</div><p>${MOB?perTxt(M)+' · ':''}나간 돈 ${won(out)}</p>`,imp='<button class="btn ghost" data-act="importPrev">지난달 기록 불러오기</button>';
     if(!MOB)return`<div class="hubs ${R.loan?'':'five'} ${R.bill?'wb':''}"><div class="pc sum"><div>${top}</div>${imp}</div>${R.bal}${R.cl}${R.tr}${R.bill}${R.inc}${R.cats}${R.loan}</div>`;
