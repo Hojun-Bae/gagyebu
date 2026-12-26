@@ -1,4 +1,4 @@
-// 우리집 가계부: Firebase 로그인과 저장소 연결
+// 호주머니: Firebase 로그인과 저장소 연결
 (() => {
   const cfg = window.GAGYEBU_CONFIG;
   let auth, user = null;
@@ -56,7 +56,7 @@
         if (opened) { location.reload(); return; }
         if (window.GAGYEBU_CLEAR) window.GAGYEBU_CLEAR();
         setSync('로그인 필요');
-        screen(main, '우리집 가계부', '등록된 Google 계정으로 로그인하면 열려요.', 'Google로 로그인', msg => {
+        screen(main, '호주머니', '등록된 Google 계정으로 로그인하면 열려요.', 'Google로 로그인', msg => {
           const g = new firebase.auth.GoogleAuthProvider();
           g.setCustomParameters({ prompt: 'select_account' });
           auth.signInWithPopup(g).catch(e => { msg.textContent = loginError(e); });
