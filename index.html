@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta name="ver" content="9552891385" data-d="2026-12-26">
+<meta name="ver" content="0859dc839d" data-d="2026-12-28">
 <title>호주머니</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
@@ -62,9 +62,7 @@ h2{font-size:18px;margin:0;line-height:1.25}h3{font-size:16px;margin:0}
 .hb .tr{height:14px;background:var(--panel);border-radius:4px;overflow:hidden}.hb .fl{height:100%;border-radius:0 4px 4px 0}
 .hb .v{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;min-width:9em}
 .note{font-size:13px;color:var(--sub);margin:8px 0 0}.note.bad{color:var(--crit);font-weight:700}
-.meter{height:22px;background:var(--muted);border-radius:8px;overflow:hidden;margin:14px 0 10px;position:relative}
-.meter>i{display:block;height:100%;background:var(--k1);border-radius:0 6px 6px 0}
-.meter.over>i{background:var(--crit)}
+
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .trio div{background:var(--panel);border-radius:12px;padding:10px 12px}.trio span{display:block;font-size:13px;color:var(--sub)}.trio b{white-space:nowrap;font-size:18px}
 .big{font-size:clamp(34px,5vw,48px);font-weight:800;line-height:1.05}
@@ -125,7 +123,7 @@ textarea{width:100%;min-height:110px;resize:vertical;font-size:14px}
 .loading{min-height:50vh;display:grid;place-items:center;color:var(--sub)}
 @media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.donut{max-width:220px;margin:0 auto}.trio{grid-template-columns:minmax(0,1fr)}.hb{grid-template-columns:6em minmax(0,1fr)}.hb .v{grid-column:1/-1;text-align:left}}
-@media(prefers-reduced-motion:no-preference){.meter>i,.hb .fl{transition:width .4s ease}}
+@media(prefers-reduced-motion:no-preference){.hb .fl{transition:width .4s ease}}
 
 /* ---- phone ---- */
 #sheet,#subh,.ti{display:none}.lbl input,.lbl select,.lbl textarea{color:var(--ink)}
@@ -174,7 +172,7 @@ body{background:var(--pbg);padding-bottom:calc(84px + env(safe-area-inset-bottom
 .tabs a[aria-current=page]{color:var(--ink)}.ti{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* cards */
 .fig{min-height:260px}.fig>svg{touch-action:pan-y}.accol .fig{height:230px}.grid2{gap:0}.card .grid2{gap:22px!important}.donut{max-width:200px;margin:0 auto}
-.trio{grid-template-columns:minmax(0,1fr);gap:0}.trio div{background:none;padding:7px 0;display:flex;justify-content:space-between}.trio span{font-size:16px}.meter{height:14px;border-radius:8px}.meter>i{border-radius:8px}.card .big{font-size:28px}
+.trio{grid-template-columns:minmax(0,1fr);gap:0}.trio div{background:none;padding:7px 0;display:flex;justify-content:space-between}.trio span{font-size:16px}.card .big{font-size:28px}
 /* buttons and inputs */
 .btn,.add{width:100%;min-height:54px;border-radius:16px;font-size:16px;font-weight:800}.btn{background:var(--go);color:#fff}.btn.ghost{background:var(--fill);color:var(--ink);border:0;justify-content:center}
 .add{border:0;background:color-mix(in srgb,var(--go) 11%,transparent);color:var(--gt);margin-top:12px}
@@ -259,7 +257,7 @@ section:not(.det)>.mon .row.p,.trio div{display:block;min-height:0;padding:9px 8
 section:not(.det)>.mon .row.p .nm,.trio span{display:block;font-size:13px;color:var(--sub)}section:not(.det)>.mon .row.p .vl,.trio b{display:block;text-align:left;font-size:clamp(11.5px,3.45vw,14.5px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
 details.pc{padding:0}details.pc summary{padding:14px 16px}details.pc .in{padding:0 16px 14px}
 details .halves .row:not(.p) .nm small{display:block;font-size:12px;line-height:1.3}
-.card .big{font-size:28px}.meter{margin:8px 0 4px}
+.card .big{font-size:28px}
 }
 /* desktop: the same tiles, more per row */
 @media(min-width:701px){
@@ -290,7 +288,7 @@ section:not(.det)>.dg>.mon .row.p .nm{display:block;font-size:14px;color:var(--s
 .lk{display:inline-grid;place-items:center;text-decoration:none}.dash .chead{margin:0;min-height:38px;flex-wrap:nowrap}.dash .chead .k{white-space:nowrap}.dash .donut{max-width:190px;margin:6px auto 14px}
 .sbar{display:flex;gap:3px;height:22px;margin:14px 0 12px}.sbar i{min-width:4px;border-radius:4px}.sbar i:first-child{border-radius:11px 4px 4px 11px}.sbar i:last-child{border-radius:4px 11px 11px 4px}.sbar i:only-child{border-radius:12px}
 .flow .halves .vl .dn{color:var(--crit)}.flow .halves .vl small{color:var(--sub)}
-.dash .meter{height:22px;border-radius:12px;background:var(--fill);margin:14px 0 8px}.dash .meter>i{border-radius:12px;min-width:8px}
+
 .ends{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--sub);white-space:nowrap}.ends b{color:var(--ink)}
 .items{margin-top:14px;display:grid;gap:2px}.items :is(a,button){display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 0;text-decoration:none;color:inherit;font-size:16px}.items span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.items i{height:8px;border-radius:4px;background:color-mix(in srgb,var(--k1) 55%,transparent);width:var(--w)}.items b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .tl4{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.tl4>div{flex:1 1 calc(50% - 5px);background:var(--fill);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:baseline}
@@ -302,7 +300,7 @@ section:not(.det)>.dg>.mon .row.p .nm{display:block;font-size:14px;color:var(--s
 @media(min-width:701px){.dg>.net{grid-column:span 7}.dg>.flow{grid-column:span 5}.dash .trend .big{font-size:36px}.flow .halves .row .vl{font-size:18px!important}.bud .big{font-size:36px}
 .flow .halves>div,.net .halves>div{--g:10px}.flow .halves .row{padding:11px 14px!important}}
 @media(min-width:701px) and (max-width:1000px){.dg>.net,.dg>.flow{grid-column:1/-1}.types{gap:10px}}
-@media(max-width:700px){.dg{display:block}.lk{display:grid}.flow .halves .gt,.dash .meter{margin-top:10px}.dash .chead .seg button{padding:4px 11px;min-height:32px;font-size:13px}.dash .chead{min-height:34px}.dash .big{font-size:28px;margin:0}.sbar{height:18px;margin:11px 0 10px}
+@media(max-width:700px){.dg{display:block}.lk{display:grid}.flow .halves .gt{margin-top:10px}.dash .chead .seg button{padding:4px 11px;min-height:32px;font-size:13px}.dash .chead{min-height:34px}.dash .big{font-size:28px;margin:0}.sbar{height:18px;margin:11px 0 10px}
 .dash .trend .chead{flex-wrap:wrap}.trend .fig{min-height:210px}.tl4{gap:7px}.tl4>div{flex-basis:calc(50% - 4px);padding:10px 11px;border-radius:12px;display:block}.tl4 b{display:block;font-size:16px}.tl4 em{font-size:12px;display:block}.tl4 small{display:none}
 .items :is(a,button){padding:5px 0;font-size:14px;grid-template-columns:5.5em minmax(0,1fr) auto}.ends{font-size:13px}
 .types{display:block;background:var(--card);border-radius:20px;padding:6px 16px;margin-bottom:12px}}
@@ -350,7 +348,7 @@ section:not(.det)>.dg>.mon .row.p .nm{display:block;font-size:14px;color:var(--s
 .ck{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.ck:last-child{border:0}.ck b{display:block;font-size:16px}.ck small{display:block;font-size:14px;color:var(--sub);word-break:keep-all}
 .cm{width:24px;height:24px;border-radius:50%;border:2px solid light-dark(#c3c9d1,#5b646e);position:relative}.ck.ok .cm{border-color:var(--good);background:var(--good)}.ck.ok .cm::after{content:"";position:absolute;left:6.500px;top:2.500px;width:5px;height:10px;border:solid #fff;border-width:0 2.500px 2.500px 0;transform:rotate(45deg)}.ck.ok b{font-weight:600;color:var(--sub)}
 .ca{display:flex;gap:7px}.ck .mini,.cdone .mini{border:0;background:var(--fill);border-radius:12px;font-size:14px;font-weight:700;padding:0 13px;min-height:40px;display:inline-grid;place-items:center;text-decoration:none;color:var(--ink)}.ck .mini.go{background:color-mix(in srgb,var(--go) 12%,transparent);color:var(--gt)}
-.closing .meter{height:12px;border-radius:8px;background:var(--fill);margin:4px 0 8px}.closing .meter>i{border-radius:8px}.cbtn{margin-top:16px;width:100%}.btn:disabled{background:var(--fill);color:var(--sub);cursor:default;filter:none}
+.cbtn{margin-top:16px;width:100%}.btn:disabled{background:var(--fill);color:var(--sub);cursor:default;filter:none}
 .cdone{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;background:color-mix(in srgb,var(--good) 12%,var(--card));border-radius:16px;padding:14px 16px;margin-top:14px}.cdone span{font-size:14px;color:var(--sub);grid-column:1}.cdone .mini{grid-column:2;grid-row:1/3;background:var(--card)}
 .cban{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:14px 22px!important}.cban .nm{font-size:16px;font-weight:800}.cban small{display:block;font-size:14px;font-weight:500;color:var(--sub)}.cban .ch{width:8px;height:8px;border:solid light-dark(#b4bbc4,#5b646e);border-width:2px 2px 0 0;transform:rotate(45deg)}
 .sim .inp{display:grid;gap:14px;align-content:start}.sim .inp p{margin:-8px 0 0;font-size:14px;color:var(--sub)}.sim .inp .hint{margin:-4px 0 0;word-break:keep-all}.sim .lbl{width:100%;max-width:none}.sim .bigin{font-size:28px!important;font-weight:800;min-height:60px!important;text-align:right}.sim .lbl input{text-align:right}
@@ -508,7 +506,7 @@ button.tyh{grid-template-columns:30px minmax(0,1fr) auto 14px!important;gap:10px
 @media(min-width:1001px){.det .dg:has(>.mon){grid-template-rows:auto 1fr}.det .dg>.net{grid-row:1}.det .dg>.mon{grid-row:1/3}.det .dg:has(>.mon)>.card.wide{grid-column:span 8;grid-row:2;display:flex;flex-direction:column}.det .dg:has(>.mon)>.card.wide .grid2{flex:1;align-items:stretch}.det .dg>.acts2{grid-row:3}.det .mon .row.p{min-height:48px}}
 @media(min-width:701px) and (max-width:1000px){.det .dg>.net{grid-column:1/-1}}
 #endW{color:var(--crit);font-weight:600}#endW:empty{display:none}
-.dash .meter>i[style="width:0%"],.dash .meter>i[style="width:0%;"]{min-width:0}
+
 #who button,#who span,#who b{max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* entry tables on desktop: the amount is never squeezed; the table scrolls sideways instead */
@@ -570,7 +568,7 @@ button.mr{cursor:pointer;margin:0 -12px;padding:6px 12px;width:calc(100% + 24px)
 /* tiles: a chevron marks the ones that open; plain facts have an outline instead of a fill */
 .halves a.row{position:relative}.halves a.row:not(.p)>.ch,.net .halves a.row>.ch{display:block!important;position:absolute;width:7px;height:7px}
 .flow .halves div.row:not(.p),.flow .halves div.row:not(.p):hover,.tl4>div{background:none;outline:1px solid var(--edge);outline-offset:-1px;cursor:default;border-color:transparent}
-.items i{background:color-mix(in srgb,var(--k1) 45%,transparent)}.dash .meter>i,.meter>i{background:var(--k1)}.meter.over>i,.dash .meter.over>i{background:var(--crit)}
+.items i{background:color-mix(in srgb,var(--k1) 45%,transparent)}
 .chips2 button{color:var(--sub)}.chips2 [aria-pressed=true]{color:light-dark(#fff,#101418)}.chips2 [aria-pressed=true]:is([data-v=savings],[data-v=pension],[data-v=debt]){color:#101418}
 .cm{border-color:var(--chev)}.ck.ok .cm{border-color:var(--good);background:var(--good)}.ck.ok .cm::after{border-color:var(--card)}.cdone{background:color-mix(in srgb,var(--good) 10%,var(--card))}
 .pkg .now{box-shadow:inset 0 0 0 2px var(--go)}.pkg .has:after,.pkn i{background:var(--k7)}.pkg [aria-current]{background:var(--go)}
@@ -790,7 +788,7 @@ a.n3b{border:2px solid transparent;margin:-2px;background-clip:padding-box;borde
 .mflow .mo{border-top:1px solid var(--edge);margin:0}
 /* the month's own card */
 .mt .sbar,.hb2 .sbar{height:18px;margin:14px 0 0}.mt .donut{max-width:190px;margin:14px auto 0}
-.bud .meter{height:12px;margin:12px 0 8px;border-radius:8px;background:var(--fill)}.bud .donut{max-width:170px;margin:10px auto 12px}
+.bud .donut{max-width:170px;margin:10px auto 12px}
 .wh .items{margin-top:4px}.wh .items>div{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 0;font-size:16px}.wh .items button{width:100%;border:0;background:none;font:inherit;text-align:left;cursor:pointer}
 .npc{margin:-2px 0 6px!important;font-size:13px!important}
 .ind h2 small{margin-left:8px;font-size:13px;font-weight:500;color:var(--sub)}
@@ -817,8 +815,8 @@ a.n3b:active{filter:brightness(.95)}.fr1:active,.al:active{background:color-mix(
 .fr1{min-height:42px;padding-block:0;font-size:15px}.fr1>span{color:color-mix(in srgb,var(--ink) 82%,var(--sub));white-space:nowrap}.fr1>.inc{color:var(--inc)}.fr1{position:relative;border:0}.fr1:before{content:"";position:absolute;top:0;left:10px;right:10px;height:1px;background:var(--edge)}.fr1:hover{background:color-mix(in srgb,var(--ink) 3%,transparent);border-radius:10px}.dash .pc.mflow{padding-bottom:12px}.mflow .mo{min-height:38px}.dash .pc.n3{padding-block:20px 22px}
 .as2r{display:grid;gap:16px}.as2r>.pc{margin:0}.as2r .ind{padding:22px 28px 26px}.as2r .tl4{margin-top:10px}.as2r .tl4>div{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px 14px 13px}.as2r .tl4 b{font-size:20px}.as2r .tl4 span{order:1}.as2r .tl4 em{order:2}.as2r .tl4 small{display:none}.wh{margin-bottom:14px}.wh .items{padding:0 14px 12px}
 #main .hbr .it{container-type:inline-size}#main .hbr .it b{font-size:16px;font-size:min(var(--z,18px),calc((100cqw - var(--r,41px))/var(--w,7)))}.hbs{display:block}.hb1 .chead{min-height:32px}.hbx{display:flex;align-items:center;gap:8px}.hbx .mini{min-height:32px;padding:0 12px;border-radius:10px;font-size:13px}.hb1 p{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;white-space:nowrap}.hb1 p b{color:var(--ink);font-weight:700}.hb1 p b.inc{color:var(--inc)}
-.hb2 .sbar{height:14px;gap:2px}.hbb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;margin-top:14px;font-size:14px;color:var(--sub);text-decoration:none;white-space:nowrap}.hbb b{color:var(--ink);font-weight:700}.hbb .dn,.hbb .dn b{color:var(--crit)}.hbb .bb{grid-column:1/-1;display:block;margin:0}.hbb .bb i{display:block}
-.hb2.dnt{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 18px;align-items:center;margin-top:8px}.hb2 .donut{max-width:104px;margin:0}.hb2 .dc small{font-size:11px}.hb2 .dc b{font-size:13px}.hb2.dnt .hbb{margin:0;grid-template-columns:minmax(0,1fr);gap:2px}.hb2.dnt .hbb .bb{margin-top:6px}.dash .mflow:has(.ask){display:block}
+.hb2 .sbar{height:14px;gap:2px}
+.hb2.dnt{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 18px;align-items:center;margin-top:8px}.hb2 .donut{max-width:104px;margin:0}.hb2 .dc small{font-size:11px}.hb2 .dc b{font-size:13px}.dash .mflow:has(.ask){display:block}
 .mi{margin-top:16px!important;padding:20px 28px 24px!important;border-radius:20px!important;background:var(--card)!important}.mi .idg{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin:0}.mi .idg>div{grid-template-columns:minmax(0,1fr) auto auto;align-items:baseline;gap:0 12px;padding:4px 0 0;border:0}.mi .idg span{grid-area:1/1}.mi .idg span small{margin-left:8px;font-weight:500}.mi .idg em{grid-area:1/2;order:0}.mi .idg b{grid-area:1/3;font-size:20px}.mi .kb{grid-area:2/1/3/4;margin-top:8px}
 .halves.ast .tyb .tg{padding:0 8px 8px}.tyb .tg>div{padding:0 8px 0 6px}.al{grid-template-columns:30px minmax(130px,1.1fr) minmax(0,1.5fr) 74px minmax(calc(var(--aw,122px) + 6px),auto) 14px;gap:0 10px;min-height:48px}.al+.al:before{left:0}
 .al .shb{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:14px;color:var(--sub)}.al .shb i{height:4px;border-radius:3px;background:color-mix(in srgb,var(--sub) 14%,transparent);overflow:hidden}.al .shb u{display:block;height:100%;min-width:3px;border-radius:3px}.al .shb em{font-style:normal;text-align:right}.al .shd{display:block;font-size:14px;text-align:right;color:var(--sub);white-space:nowrap}.al .shd small{font-size:14px;font-weight:500}.al .shd .up{color:var(--good)}.al .shd .dn{color:var(--crit)}
@@ -839,6 +837,31 @@ a.n3b:active{filter:brightness(.95)}.fr1:active,.al:active{background:color-mix(
 @media(max-width:700px){.pvb:active{filter:brightness(.95)}.ca{flex-wrap:wrap}.ca .pvb{flex:1 0 100%}.bals input::placeholder{font-size:15px;letter-spacing:-.02em}}
 @media(max-width:355px){.gl>.pvb{width:calc(100% - 46px);margin-left:46px}.bals input::placeholder{font-size:13px}}
 @media(min-width:701px){.tb .pvb{position:absolute;top:22px;right:28px;width:auto;min-height:44px;margin:0;padding:0 18px}.pvb:hover{background:color-mix(in srgb,var(--ink) 9%,var(--card))}}
+/* ---- income and spending of one person ---- */
+.iwb{container-type:inline-size;margin-top:14px;padding:11px 12px 9px;border-radius:16px;background:var(--fill);--fs:min(15px,calc((100cqw - 86px)/(var(--a) + var(--b))))}
+.iwt,.iwr{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--a)*var(--fs)) calc(var(--b)*var(--fs));gap:0 8px;align-items:center}
+.iwt{font-size:13px;color:var(--sub)}.iwt span+span{text-align:right}
+.iwr{width:calc(100% + 14px);min-height:44px;margin:0 -7px;padding:0 7px;border:0;border-radius:12px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.iwr .n{display:flex;align-items:center;gap:7px;min-width:0}.iwr .n i{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--o);color:#fff;font-style:normal;font-size:12px;font-weight:700}.iwr .n u{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none;font-size:15px;font-weight:700}
+.iwr .v{grid-column:3;text-align:right}.iwr .v:nth-child(2):not(:last-child){grid-column:2}.iwr .v small{display:none}.iwr b{font-size:14px;font-size:var(--fs);font-weight:800;letter-spacing:-.01em;white-space:nowrap}.iwr b.inc{color:var(--inc)}
+.iwr[aria-pressed=true]{background:var(--card);box-shadow:inset 0 0 0 2px var(--o)}
+.iwh{padding:5px 0 0;font-size:12px;line-height:18px;color:var(--sub)}.iwh button{display:block;margin:-9px -12px;padding:9px 12px;border:0;background:none;color:var(--gt);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.iwp{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 11px 0 12px;border:0;border-radius:16px;background:color-mix(in srgb,var(--o) 14%,var(--card));color:color-mix(in srgb,var(--o) 65%,var(--ink));font:inherit;font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer}
+.iwp i{position:relative;width:10px;height:10px}.iwp i:before,.iwp i:after{content:"";position:absolute;top:4px;left:-1px;width:12px;height:2px;border-radius:2px;background:currentColor;transform:rotate(45deg)}.iwp i:after{transform:rotate(-45deg)}
+@media(max-width:700px){.iwr:active:not([aria-pressed=true]){background:color-mix(in srgb,var(--ink) 5%,transparent)}.tb1 .iwp{margin-left:auto}}
+@media(min-width:701px){
+.iwb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0;padding:4px;background:var(--card)}.iwt,.iwh{display:none}
+.iwr{grid-template-columns:minmax(0,1fr) auto;gap:0 12px;width:auto;min-height:58px;margin:0;padding:6px 16px;border-radius:13px}.iwr .n{grid-area:1/1/3/2;gap:9px}.iwr .n i{width:28px;height:28px;font-size:13px}.iwr .n u{font-size:16px}
+.iwr .v,.iwr .v:nth-child(2):not(:last-child){grid-column:2;display:flex;align-items:baseline;justify-content:flex-end;gap:8px}.iwr .v:nth-child(2):last-child{grid-row:1/3;align-self:center}.iwr .v small{display:block;font-size:13px;color:var(--sub);white-space:nowrap}.iwr b{font-size:min(15px,calc((100cqw/3 - var(--p,135px) - var(--c)*16px)/var(--m)));line-height:1.45}
+.iwr:hover:not([aria-pressed=true]){background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.tb1 .iwp{margin-left:6px}.hbr .it{min-height:62px;padding-block:9px}
+.iwr{position:relative}.iwr+.iwr:before{content:"";position:absolute;left:-3px;top:15px;bottom:15px;width:1px;background:var(--edge)}.iwr[aria-pressed=true]:before,.iwr[aria-pressed=true]+.iwr:before{display:none}
+.hbs .big:has(small){display:flex;flex-wrap:wrap;align-items:baseline;gap:0 9px}.hbs .big small{line-height:1.4;white-space:nowrap;font-size:13px;font-weight:500;letter-spacing:0;color:var(--sub)}.hbl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;font-size:14px;line-height:1.5;color:var(--sub)}.hbl b{font-size:15px;font-weight:700;color:var(--ink);text-align:right;white-space:nowrap}.hbl b.inc{color:var(--inc)}.hb2 .sbar{margin:0}.hb2.dnt{display:block;margin:0}}
+@media(min-width:701px) and (max-width:1179px){.hbs{gap:12px 40px;align-items:end}.hb2{grid-column:1/-1}.hbs:has(.dnt){grid-template-columns:minmax(0,1.5fr) 104px minmax(0,1fr);gap:12px 24px;align-items:center}.hbs:has(.dnt) .hb2{grid-area:1/2}}
+@media(min-width:1180px){.hbs{grid-row:1/span var(--n,3);display:flex;flex-direction:column;justify-content:space-between;gap:10px}.hpc{grid-template-rows:auto;grid-auto-rows:1fr}
+.hbs:has(.dnt){display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 18px;align-items:center;align-content:space-between}.hbs:has(.dnt) .hb1{grid-column:1/-1}.hbs:has(.dnt) .hb2{grid-area:2/1}}
+@media(min-width:701px){@container(max-width:780px){.iwr{--p:90px;padding-inline:12px}.iwr .n i{display:none}}@container(max-width:900px){.wd .iwr{--p:90px;padding-inline:12px}.wd .n i{display:none}}}
+@media(max-width:355px){.gl .it{gap:0 7px}}
 </style>
 </head>
 <body>
@@ -914,8 +937,8 @@ function defSettings(){return{users:[{name:'사용자1'},{name:'사용자2'}],st
 function defMonth(){return{incomes:{u1:{base:'',extra:'',bonus:''},u2:{base:'',extra:'',bonus:''}},expenses:[],loanPays:{},balances:{},loanBal:{},transfers:[],budget:''}}
 const prefs=lsGet('gagyebu-prefs',{});
 const S={settings:defSettings(),months:{},logs:[],cur:null,user:prefs.user||'u1',ready:false,mode:'loading',tab:'dash',
-  assetView:prefs.assetView||'line',assetRange:prefs.assetRange||12,allocView:prefs.allocView||'bar',budgetView:prefs.budgetView||'bar',accViews:Object.assign({invest:'line',pension:'line',realty:'line'},prefs.accViews||{}),sort:prefs.sort||{k:'',d:1},tSers:Array.isArray(prefs.tSers)&&prefs.tSers.length?prefs.tSers.map(String):[String(prefs.tSer||'net')],tLast:'',hide:!!prefs.hide,tyo:prefs.tyo||{},tPct:!!prefs.tPct,ro:false,theme:prefs.theme||'',flowRange:prefs.flowRange||6,flowView:prefs.flowView||'bar',own:'',tyf:{}};
-function savePrefs(){lsSet('gagyebu-prefs',{user:S.user,assetView:S.assetView,assetRange:S.assetRange,allocView:S.allocView,budgetView:S.budgetView,accViews:S.accViews,sort:S.sort,tSers:S.tSers,hide:S.hide,tyo:S.tyo,tPct:S.tPct,theme:S.theme,flowRange:S.flowRange,flowView:S.flowView})}
+  assetView:prefs.assetView||'line',assetRange:prefs.assetRange||12,allocView:prefs.allocView||'bar',accViews:Object.assign({invest:'line',pension:'line',realty:'line'},prefs.accViews||{}),sort:prefs.sort||{k:'',d:1},tSers:Array.isArray(prefs.tSers)&&prefs.tSers.length?prefs.tSers.map(String):[String(prefs.tSer||'net')],tLast:'',hide:!!prefs.hide,tyo:prefs.tyo||{},tPct:!!prefs.tPct,ro:false,theme:prefs.theme||'',flowRange:prefs.flowRange||6,flowView:prefs.flowView||'bar',own:'',tyf:{},iw:''};
+function savePrefs(){lsSet('gagyebu-prefs',{user:S.user,assetView:S.assetView,assetRange:S.assetRange,allocView:S.allocView,accViews:S.accViews,sort:S.sort,tSers:S.tSers,hide:S.hide,tyo:S.tyo,tPct:S.tPct,theme:S.theme,flowRange:S.flowRange,flowView:S.flowView})}
 const uname=u=>(S.settings.users[u==='u2'?1:0]||{}).name||(u==='u2'?'사용자2':'사용자1');
 const oname=o=>o==='joint'?'공동':uname(o);
 const card=id=>S.settings.cards.find(c=>c.id===id);
@@ -1304,7 +1327,7 @@ let sqT=0;
 function openSearch(){modal('지출 검색',`<input id="sq" type="search" value="${esc(S.sq||'')}" placeholder="예: 병원" autocomplete="off" enterkeyhint="search" aria-label="지출 검색"><div id="sr" aria-live="polite">${searchHTML(S.sq||'')}</div>`,[['닫기',null]]);$('#modal').className='srch';const e=$('#sq');e.focus();e.select()}
 document.addEventListener('input',e=>{if(e.target.id==='sq'){S.sq=e.target.value;clearTimeout(sqT);sqT=setTimeout(()=>{const b=$('#sr');if(b)b.innerHTML=searchHTML(S.sq)},S.sq?90:0)}});
 document.addEventListener('keydown',e=>{if(e.target.id==='sq'&&e.key==='Enter')e.target.blur()});
-function searchGo(M,id){const r=(S.months[M]||{expenses:[]}).expenses.find(x=>x.id===id);if(!r)return;$('#modal').style.display='none';sheetOff();S.cur=M;const h='#input-'+r.cat;S.fl=id;S.edit=LIST?id:null;S.quick=LIST&&!MOB;if(location.hash===h){render();flash()}else location.hash=h}
+function searchGo(M,id){const r=(S.months[M]||{expenses:[]}).expenses.find(x=>x.id===id);if(!r)return;$('#modal').style.display='none';sheetOff();S.cur=M;if(!inW(expWho(r)))S.iw='';const h='#input-'+r.cat;S.fl=id;S.edit=LIST?id:null;S.quick=LIST&&!MOB;if(location.hash===h){render();flash()}else location.hash=h}
 function flash(){const id=S.fl;S.fl='';const e=document.querySelector(`#main tr[data-id="${CSS.escape(id)}"]`);if(e){e.classList.add('fl');e.scrollIntoView({block:'center'})}}
 
 /* ---------- quick add and hidden amounts ---------- */
@@ -1355,7 +1378,7 @@ function liveStep(both,fn){if(!S.ro){fn();return}const c={s:S.settings,m:S.month
 function wentLive(){const w=S.want,l=S.late;S.want='';S.late=false;autoFill();render();if(w)w==='tabAdd'?tabAdd():quickAdd();else if(l)toast('다시 연결됐어요. 이제 입력할 수 있어요')}
 window.GAGYEBU_SHOWN=()=>!!S.ro;window.GAGYEBU_CLEAR=()=>{closeCached();dropCached()};
 const roStop=()=>toast(S.late?'지금은 볼 수만 있어요. 인터넷에 연결되면 입력할 수 있어요':'최신 내용을 확인하고 있어요. 잠깐만 기다려 주세요');
-const LOOK=new Set('opt more goAs goM moreF lessF accTab moreM bill sfind goBal mv pickA own theme ty tyAll tMode aView aRange fRange fView alView bView tSer tAll tNone pickM pkY pkM search sq sgo hide cmp back fold sort editExp editX closeSheet simLoan simAdd simAll expJSON expCSV simMode accView'.split(' '));
+const LOOK=new Set('opt more goAs goM moreF lessF accTab moreM bill sfind goBal mv pickA own theme ty tyAll tMode aView aRange fRange fView alView iw iwOff tSer tAll tNone pickM pkY pkM search sq sgo hide cmp back fold sort editExp editX closeSheet simLoan simAdd simAll expJSON expCSV simMode accView'.split(' '));
 function afterDraw(){const o=$('#off');o.hidden=!(S.ro&&S.late);if(S.ro){const d=new Date(S.roT);o.innerHTML=`<b>${navigator.onLine===false?'인터넷이 없어':'연결이 늦어져서'} 마지막으로 본 내용이에요</b><span>${d.getMonth()+1}월 ${d.getDate()}일 ${p2(d.getHours())}:${p2(d.getMinutes())} 기준 · 보기만 돼요</span>`;for(const e of document.querySelectorAll('#main [data-f],#main .dp,#sheet [data-f],#main #sdDay,#main #sdFrom'))e.disabled=true}else keepCopy()}
 document.addEventListener('click',e=>{if(!S.ro)return;const b=e.target.closest&&e.target.closest('[data-act]');if(b&&!LOOK.has(b.dataset.act)){e.preventDefault();e.stopImmediatePropagation();if(/^(quick|tabAdd)$/.test(b.dataset.act)&&!S.late)S.want=b.dataset.act;roStop()}},true);
 
@@ -1493,7 +1516,7 @@ setInterval(dayCheck,60000);
 function balSub(M,d){const L=S.settings.accounts.filter(a=>a.type!=='realty'&&!shut(a,M)&&!unborn(a,M)),n=L.filter(a=>has((d.balances||{})[a.id])||savBal(M,a)).length;return!L.length?'':n===L.length?`계좌 ${n}개를 모두 넣었어요`:n?`계좌 ${L.length}개 중 ${n}개 넣음`:'아직 안 넣었어요'}
 function savedMsg(r,M){const p=effPay(r,M),m=p?ledgerOf(p):M;return mFar(m,M)?`${mLabel(m)} 지출에 저장했어요. 날짜를 확인해 주세요`:m===M?`${mShort(M)} ${CATN[r.cat]}에 저장했어요`:`저장했어요. ${dShort(p)}에 빠져나가서 ${mShort(m)} 지출에 들어가요`}
 
-function render(){if(pressing){owedDraw=3;return}owedDraw=0;needRender=false;hideTip();document.body.classList.toggle('hid',!!S.hide);if(!S.ready)return;if(S.tab==='dash')S.cur=ledgerOf(today());syncMe();if(!S.ro&&S.tab==='input'&&S.cur===ledgerOf(today()))fillBase();while(ros.length)ros.pop().disconnect();renderHeader();const F=flows();const main=$('#main');
+function render(){if(pressing){owedDraw=3;return}owedDraw=0;needRender=false;hideTip();document.body.classList.toggle('hid',!!S.hide);if(!S.ready)return;if(S.tab==='dash'){S.cur=ledgerOf(today());S.iw=''}syncMe();if(!S.ro&&S.tab==='input'&&S.cur===ledgerOf(today()))fillBase();while(ros.length)ros.pop().disconnect();renderHeader();const F=flows();const main=$('#main');
   const a=document.activeElement,bk=btnKey(a),fa=a&&a.dataset&&a.dataset.pre?'pre':'f',fk=a&&a.dataset&&a.dataset[fa],fs=fk&&a.closest('#sheet'),sel=a&&a.selectionStart!=null&&a.type!=='date'&&a.type!=='month'?[a.selectionStart,a.selectionEnd]:null;
   const SX='.chips2,.scroll',sx=S.rt===S.tab+S.sub?[...main.querySelectorAll(SX)].map(e=>[e.className,e.scrollLeft]):[];S.rt=S.tab+S.sub;
   const pageHTML=S.tab==='dash'?dashHTML(F):S.tab==='input'?renderInput(F):S.tab==='assets'?(S.sub?detailHTML(S.sub):phoneAssets()):renderSetup();preDraw=true;main.innerHTML=pageHTML;preDraw=false;
@@ -1522,7 +1545,7 @@ function onField(el,ev){const f=el.dataset.f;if(!f)return;const v=readVal(el);co
   else if(p[0]==='tr'){const t=d.transfers.find(x=>x.id===p[1]);if(!t)return;t[p[2]]=v;why='내부 이체'}
   else if(p[0]==='exp'){const r=d.expenses.find(x=>x.id===p[1]);if(!r)return;why=CATN[r.cat];if(el.type==='date'&&dTyping===el&&!ev.done){if(p[2]==='useDate'&&okYear(v)){r.useDate=v;touch(mp(M),why);sheetSync()}return}
     if(p[2]==='payDate'){if(ev.type!=='change')return;if(!v){r.payManual=false;r.payDate=''}else{r.payDate=v;r.payManual=v!==autoPay(r,M)}full=true}
-    else{r[p[2]]=v;if(['method','cardId','accId'].includes(p[2]))S.mset=true;if(p[2]==='method'){const kind=v==='신용카드'?'credit':v==='체크카드'?'check':null;const c=card(r.cardId);if(ACCM(v)&&!acct(r.accId))r.accId=defAcc(r.cat==='allow'?(r.who||S.user):'joint');if(!kind)r.cardId='';else if(!c||c.kind!==kind){const f2=S.settings.cards.find(c2=>c2.kind===kind);r.cardId=f2?f2.id:''}}
+    else{r[p[2]]=v;if(S.iw&&/^(who|toAcc)$/.test(p[2])&&!inW(expWho(r))){S.iw='';full=true}if(['method','cardId','accId'].includes(p[2]))S.mset=true;if(p[2]==='method'){const kind=v==='신용카드'?'credit':v==='체크카드'?'check':null;const c=card(r.cardId);if(ACCM(v)&&!acct(r.accId))r.accId=defAcc(r.cat==='allow'?(r.who||S.user):'joint');if(!kind)r.cardId='';else if(!c||c.kind!==kind){const f2=S.settings.cards.find(c2=>c2.kind===kind);r.cardId=f2?f2.id:''}}
       if(p[2]==='useDate'&&ev.type==='change')full=true;if(p[2]==='name'&&ev.type==='change'&&S.edit)useWay(r,M)}}
   touch(mp(M),why);const win=full&&el.closest('#sheet');if(leaving(el,ev))owe(win?2:full?3:1);else if(win)drawWin();else if(full)render();else updateOuts()}
 document.addEventListener('input',e=>{const el=e.target;if(el.classList&&(el.classList.contains('dt')||el.classList.contains('mt'))){maskDate(el,el.classList.contains('dt')?8:6,e.inputType);return}if(el.classList&&el.classList.contains('dp'))return;if(el.dataset&&el.dataset.f&&el.tagName!=='SELECT')onField(el,e)});
@@ -1539,8 +1562,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').style.d
   const el=e.target;if(e.key!=='Enter'||!el.dataset||!el.dataset.f||el.tagName==='TEXTAREA')return;const td=el.closest('td'),tr=el.closest('tr');if(!td||!tr)return;e.preventDefault();
   const ci=[...tr.children].indexOf(td);let nx=tr.nextElementSibling;while(nx&&!nx.querySelector('[data-f]'))nx=nx.nextElementSibling;
   if(nx){const t=nx.children[ci]&&nx.children[ci].querySelector('[data-f]');(t||nx.querySelector('[data-f]')).focus()}else{const add=el.closest('.sec')&&el.closest('.sec').querySelector('.add');if(add&&tr.dataset.id){add.click()}else el.blur()}});
-function addExp(cat,ud){if(LIST&&!MOB)S.quick=true;const M=EM(),pop=LIST||S.quick,d=ensureMonth(M);const m=DEFM[cat];const kind=m==='신용카드'?'credit':m==='체크카드'?'check':null;const c=kind&&S.settings.cards.find(x=>x.kind===kind);
-  const nid=uid();lsSet('gagyebu-new',{M,id:nid});const r={id:nid,cat,name:'',method:m,cardId:c?c.id:'',accId:ACCM(m)?defAcc(cat==='allow'?S.user:'joint'):'',useDate:ud||'',payDate:'',payManual:false,amount:'',inst:'',memo:'',by:S.user};if(cat==='allow')r.who=S.user;if(cat==='save'){const a=S.settings.accounts.find(x=>!x.closed&&(x.type==='savings'||x.type==='invest'||x.type==='pension'));r.toAcc=a?a.id:''}
+function addExp(cat,ud){const w=S.quick||S.iw==='joint'?'':S.iw;if(LIST&&!MOB)S.quick=true;const M=EM(),pop=LIST||S.quick,d=ensureMonth(M);const m=DEFM[cat];const kind=m==='신용카드'?'credit':m==='체크카드'?'check':null;const c=kind&&S.settings.cards.find(x=>x.kind===kind);
+  const nid=uid();lsSet('gagyebu-new',{M,id:nid});const r={id:nid,cat,name:'',method:m,cardId:c?c.id:'',accId:ACCM(m)?defAcc(cat==='allow'?w||S.user:'joint'):'',useDate:ud||'',payDate:'',payManual:false,amount:'',inst:'',memo:'',by:S.user};if(cat==='allow')r.who=w||S.user;if(cat==='save'){const L=S.settings.accounts.filter(x=>!x.closed&&(x.type==='savings'||x.type==='invest'||x.type==='pension')),a=L.find(x=>S.iw&&!S.em&&own3(x.owner)===S.iw)||L[0];r.toAcc=a?a.id:''}
   d.expenses.push(r);touch(mp(M),CATN[cat]+' 추가');if(pop){S.edit=S.fresh=r.id;S.more=false;S.mset=false;S.rpt=null;renderSheet();afterDraw()}else render();const e=$(pop?'#sheet':'#main').querySelector(`[data-f="exp.${CSS.escape(r.id)}.${pop?'amount':'name'}"]`);if(e)e.focus()}
 function delWithUndo(get,i,save,label){const [o]=get().splice(i,1);save();render();toast(`${label} 삭제했어요`,()=>{const l=get();if(!l.some(x=>x.id===o.id))l.splice(Math.min(i,l.length),0,o);save();render()})}
 function importPrev(){const M=S.cur,P=addMon(M,-1),p=S.months[P];if(!p||!((p.expenses||[]).length||(p.transfers||[]).length)){toast(`${mShort(P)}에 불러올 기록이 없어요`);return}const d=ensureMonth(M);
@@ -1559,7 +1582,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act],#prev
   case'tNone':S.tSers=[];savePrefs();render();break;
   case'pickM':openPick();break;
   case'goAs':if(!(e.ctrlKey||e.metaKey||e.shiftKey)){S.as=b.dataset.k;S.own=''}break;
-  case'goM':if(!(e.ctrlKey||e.metaKey||e.shiftKey)){S.cur=b.dataset.m;S.as='top'}break;
+  case'goM':if(!(e.ctrlKey||e.metaKey||e.shiftKey)){S.cur=b.dataset.m;S.iw='';S.as='top'}break;
   case'moreF':case'lessF':S.fn=a==='moreF'?Math.max(MOB?3:6,S.fn||0)+6:0;render();{const x=document.querySelector('.mflow .mo');if(x)x.focus({preventScroll:true})}break;
   case'pkY':{const y=+b.dataset.y,nx=b.getAttribute('aria-label')==='다음 해';$('#pk').innerHTML=pickHTML(y);const e=document.querySelectorAll('#pk .pky .ib')[nx?1:0];if(e)e.focus();break}
   case'pkM':goMonth(b.dataset.m);break;
@@ -1573,6 +1596,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act],#prev
   case'quick':quickAdd();break;
   case'hide':S.hide=!S.hide;savePrefs();render();break;
   case'own':setOwn(b.dataset.o);break;
+  case'iw':setIw(b.dataset.o);break;
+  case'iwOff':S.iw='';render();break;
   case'theme':S.theme=b.dataset.v;savePrefs();applyTheme();render();break;
   case'ty':{const o=tyO(),n={...o,[b.dataset.k]:!o[b.dataset.k]};if(S.own)S.tyf=n;else S.tyo=n;tySync();break}
   case'tyAll':{const o=!tyKeys().every(k=>tyO()[k]),n=Object.fromEntries(tyKeys().map(k=>[k,o]));if(S.own)S.tyf=n;else S.tyo=n;tySync();break}
@@ -1584,7 +1609,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act],#prev
   case'accView':S.accViews[S.sub]=b.dataset.v;savePrefs();render();break;
   case'sort':{const k=b.dataset.k;S.sort=S.sort.k!==k?{k,d:1}:S.sort.d===1?{k,d:-1}:{k:'',d:1};savePrefs();render();break}
   case'alView':S.allocView=b.dataset.v;savePrefs();render();break;
-  case'bView':S.budgetView=b.dataset.v;savePrefs();render();break;
   case'addExp':addExp(b.dataset.cat,MOB&&S.cur===ledgerOf(today())&&/living|allow/.test(b.dataset.cat)?today():'');break;
   case'delExp':{const d=ensureMonth(M);const i=d.expenses.findIndex(r=>r.id===b.dataset.id);sheetOff();if(i>=0)delWithUndo(()=>ensureMonth(M).expenses,i,()=>touch(mp(M),'지출 삭제'),'지출을');break}
   case'autoPay':{const d=ensureMonth(M);const r=d.expenses.find(x=>x.id===b.dataset.id);if(r){r.payManual=false;r.payDate='';touch(mp(M),CATN[r.cat]);render()}break}
@@ -1661,7 +1685,7 @@ const dot3=(k,t)=>`<button class="dot3" data-act="opt" data-k="${k}" aria-label=
 /* a list row: the figure first, what it is underneath */
 const it=o=>{const t=o.href?'a':o.act?'button':'div';return`<${t} class="it ${o.cls||''}"${o.href?` href="${o.href}"${o.href===`#${S.tab}-${S.sub}`?' aria-current="true"':''}`:''}${o.act?` data-act="${o.act}"`:''}${o.data||''}>${pIcon(o.ic,o.c)}<span class="tx"><b>${o.b}</b><small>${o.s||''}</small></span>${o.r?`<em>${o.r}</em>`:''}${o.href||o.act?'<i class="ch"></i>':''}</${t}>`};
 const RANGES=[[6,'6개월'],[12,'1년'],['all','전체']],SHAPES=[['line','꺾은선'],['bar','막대']],RINGS=[['bar','막대'],['donut','도넛']];
-const OPTS={flow:()=>['수입 배분',[['모양',segHTML('alView',S.allocView,RINGS,'모양')]]],bud:()=>['공동 생활비 예산',[['모양',segHTML('bView',S.budgetView,RINGS,'모양')]]],
+const OPTS={flow:()=>['수입 배분',[['모양',segHTML('alView',S.allocView,RINGS,'모양')]]],
   net:()=>['순자산 그래프',[['모양',segHTML('aView',S.assetView,SHAPES,'모양')],['기간',segHTML('aRange',S.assetRange,RANGES,'기간')],...(S.assetView==='line'?[['값',segHTML('tMode',S.tPct?'pct':'won',[['won','금액'],['pct','변화율']],'값')],['항목','<span class="two3"><button class="mini" data-act="tAll">전체 선택</button><button class="mini" data-act="tNone">전체 해제</button></span>']]:[])]],
   mflow:()=>['월별 흐름 그래프',[['모양',segHTML('fView',S.flowView,SHAPES,'모양')],['기간',segHTML('fRange',S.flowRange,RANGES,'기간')]]],
   acc:()=>[`${ATN[S.sub]} 그래프`,[['모양',segHTML('accView',S.accViews[S.sub]||'line',SHAPES,'모양')],['기간',segHTML('aRange',S.assetRange,RANGES,'기간')]]]};
@@ -1694,8 +1718,8 @@ function trendHTML(){const line=S.assetView==='line',SR=TSER(),SL=TSEL(),cur=SL[
 /* ---------- month input ---------- */
 /* what leaves in which month: this month first, then what was recorded now but leaves later */
 function catGroups(k,M,F){const G=new Map([[M,[]]]),put=(m,x)=>{if(!G.has(m))G.set(m,[]);G.get(m).push(x)};
-  for(const r of (S.months[M]||defMonth()).expenses)if(r.cat===k){const fs=F.filter(f=>f.r===r);if(!fs.length){const p=effPay(r,M);put(p?ledgerOf(p):M,{r,src:M,amt:0,k:0,n:1,date:p});continue}const h=fs.filter(f=>f.m===M),f=h[0]||fs[0];put(f.m,{r,src:M,amt:h.length?h.reduce((a,x)=>a+x.amt,0):f.amt,k:f.k,n:f.n,date:f.date})}
-  for(const f of F)if(f.cat===k&&f.m===M&&f.src!==M)put(M,{r:f.r,src:f.src,amt:f.amt,k:f.k,n:f.n,date:f.date});
+  for(const r of (S.months[M]||defMonth()).expenses)if(r.cat===k&&inW(expWho(r))){const fs=F.filter(f=>f.r===r);if(!fs.length){const p=effPay(r,M);put(p?ledgerOf(p):M,{r,src:M,amt:0,k:0,n:1,date:p});continue}const h=fs.filter(f=>f.m===M),f=h[0]||fs[0];put(f.m,{r,src:M,amt:h.length?h.reduce((a,x)=>a+x.amt,0):f.amt,k:f.k,n:f.n,date:f.date})}
+  for(const f of F)if(f.cat===k&&f.m===M&&f.src!==M&&inW(expWho(f.r)))put(M,{r:f.r,src:f.src,amt:f.amt,k:f.k,n:f.n,date:f.date});
   return[...G].sort((a,b)=>a[0]===M?-1:b[0]===M?1:a[0]<b[0]?-1:1).map(([m,L])=>({m,L,t:L.reduce((a,x)=>a+x.amt,0)})).filter((g,i)=>!i||g.L.length)}
 const payIcon=r=>/카드/.test(r.method||'')?'card':r.method==='현금'?'cash':r.method==='자동이체'?'fixed':'checking';
 const shareTxt=(x,m)=>x.n>1?`${mShort(m)} ${won(x.amt)} · ${x.k+1}/${x.n}`:'';
@@ -1716,37 +1740,37 @@ function expRow(x,M,m){const r=x.r,id=esc(r.id),f=k=>`data-f="exp.${id}.${k}"`,e
 /* the top of every input page: month, total, one line about it */
 const monNav=M=>`<span class="mm"><button data-act="mv" data-d="-1" aria-label="이전 달">‹</button><b>${mName(M)}</b><button data-act="mv" data-d="1" aria-label="다음 달">›</button></span>`;
 const topBox=(t,M,big,o={})=>`<div class="tb"><div class="tb1"><h3>${t}</h3>${monNav(M)}${o.right||''}</div><div class="big ${o.cls||''}"${o.k?` data-o="${o.k}"`:''}>${big}</div>${o.bar||''}<p${o.sk?` data-o="${o.sk}"`:''}>${o.sub||''}</p>${o.foot||''}</div>`;
-const incSub=A=>`${esc(uname('u1'))} ${manwon(A.inc.u1)} · ${esc(uname('u2'))} ${manwon(A.inc.u2)}`;
+const incSub=(A,M)=>S.iw?(p=>p?`지난달 ${won(p)}`:'')(agg(addMon(M,-1),[]).inc[S.iw]||0):`${esc(uname('u1'))} ${manwon(A.inc.u1)} · ${esc(uname('u2'))} ${manwon(A.inc.u2)}`;
 const lpSub=A=>`원금 ${won(A.lp)} · 이자 ${won(A.li)}`;
 const budSub=A=>{const L=A.budget-A.c.living;return!A.budget?'예산을 정하면 얼마 남았는지 보여요':L<0?`<b class="dn">${won(-L)}</b> 넘었어요`:`<b>${won(L)}</b> 남았어요`};
 const budBar=A=>A.budget?`<div class="bb"><i data-o="bud.w" class="${A.c.living>A.budget?'ov':''}" style="width:${Math.min(100,A.c.living/A.budget*100)}%${A.c.living>0?';min-width:8px':''}"></i></div>`:'';
 function openBud(){const M=S.cur,d=ensureMonth(M),b=num(S.settings.budget);modal(`${mShort(M)} 공동 생활비 예산`,`<label class="lbl">${mShort(M)}에만 쓸 예산<input class="n" id="bmV" inputmode="numeric" value="${esc(fmtN(d.budget))}" placeholder="${b?fmtN(b):'0'}"></label><p class="hint">${b?`비워 두면 매달 예산 ${won(b)}을 써요.`:'매달 같은 예산을 쓰려면 설정의 공동 생활비 예산에 넣으세요.'}</p>`,[['취소',null],['저장',()=>{const v=$('#bmV').value.trim(),x=ensureMonth(M);x.budget=v===''?'':num(v);touch(mp(M),'생활비 예산');render()},true]]);const e=$('#bmV');e.focus();e.select()}
 document.addEventListener('focusout',e=>{if(e.target.id==='bmV'&&e.target.value.trim())e.target.value=fmtN(num(e.target.value))});
 document.addEventListener('keydown',e=>{if(e.target.id==='bmV'&&e.key==='Enter'){e.preventDefault();const b=document.querySelector('#modal .acts .btn:not(.ghost)');if(b)b.click()}});
-function renderInput(F){const M=S.cur,d=ensureMonth(M),A=agg(M,F),st=S.settings,P=addMon(M,-1);
+function renderInput(F){iwCheck(S.cur,F);const M=S.cur,d=ensureMonth(M),A=aggW(M,F),st=S.settings,P=addMon(M,-1);
   const names={};for(const [k] of CATS)names[k]=new Set(st.presets[k]||[]);for(const md of Object.values(S.months))for(const r of md.expenses||[])if(r.name&&names[r.cat])names[r.cat].add(r.name);
   const dls=MOB?'':CATS.map(([k])=>`<datalist id="pl-${k}">${[...names[k]].map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`).join('');
   const sec=(k,top,body,cls='')=>`<div class="sec ${cls}" data-sub="${k}">${top}${body}</div>`,add=(act,t,x='')=>`<button class="add" data-act="${act}"${x}>${t}</button>`;
-  const inc=['u1','u2'].map(u=>{const i=d.incomes[u];return`<tr><td>${esc(uname(u))}</td>${['base','extra','bonus'].map(k=>`<td><input class="n" inputmode="numeric" data-f="inc.${u}.${k}" value="${esc(fmtN(i[k]))}" placeholder="0"></td>`).join('')}<td class="num" data-o="inc.${u}">${won(A.inc[u])}</td></tr>`}).join('');
-  const cats=CATS.map(([k,n])=>{const G=catGroups(k,M,F),bud=k==='living',o={k:'cat.'+k};if(bud){o.right=`<button class="lkb" data-act="bud">${A.budget?`예산 ${won(A.budget)}`:'예산 정하기'}</button>`;o.bar=budBar(A);o.sk='bud.s';o.sub=budSub(A)}else{o.sk='cs.'+k;o.sub=catSub(k,M,F,G[0].L.length)}
+  const inc=['u1','u2'].filter(inW).map(u=>{const i=d.incomes[u];return`<tr><td>${esc(uname(u))}</td>${['base','extra','bonus'].map(k=>`<td><input class="n" inputmode="numeric" data-f="inc.${u}.${k}" value="${esc(fmtN(i[k]))}" placeholder="0"></td>`).join('')}<td class="num" data-o="inc.${u}">${won(A.inc[u])}</td></tr>`}).join('');
+  const cats=CATS.map(([k,n])=>{const G=catGroups(k,M,F),bud=k==='living',o={k:'cat.'+k};if(bud){o.right=`<button class="lkb" data-act="bud">${A.budget?`예산 ${won(A.budget)}`:'예산 정하기'}</button>`;o.bar=budBar(A);o.sk='bud.s';o.sub=budSub(A)}else{o.sk='cs.'+k;o.sub=catSub(k,M,F,G[0].L.length);if(k!=='fixed')o.right=iwPill()}
     return sec(k,topBox(n,M,won(A.c[k]),o)+(bud?`<div class="whb">${whereHTML(M,F)}</div>`:''),(LIST?catPhone(M,G,k):catTable(k,M,G))+add('addExp','지출 추가하기',` data-cat="${k}"`))}).join('');
-  const stray=strayLP(d),any=st.loans.some(l=>payRow(l,M))||stray.length;let ph=false;
-  const loans=any?`<div class="scroll"><table class="t m lpt"><thead><tr><th>대출</th><th class="num">원금</th><th class="num">이자</th><th class="num">합계</th><th></th></tr></thead><tbody>${st.loans.filter(l=>payRow(l,M)).map(l=>{const v=d.loanPays[l.id]||{},E=loanEst(M,l),id=esc(l.id),need=E&&(!has(v.principal)&&E.P!=null||!has(v.interest));if(need)ph=true;const p=x=>x==null?'0':'예상 '+fmtN(x);
+  const LN=st.loans.filter(l=>payRow(l,M)&&inW(own3(loanOwner(l)))),stray=inW('joint')?strayLP(d):[],any=LN.length||stray.length;let ph=false;
+  const loans=any?`<div class="scroll"><table class="t m lpt"><thead><tr><th>대출</th><th class="num">원금</th><th class="num">이자</th><th class="num">합계</th><th></th></tr></thead><tbody>${LN.map(l=>{const v=d.loanPays[l.id]||{},E=loanEst(M,l),id=esc(l.id),need=E&&(!has(v.principal)&&E.P!=null||!has(v.interest));if(need)ph=true;const p=x=>x==null?'0':'예상 '+fmtN(x);
     return`<tr><td>${esc(l.name)||'이름 없음'}<small>${[E&&E.grace?'거치 중':'',num(l.rate)?`연 ${esc(l.rate)}%`:'',E?`지난달 잔액 ${manwon(E.B)}`:''].filter(Boolean).join(' · ')}</small></td><td><input class="n" inputmode="numeric" data-f="lp.${id}.principal" value="${esc(fmtN(v.principal))}" placeholder="${E?p(E.P):'0'}"></td><td><input class="n" inputmode="numeric" data-f="lp.${id}.interest" value="${esc(fmtN(v.interest))}" placeholder="${E?p(E.I):'0'}"></td><td class="num" data-o="lp.${id}">${won(num(v.principal)+num(v.interest))}</td><td data-lb="${id}">${need?fillBtn(id):''}</td></tr>`}).join('')}${stray.map(([k,v])=>`<tr class="stray"><td>삭제한 대출<small>남아 있는 상환 기록</small></td><td class="num">${won(num(v.principal))}</td><td class="num">${won(num(v.interest))}</td><td class="num">${won(num(v.principal)+num(v.interest))}</td><td><button class="mini" data-act="dropLP" data-id="${esc(k)}">삭제</button></td></tr>`).join('')}</tbody></table></div><p class="hint" data-o="lp.h"${ph?'':' style="display:none"'}>예상 금액은 금리와 남은 기간으로 계산해요. 실제와 다르면 고쳐 주세요.</p>`:`<div class="pc gl"><p class="none">${st.loans.length?'이 달에는 갚을 대출이 없어요.':'설정에서 대출을 추가하면 여기에 갚은 금액을 넣을 수 있어요.'}</p></div>`;
   const sn=snap(M),acs=st.accounts.map(a=>[a.id,a.name||'(이름 없음)']),tt=d.transfers.reduce((a,t)=>a+num(t.amount),0);
   const trs=MOB?trPhone(d)+add('trEdit','이체 추가하기',' data-id=""'):(d.transfers.length?`<div class="scroll"><table class="t m trt"><thead><tr><th>보낸 계좌</th><th>받은 계좌</th><th class="num">금액</th><th>메모</th><th></th></tr></thead><tbody>${d.transfers.map(t=>`<tr class="trw"><td><select data-f="tr.${esc(t.id)}.from">${optList(acs,t.from,'선택')}</select></td><td><select data-f="tr.${esc(t.id)}.to">${optList(acs,t.to,'선택')}</select></td><td><input class="n" inputmode="numeric" data-f="tr.${esc(t.id)}.amount" value="${esc(fmtN(t.amount))}" placeholder="0"></td><td><input data-f="tr.${esc(t.id)}.memo" value="${esc(t.memo)}"></td><td><button class="tdel" data-act="delTr" data-id="${esc(t.id)}">삭제</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="pc gl"><p class="none">아직 없어요.</p></div>')+add('addTr','이체 추가하기');
   return`<section class="band">${dls}
-  ${sec('income',topBox('수입',M,won(A.income),{cls:A.income?'inc':'',k:'inc.all',sk:'inc.s',sub:incSub(A)}),`<div class="scroll"><table class="t m"><thead><tr><th>이름</th><th class="num">기본급</th><th class="num">추가수당</th><th class="num">상여·부수입</th><th class="num">합계</th></tr></thead><tbody>${inc}</tbody></table></div>`)}
+  ${sec('income',topBox('수입',M,won(A.income),{cls:A.income?'inc':'',k:'inc.all',sk:'inc.s',sub:incSub(A,M),right:iwPill()}),`<div class="scroll"><table class="t m"><thead><tr><th>이름</th><th class="num">기본급</th><th class="num">추가수당</th><th class="num">상여·부수입</th><th class="num">합계</th></tr></thead><tbody>${inc}</tbody></table></div>`)}
   ${cats}
-  ${sec('loan',topBox('대출 상환',M,won(A.loan),{k:'lp.all',sk:'lp.s',sub:lpSub(A)}),loans+loanAutoHTML())}
+  ${sec('loan',topBox('대출 상환',M,won(A.loan),{k:'lp.all',sk:'lp.s',sub:lpSub(A),right:iwPill()}),loans+loanAutoHTML())}
   ${sec('bal',topBox('월말 잔액',M,sn?won(sn.net):'아직 없어요',{k:'net',sk:'bal.s',sub:balLine(M,d),foot:`<div data-o="pv">${pvBtn(M)}</div>`}),balsHTML(M,d,sn))}
   ${closeSec(M,F)}
   ${sec('bill',topBox('카드 대금',M,won(cardBills(M,F).reduce((a,b)=>a+b.t,0)),{sub:billSub(cardBills(M,F))}),billPage(M,F))}
   ${sec('tr',topBox('내부 이체',M,won(tt),{k:'tr.all',sub:'우리 통장끼리 옮긴 돈이에요. 지출로 세지 않아요'}),trs)}
   </section>`}
 const balLine=(M,d)=>`${snap(M)?'순자산 · ':''}${balSub(M,d)}`;
-function updateOuts(){if(pressing){owedDraw=owedDraw||1;return}if(owedDraw<2)owedDraw=0;if(S.quick||S.edit){sheetSync();return}if(S.tab!=='input')return;const M=S.cur,F=flows(),A=agg(M,F),d=S.months[M]||defMonth();const el=k=>document.querySelector(`[data-o="${k}"]`),set=(k,v)=>{const e=el(k);if(e)e.textContent=v},put=(k,v)=>{const e=el(k);if(e)e.innerHTML=v};
-  set('inc.u1',won(A.inc.u1));set('inc.u2',won(A.inc.u2));set('inc.all',won(A.income));{const b=el('inc.all');if(b)b.classList.toggle('inc',A.income>0)}put('inc.s',incSub(A));for(const [k] of CATS)set('cat.'+k,won(A.c[k]));set('lp.all',won(A.loan));put('lp.s',lpSub(A));put('bud.s',budSub(A));{const b=el('bud.w');if(b){b.style.width=Math.min(100,A.c.living/A.budget*100)+'%';b.className=A.c.living>A.budget?'ov':''}}
+function updateOuts(){if(pressing){owedDraw=owedDraw||1;return}if(owedDraw<2)owedDraw=0;if(S.quick||S.edit){sheetSync();return}if(S.tab!=='input')return;const M=S.cur,F=flows(),A=aggW(M,F),d=S.months[M]||defMonth();const el=k=>document.querySelector(`[data-o="${k}"]`),set=(k,v)=>{const e=el(k);if(e)e.textContent=v},put=(k,v)=>{const e=el(k);if(e)e.innerHTML=v};
+  set('inc.u1',won(A.inc.u1));set('inc.u2',won(A.inc.u2));set('inc.all',won(A.income));{const b=el('inc.all');if(b)b.classList.toggle('inc',A.income>0)}put('inc.s',incSub(A,M));for(const [k] of CATS)set('cat.'+k,won(A.c[k]));set('lp.all',won(A.loan));put('lp.s',lpSub(A));put('bud.s',budSub(A));{const b=el('bud.w');if(b){b.style.width=Math.min(100,A.c.living/A.budget*100)+'%';b.className=A.c.living>A.budget?'ov':''}}
   for(const [k,v] of Object.entries(d.loanPays||{}))set('lp.'+k,won(num(v.principal)+num(v.interest)));if(S.sub==='loan')loanSync(M);const sn=snap(M);set('net',sn?won(sn.net):'아직 없어요');put('bal.s',balLine(M,d));{const e=el('pv'),h=pvBtn(M);if(e&&e.innerHTML!==h)e.innerHTML=h}set('tr.all',won(d.transfers.reduce((a,t)=>a+num(t.amount),0)));if(document.querySelector('.bals'))for(const [k,t] of Object.entries(balTotals(M)))set('bt.'+k,t);
   if(!MOB){const hb=$('#hub');if(hb){hb.innerHTML=hubHTML(F);balance(hb);const o=$('#hubi'),h=monInd(M,F);if(o)o.outerHTML=h;else if(h)hb.parentElement.insertAdjacentHTML('beforeend',h)}
     {const w=document.querySelector('.sec.cur .whb');if(w)w.innerHTML=whereHTML(M,F)}
@@ -1766,14 +1790,16 @@ function phoneSub(main,F){const T=S.tab,sec=main.querySelector('section'),by={};
   const sub=S.sub;if(!sub){sec.classList.add('phub');sec.insertAdjacentHTML('afterbegin',hubHTML(F));return}
   sec.classList.add('psub');by[sub].classList.add('cur');const a=by[sub].querySelector('.add');if(!a)return;a.remove();if(S.open)return;sec.classList.add('hascta');a.className='btn';const c=document.createElement('div');c.className='cta';c.appendChild(a);sec.appendChild(c)}
 function hubHTML(F){const T=S.tab,M=S.cur,st=S.settings;
-  if(T==='input'){const d=ensureMonth(M),A=agg(M,F),G='var(--k7)';
-    const row=(k,ic,c,nm,v,x)=>it({href:'#input-'+k,cls:x?'':'no',ic,c,b:x||(k==='bal'?'넣기 전':'0원'),s:nm,r:x?MOB&&v&&A.income?`수입의 ${pct1(v/A.income)}`:'':'넣기'});
+  if(T==='input'){const d=ensureMonth(M),A=aggW(M,F),G='var(--k7)',W=S.iw?iwSubs(S.iw,M,F):null;
+    const row=(k,ic,c,nm,v,x)=>it({href:'#input-'+k,cls:x?'':'no',ic,c,b:x||(k==='bal'?'넣기 전':'0원'),s:nm,r:x?MOB&&v&&A.base?`수입의 ${pct1(v/A.base)}`:'':'넣기'});
     const L=blankAccs(M),nb=st.accounts.filter(a=>a.type!=='realty'&&!shut(a,M)&&!unborn(a,M)).length,ci=closeItems(M,F),cl=closeLeft(ci),cd=d.closed&&d.closed.at,tt=d.transfers.reduce((a,t)=>a+num(t.amount),0);
-    const R={inc:row('income','income','var(--inc)','수입',0,A.income?`<span class="inc">${won(A.income)}</span>`:''),cats:CATS.map(([k,nm])=>row(k,k,CATC[k],nm,A.c[k],A.c[k]||d.expenses.some(r=>r.cat===k)?won(A.c[k]):'')).join(''),loan:st.loans.some(l=>payRow(l,M))||A.loan?row('loan','debt',DEBT,'대출 상환',A.loan,A.loan?won(A.loan):''):'',
+    const R={inc:row('income','income','var(--inc)','수입',0,A.income?`<span class="inc">${won(A.income)}</span>`:''),cats:CATS.filter(([k])=>!W||W.includes(k)).map(([k,nm])=>row(k,k,CATC[k],nm,A.c[k],A.c[k]||d.expenses.some(r=>r.cat===k&&inW(expWho(r)))?won(A.c[k]):'')),loan:(W?W.includes('loan'):st.loans.some(l=>payRow(l,M))||A.loan)?row('loan','debt',DEBT,'대출 상환',A.loan,A.loan?won(A.loan):''):'',
       bal:row('bal','ledger',INC,'월말 잔액',0,!nb||!begun(M)?'':L.length?`${L.length}개 남음`:'다 넣었어요'),cl:it({href:'#input-close',ic:'done',c:CATC.allow,b:cd&&!cl?'마감했어요':cl?`${cl}개 남음`:'마감하기',s:'월말 마감'}),bill:st.cards.some(c=>c.kind==='credit')||cardBills(M,F).length?it({href:'#input-bill',ic:'card',c:G,b:(t=>t?won(t):'없음')(cardBills(M,F).reduce((a,b)=>a+b.t,0)),s:'카드 대금'}):'',tr:it({href:'#input-tr',ic:'tr',c:G,b:d.transfers.length?won(tt):'없음',s:'내부 이체'})};
     const imp=c=>`<button class="${c}" data-act="importPrev">지난달 기록 불러오기</button>`;
-    if(!MOB)return hubPC(monthTop(M,A,imp('mini')),R);
-    return`${monthTop(M,A)}${budHTML(A)}<div class="pc gl"><h2>나간 돈</h2>${R.cats}${R.loan}</div><div class="pc gl"><h2>월말 정리</h2>${R.bill}${R.bal}${pvBtn(M)}${R.cl}${R.tr}</div>${monInd(M,F)}${imp('btn ghost')}`}
+    const who=whoBox(M,F);
+    if(!MOB)return hubPC(monthTop(M,A,S.iw?'<button class="mini" data-act="iwOff">전체 보기</button>':imp('mini')),W?[W.includes('income')?R.inc:'',...R.cats,R.loan]:[R.inc,...R.cats,R.loan,R.bill,R.bal,R.cl,R.tr],who);
+    if(W)return`${monthTop(M,A,'',who)}<div class="pc gl"><h2>나간 돈</h2>${R.cats.join('')}${R.loan}</div>`;
+    return`${monthTop(M,A,'',who)}<div class="pc gl"><h2>나간 돈</h2>${R.cats.join('')}${R.loan}</div><div class="pc gl"><h2>월말 정리</h2>${R.bill}${R.bal}${pvBtn(M)}${R.cl}${R.tr}</div>${monInd(M,F)}${imp('btn ghost')}`}
   const pc=Object.values(st.presets).reduce((a,x)=>a+x.length,0),r=(k,ic,c,v)=>it({cls:'st',href:'#setup-'+k,ic,c,b:k==='loan'?'대출':SUBT[k],r:v}),on=st.recur.filter(c=>!c.end||c.end>=ledgerOf(today())).length;
   const g=(t,h)=>`<div class="pc gl"><h2>${t}</h2>${h}</div>`;
   return g('기본',r('name','allow',INC,esc(st.users.map(u=>u.name).join(', ')))+r('budget','target',CATC.living,num(st.budget)?won(num(st.budget)):'정하기')+r('day','carry',CATC.fixed,`매달 ${startDay(ledgerOf(today()))}일`)+r('look','look',CATC.save,THEMES.find(x=>x[0]===(S.theme||''))[1]))
@@ -1814,7 +1840,7 @@ function renderSheet(){const el=$('#sheet'),M=EM(),d=S.months[M],r=S.edit&&d&&(d
 function closeSheet(){dateDone();const M=EM(),q=S.quick;if(S.ro){sheetOff();render();return}let ok='';const d=S.months[M],i=d?d.expenses.findIndex(r=>r.id===S.edit):-1;
   if(i>=0&&S.fresh===S.edit&&!num(d.expenses[i].amount)){const a=document.querySelector('#sheet .amt');if(a){a.classList.add('need');a.querySelector('input').focus();return}}
   if(i>=0){const r=d.expenses[i];if(blankExp(r)){d.expenses.splice(i,1);touch(mp(M),'빈 항목 정리')}else{if(S.fresh===r.id)ok=savedMsg(r,M);if(S.rpt===true&&!recOf(r)&&!((parseInt(r.inst)||1)>1)){if(String(r.name||'').trim())recOn(r,M);else ok='이름이 있어야 매달 넣을 수 있어요'}else if(S.rpt===false&&recOf(r))recOff(r,M)}}
-  sheetOff();if(ok)toast(ok);render()}
+  if(i>=0&&S.iw&&d.expenses[i]&&d.expenses[i].cat===S.sub&&!inW(expWho(d.expenses[i])))S.iw='';sheetOff();if(ok)toast(ok);render()}
 function dropExp(){const M=EM(),d=S.months[M],i=d?d.expenses.findIndex(r=>r.id===S.edit):-1,r=d&&d.expenses[i];sheetOff();if(!r){render();return}d.expenses.splice(i,1);touch(mp(M),'입력 취소');render();if(!blankExp(r))toast('입력을 취소했어요',()=>{const l=ensureMonth(M).expenses;if(!l.some(x=>x.id===r.id))l.splice(Math.min(i,l.length),0,r);touch(mp(M),CATN[r.cat]);render()})}
 /* back, Esc or a tap outside: a new entry is dropped, with a way to bring it back. A change to an old one stays */
 function shutSheet(){if(S.fresh&&S.fresh===S.edit)dropExp();else closeSheet()}
@@ -2033,7 +2059,7 @@ const loanAutoHTML=()=>S.settings.loans.some(l=>l.method!=='free'&&!paidOff(l,S.
 
 /* ---------- one line under each category total ---------- */
 const allowOf=(u,M,F)=>F.filter(f=>f.m===M&&f.cat==='allow'&&(f.r.who||'u1')===u).reduce((a,f)=>a+f.amt,0);
-function catSub(k,M,F,n){if(k==='allow')return n?['u1','u2'].map(u=>`${esc(uname(u))} ${manwon(allowOf(u,M,F))}`).join(' · '):'';const p=F.reduce((a,f)=>a+(f.m===addMon(M,-1)&&f.cat===k?f.amt:0),0);return[n?`${n}건`:'',p?`지난달 ${won(p)}`:''].filter(Boolean).join(' · ')}
+function catSub(k,M,F,n){if(k==='allow'&&!S.iw)return n?['u1','u2'].map(u=>`${esc(uname(u))} ${manwon(allowOf(u,M,F))}`).join(' · '):'';const p=F.reduce((a,f)=>a+(f.m===addMon(M,-1)&&f.cat===k&&inW(expWho(f.r))?f.amt:0),0);return[n?`${n}건`:'',p?`지난달 ${won(p)}`:''].filter(Boolean).join(' · ')}
 
 /* ---------- a familiar name brings back how it was paid last time ---------- */
 /* only for a new entry, and only until someone picks a way of paying */
@@ -2159,13 +2185,8 @@ function toPart(k){const e=document.querySelector(k==='debt'?'.gt.dbt':'.ast .gt
 
 /* ---------- one month: what came in, what went out ---------- */
 function shareHTML(A){const parts=allocParts(A),T=Math.max(A.income,A.spend+A.loan),pc=v=>A.income?pct1(v/A.income):'';if(!T)return'';
-  return S.allocView==='donut'?`<div class="donut">${donutSVG(parts,T)}<div class="dc"><small>${A.rest<0?'모자란 돈':'남은 돈'}</small><b>${manwon(Math.abs(A.rest))}</b></div></div>`
+  return S.allocView==='donut'?`<div class="donut">${donutSVG(parts,T)}<div class="dc"><small>${A.jt?'나간 돈':A.rest<0?'모자란 돈':'남은 돈'}</small><b>${manwon(A.jt?A.spend+A.loan:Math.abs(A.rest))}</b></div></div>`
    :`<div class="sbar" role="img" aria-label="수입 배분">${parts.filter(p=>p[2]>0).map(([k,n,v])=>`<i style="flex:${v} 0 0;background:${CATC[k]}" data-tip="${esc(`${tsw(CATC[k])}<b>${esc(n)}</b><br>${won(v)}${pc(v)?' · 수입의 '+pc(v):''}`)}"></i>`).join('')}</div>`}
-function budHTML(A){const B=A.budget,U=A.c.living;if(!B)return`<div class="pc gl">${it({href:'#setup-budget',ic:'target',c:CATC.living,b:'예산 정하기',s:'공동 생활비가 얼마 남았는지 보여요'})}</div>`;
-  const r=U/B,over=r>1,c=over?'var(--crit)':CATC.living;
-  const g=S.budgetView==='donut'?`<div class="donut"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="76" fill="none" stroke="var(--fill)" stroke-width="30"/>${U?`<circle cx="100" cy="100" r="76" fill="none" stroke="${c}" stroke-width="30" stroke-dasharray="${Math.min(1,r)*477.5} 478" transform="rotate(-90 100 100)"/>`:''}</svg><div class="dc"><small>사용</small><b>${pct1(r)}</b></div></div>`
-   :`<div class="meter ${over?'over':''}" role="meter" aria-valuenow="${Math.round(r*100)}" aria-valuemin="0" aria-valuemax="100" aria-label="공동 생활비 예산 사용률"><i style="width:${Math.min(100,r*100)}%${U>0?';min-width:14px':''}"></i></div>`;
-  return`<div class="pc bud">${chead('공동 생활비 예산',dot3('bud','예산'))}<div class="big ${over?'dn':''}">${won(Math.abs(B-U))} ${over?'초과':'남음'}</div>${g}<div class="ends"><span><b>${won(U)}</b> 사용${S.budgetView==='donut'?'':` (${pct1(r)})`}</span><span>예산 ${won(B)}</span></div></div>`}
 /* what used the living budget, by name */
 let NF=null;
 function whereHTML(M,F){NF=F;const by={};for(const f of F)if(f.m===M&&f.cat==='living'){const n=(f.r.name||'').trim()||'이름 없음';by[n]=(by[n]||0)+f.amt}
@@ -2180,17 +2201,16 @@ const dOf=(x,i,inv)=>x==null?'<em></em>':x?`<em class="${(x>0)!==!!inv?'up':'dn'
 const tiles2=L=>`<div class="tl4">${L.map(x=>`<div data-tip="${esc(`<b>${x.t}</b><br>${x.q}`)}"><b>${x.v}</b><span>${x.t}</span>${x.d}<small>${x.s}</small></div>`).join('')}</div>`;
 function astInd(B,n,pv){const p=pv&&pv[1],r=s=>s&&s.asset?s.debt/s.asset:null,c=n.checking+n.savings;
   return`<div class="pc ind"><h2>자산 지표</h2>${tiles2([{t:'바로 쓸 수 있는 돈',q:'입출금 + 적금',s:'입출금과 적금을 더한 돈',v:won(c),d:dOf(p?Math.round(c-p.checking-p.savings):null,0)},{t:'부채 비율',q:'부채 ÷ 전체 자산',s:'자산 중에 빚이 차지하는 비율',v:r(n)==null?'–':pct1(r(n)),d:dOf(ppt(r(n),r(p)),1,1)}])}</div>`}
-function monInd(M,F){const f=k=>{const A=agg(k,F),i=A.income;return i?[(A.c.save+A.lp+A.rest)/i,A.loan/i]:[null,null]},a=f(M);if(a[0]==null)return'';const run=going(M),b=run?[null,null]:f(addMon(M,-1));
+function monInd(M,F){if(S.iw)return'';const f=k=>{const A=agg(k,F),i=A.income;return i?[(A.c.save+A.lp+A.rest)/i,A.loan/i]:[null,null]},a=f(M);if(a[0]==null)return'';const run=going(M),b=run?[null,null]:f(addMon(M,-1));
   const L=[['저축률','수입에서 모은 돈','(저축/투자 + 대출 원금 + 남은 돈) ÷ 수입',CATC.save],['상환 부담','수입에서 대출로 나간 돈','(대출 원금 + 이자) ÷ 수입',DEBT]].map(([t,s,q,c],i)=>({t,s,q,c,r:a[i],v:pct1(a[i]),d:dOf(ppt(a[i],b[i]),1,i)}));
   const hd=`<h2>${mShort(M)} 지표${run?'<small>지금까지</small>':''}</h2>`;return MOB?`<div class="pc ind">${hd}${tiles2(L)}</div>`
    :`<div class="pc ind mi" id="hubi">${hd}<div class="idg">${L.map(x=>`<div data-tip="${esc(`<b>${x.t}</b><br>${x.q}`)}"><b>${x.v}</b><span>${x.t}<small>${x.s}</small></span>${x.d}<i class="kb" aria-hidden="true">${x.r>0?`<u style="width:${Math.min(100,x.r*100)}%;background:${x.c}"></u>`:''}</i></div>`).join('')}</div></div>`}
 
 /* ---------- PC month page: the month in one card, then money first and month-end chores under it ---------- */
-const hubPC=(top,R)=>{const T=[R.inc,...R.cats.split(/(?=<a )/),R.loan,R.bill,R.bal,R.cl,R.tr].filter(Boolean),h=Math.ceil(T.length/2),w=wEm(...T.map(x=>(x.match(/<b>(.*?)<\/b>/)||['',''])[1].replace(/<[^>]*>/g,'')));return`<div class="hpc" style="--w:${w}"><div class="pc hbs">${top}</div><div class="hbr">${T.slice(0,h).join('')}</div><div class="hbr">${T.slice(h).join('')}</div></div>`};
-function monthTop(M,A,imp){const out=A.spend+A.loan,any=A.income||out,k=`${mShort(M)}에 ${A.rest<0?'모자란 돈':'남은 돈'}`,big=`<div class="big ${A.rest<0?'dn':''}">${won(Math.abs(A.rest))}</div>`,opt=any?dot3('flow','수입 배분'):'';
-  if(MOB)return`<div class="pc mt">${chead(k,opt)}${big}<p>${perTxt(M)}</p>${n3b({href:'#input-income',cls:A.income?'inc':'na',v:won(A.income),nm:A.income?'수입':'수입 넣기'},{v:won(out),nm:'나간 돈'})}${shareHTML(A)}</div>`;
-  const B=A.budget,U=A.c.living,over=U>B,bud=B?`<a class="hbb" href="#input-living"><span>공동 생활비 예산</span><span class="${over?'dn':''}"><b>${won(Math.abs(B-U))}</b> ${over?'초과':'남음'}</span><i class="bb"><i class="${over?'ov':''}" style="width:${Math.min(100,U/B*100)}%${U>0?';min-width:8px':''}"></i></i></a>`:`<a class="hbb" href="#setup-budget"><span>공동 생활비 예산</span><span class="go">정하기</span></a>`;
-  return`<div class="hb1">${chead(k,`<span class="hbx">${imp}${opt}</span>`)}${big}<p><span>수입 <b${A.income?' class="inc"':''}>${won(A.income)}</b></span><span>나간 돈 <b>${won(out)}</b></span></p></div><div class="hb2 ${S.allocView==='donut'?'dnt':''}">${shareHTML(A)}${bud}</div>`}
+const hubPC=(top,T,who)=>{T=T.filter(Boolean);const h=S.iw?T.length:Math.ceil(T.length/2),L=[T.slice(0,h),T.slice(h)].filter(x=>x.length),w=wEm(...T.map(x=>(x.match(/<b>(.*?)<\/b>/)||['',''])[1].replace(/<[^>]*>/g,'')));return`<div class="hpc" style="--w:${w};--n:${L.length+(who?1:0)}"><div class="pc hbs">${top}</div>${who}${L.map(x=>`<div class="hbr">${x.join('')}</div>`).join('')}</div>`};
+function monthTop(M,A,imp,who=''){const out=A.spend+A.loan,any=A.income||out,w=S.iw,k=`${w?esc(oname(w))+' · ':''}${mShort(M)}에 ${A.jt?'나간 돈':A.rest<0?'모자란 돈':'남은 돈'}`,big=`<div class="big ${!A.jt&&A.rest<0?'dn':''}">${won(A.jt?out:Math.abs(A.rest))}</div>`,opt=any?dot3('flow','수입 배분'):'',ln=(t,v,c)=>`<span>${t}</span><b${c?' class="inc"':''}>${v}</b>`;
+  if(MOB)return`<div class="pc mt">${chead(k,opt)}${big}<p>${w&&!A.jt?'공동 지출을 내기 전 금액이에요':perTxt(M)}</p>${A.jt?n3b({v:won(A.base),nm:'두 사람 수입',cls:A.base?'inc':''},{v:A.base?pct1(out/A.base):'–',nm:'수입 중 공동 지출'}):n3b({href:'#input-income',cls:A.income?'inc':'na',v:won(A.income),nm:A.income?'수입':'수입 넣기'},{v:won(out),nm:'나간 돈'})}${shareHTML(A)}${who}</div>`;
+  return`<div class="hb1">${chead(k,`<span class="hbx">${imp}${opt}</span>`)}${w&&!A.jt?big.replace('</div>','<small>공동 지출 내기 전</small></div>'):big}</div><div class="hbl">${A.jt?ln('두 사람 수입',won(A.base),A.base)+ln('수입 중 공동 지출',A.base?pct1(out/A.base):'–'):ln('수입',won(A.income),A.income)+ln('나간 돈',won(out))}</div><div class="hb2 ${S.allocView==='donut'?'dnt':''}">${shareHTML(A)}</div>`}
 
 /* ---------- assets: an open kind is one box in its own colour, its accounts lined up under the total ---------- */
 /* the letter on a person's round tag; two names that start alike get the first letter that differs */
@@ -2204,6 +2224,29 @@ const pvBtn=M=>blanks(M).length?'<button class="pvb" data-act="balPrev">지난�
 function balPrev(M){const L=blanks(M);if(!L.length)return;const b=ensureMonth(M).balances,old=L.map(([a])=>b[a.id]??''),why='지난달 잔액 가져오기';for(const [a,r] of L)b[a.id]=r.v;touch(mp(M),why);render();
   /* back to an empty box, not to a missing one: only that reaches the other person's screen */
   toast(`빈 잔액을 ${mShort(addMon(M,-1))} 금액으로 채웠어요`,()=>{const b=ensureMonth(M).balances;L.forEach(([a,r],i)=>{if(has(b[a.id])&&num(b[a.id])===r.v)b[a.id]=old[i]});touch(mp(M),why);render()})}
+/* ---------- income and spending of one person ---------- */
+/* whose it is: pocket money follows its person, savings the owner of the account they go into, a loan its owner. Everything else is shared */
+const own3=o=>OWNC[o]?o:'joint';
+const expWho=r=>r.cat==='allow'?(r.who==='u2'?'u2':'u1'):r.cat==='save'?own3((acct(r.toAcc)||{}).owner):'joint';
+const lnWho=id=>{const l=loanOf(id);return l?own3(loanOwner(l)):'joint'};
+const inW=o=>!S.iw||o===S.iw;
+/* the month's totals of the chosen person, in the same shape as agg(). base is what a share is measured against: shared costs are paid from both incomes */
+function aggW(M,F){const A=agg(M,F),w=S.iw;A.base=A.income;if(!w)return A;const c={fixed:0,living:0,allow:0,save:0};for(const f of F)if(f.m===M&&c[f.cat]!=null&&expWho(f.r)===w)c[f.cat]+=f.amt;
+  let lp=0,li=0;for(const [k,v] of Object.entries((S.months[M]||{}).loanPays||{}))if(lnWho(k)===w){lp+=num(v.principal);li+=num(v.interest)}
+  const inc={u1:w==='u1'?A.inc.u1:0,u2:w==='u2'?A.inc.u2:0},income=inc.u1+inc.u2,spend=c.fixed+c.living+c.allow+c.save,loan=lp+li;return{...A,inc,income,c,spend,lp,li,loan,rest:income-spend-loan,base:w==='joint'?A.income:income,jt:w==='joint'}}
+function whoSums(M,F){const A=agg(M,F),n={joint:[0,0],u1:[A.inc.u1,0],u2:[A.inc.u2,0]};for(const f of F)if(f.m===M&&CATN[f.cat])n[expWho(f.r)][1]+=f.amt;for(const [k,v] of Object.entries((S.months[M]||{}).loanPays||{}))n[lnWho(k)][1]+=num(v.principal)+num(v.interest);return n}
+/* the pages that have something of this person. Opening any other page goes back to everyone */
+function iwSubs(w,M,F){const st=S.settings,d=S.months[M]||{},L=w==='joint'?['fixed','living']:['income','allow'];
+  if((d.expenses||[]).some(r=>r.cat==='save'&&expWho(r)===w)||F.some(f=>f.m===M&&f.cat==='save'&&expWho(f.r)===w)||st.accounts.some(a=>['savings','invest','pension'].includes(a.type)&&!shut(a,M)&&own3(a.owner)===w))L.push('save');
+  if(st.loans.some(l=>payRow(l,M)&&own3(loanOwner(l))===w)||w==='joint'&&strayLP(d).length)L.push('loan');return L}
+function iwCheck(M,F){const s=S.sub||(MOB?'':'income');if(S.iw&&s&&!iwSubs(S.iw,M,F).includes(s))S.iw=''}
+function setIw(w){w=S.iw===w?'':w;if(!MOB&&w&&!iwSubs(w,S.cur,flows()).includes(S.sub)){S.iw=w;swap=true;location.replace('#input-'+(w==='joint'?'living':'income'));return}S.iw=w;render()}
+/* everyone side by side; pressing a name shows only what is theirs */
+function whoBox(M,F){const n=whoSums(M,F),W=['joint','u1','u2'];if(!S.iw&&!W.some(o=>n[o][0]||n[o][1]))return'';
+  const a=wEm(...W.slice(1).map(o=>won(n[o][0]))),b=wEm(...W.map(o=>won(n[o][1]))),m=Math.max(a,b),cell=(t,v,c)=>`<span class="v"><small>${t}</small><b${c&&v?` class="${c}"`:''}>${won(v)}</b></span>`;
+  return`<div class="iwb${m>7?' wd':''}" style="--a:${a};--b:${b};--m:${m};--c:${Math.min(3.2,wEm(...W.map(oname)))}"><div class="iwt"><span>사람별</span><span>수입</span><span>나간 돈</span></div>${W.map(o=>`<button class="iwr" data-act="iw" data-o="${o}" aria-pressed="${S.iw===o}" aria-label="${esc(oname(o))}${o==='joint'?'':`, 수입 ${won(n[o][0])}`}, 나간 돈 ${won(n[o][1])}" title="${S.iw===o?'전체 보기':`${esc(oname(o))} 것만 보기`}" style="--o:${OWNC[o]}"><span class="n"><i aria-hidden="true">${esc(ini(o))}</i><u>${esc(oname(o))}</u></span>${o==='joint'?'':cell('수입',n[o][0],'inc')}${cell('나간 돈',n[o][1])}</button>`).join('')}<div class="iwh">${S.iw?'<button data-act="iwOff">전체 보기</button>':'이름을 누르면 그 사람 것만 보여요'}</div></div>`}
+/* on a page that shows one person: whose it is, and the way back to everyone */
+const iwPill=()=>S.iw?`<button class="iwp" data-act="iwOff" style="--o:${OWNC[S.iw]}" aria-label="${esc(oname(S.iw))} 것만 보는 중. 전체 보기">${esc(oname(S.iw))}<i aria-hidden="true"></i></button>`:'';
 
 applyTheme();connect();
 }
