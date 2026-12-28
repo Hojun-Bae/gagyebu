@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta name="ver" content="0859dc839d" data-d="2026-12-28">
+<meta name="ver" content="f5a78e5489" data-d="2026-12-28">
 <title>호주머니</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
@@ -843,7 +843,7 @@ a.n3b:active{filter:brightness(.95)}.fr1:active,.al:active{background:color-mix(
 .iwt{font-size:13px;color:var(--sub)}.iwt span+span{text-align:right}
 .iwr{width:calc(100% + 14px);min-height:44px;margin:0 -7px;padding:0 7px;border:0;border-radius:12px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .iwr .n{display:flex;align-items:center;gap:7px;min-width:0}.iwr .n i{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--o);color:#fff;font-style:normal;font-size:12px;font-weight:700}.iwr .n u{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none;font-size:15px;font-weight:700}
-.iwr .v{grid-column:3;text-align:right}.iwr .v:nth-child(2):not(:last-child){grid-column:2}.iwr .v small{display:none}.iwr b{font-size:14px;font-size:var(--fs);font-weight:800;letter-spacing:-.01em;white-space:nowrap}.iwr b.inc{color:var(--inc)}
+.iwr .v{grid-column:3;text-align:right}.iwr .v:nth-child(2):not(:last-child){grid-column:2}.iwr .v small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.iwr b{font-size:14px;font-size:var(--fs);font-weight:800;letter-spacing:-.01em;white-space:nowrap}.iwr b.inc{color:var(--inc)}
 .iwr[aria-pressed=true]{background:var(--card);box-shadow:inset 0 0 0 2px var(--o)}
 .iwh{padding:5px 0 0;font-size:12px;line-height:18px;color:var(--sub)}.iwh button{display:block;margin:-9px -12px;padding:9px 12px;border:0;background:none;color:var(--gt);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .iwp{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 11px 0 12px;border:0;border-radius:16px;background:color-mix(in srgb,var(--o) 14%,var(--card));color:color-mix(in srgb,var(--o) 65%,var(--ink));font:inherit;font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer}
@@ -852,7 +852,7 @@ a.n3b:active{filter:brightness(.95)}.fr1:active,.al:active{background:color-mix(
 @media(min-width:701px){
 .iwb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0;padding:4px;background:var(--card)}.iwt,.iwh{display:none}
 .iwr{grid-template-columns:minmax(0,1fr) auto;gap:0 12px;width:auto;min-height:58px;margin:0;padding:6px 16px;border-radius:13px}.iwr .n{grid-area:1/1/3/2;gap:9px}.iwr .n i{width:28px;height:28px;font-size:13px}.iwr .n u{font-size:16px}
-.iwr .v,.iwr .v:nth-child(2):not(:last-child){grid-column:2;display:flex;align-items:baseline;justify-content:flex-end;gap:8px}.iwr .v:nth-child(2):last-child{grid-row:1/3;align-self:center}.iwr .v small{display:block;font-size:13px;color:var(--sub);white-space:nowrap}.iwr b{font-size:min(15px,calc((100cqw/3 - var(--p,135px) - var(--c)*16px)/var(--m)));line-height:1.45}
+.iwr .v,.iwr .v:nth-child(2):not(:last-child){grid-column:2;display:flex;align-items:baseline;justify-content:flex-end;gap:8px}.iwr .v:nth-child(2):last-child{grid-row:1/3;align-self:center}.iwr .v small{position:static;width:auto;height:auto;overflow:visible;clip-path:none;display:block;font-size:13px;color:var(--sub);white-space:nowrap}.iwr b{font-size:min(15px,calc((100cqw/3 - var(--p,135px) - var(--c)*16px)/var(--m)));line-height:1.45}
 .iwr:hover:not([aria-pressed=true]){background:color-mix(in srgb,var(--ink) 4%,transparent)}
 .tb1 .iwp{margin-left:6px}.hbr .it{min-height:62px;padding-block:9px}
 .iwr{position:relative}.iwr+.iwr:before{content:"";position:absolute;left:-3px;top:15px;bottom:15px;width:1px;background:var(--edge)}.iwr[aria-pressed=true]:before,.iwr[aria-pressed=true]+.iwr:before{display:none}
@@ -862,6 +862,22 @@ a.n3b:active{filter:brightness(.95)}.fr1:active,.al:active{background:color-mix(
 .hbs:has(.dnt){display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 18px;align-items:center;align-content:space-between}.hbs:has(.dnt) .hb1{grid-column:1/-1}.hbs:has(.dnt) .hb2{grid-area:2/1}}
 @media(min-width:701px){@container(max-width:780px){.iwr{--p:90px;padding-inline:12px}.iwr .n i{display:none}}@container(max-width:900px){.wd .iwr{--p:90px;padding-inline:12px}.wd .n i{display:none}}}
 @media(max-width:355px){.gl .it{gap:0 7px}}
+/* ---- share of income, and the months a chart shows ---- */
+:root{--k8:light-dark(#3a2676,#6b4cbc);--k9:light-dark(#cf8cf2,#e9c9fe)}
+.prd button{white-space:nowrap}.sw.ln{padding:0!important}.sw.ln.ds{width:18px!important;height:2px!important;border-radius:0!important;background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px)!important}
+#tip .sw.ln.ds{width:14px!important;background:repeating-linear-gradient(90deg,var(--bg) 0 3.500px,transparent 3.500px 5.250px)!important;box-shadow:none}
+.rat .fig>svg{touch-action:pan-y}.rat .legend{margin:8px 0 2px;gap:4px 16px}.rat .legend span{display:inline-flex;align-items:center;gap:6px}.rat .legend .sw{flex:none;margin:0}.rat .legend .sw.ln{width:16px;height:3px;border-radius:2px}
+.chips2.rc [aria-pressed=true]:is([data-n=savings],[data-n=pension],[data-n=loan],[data-n=allow]){color:#101418}
+.chips2.rc [data-n=fixed][aria-pressed=true]{color:#fff}
+.chips2 [aria-pressed=true]:is([data-v=invest],[data-n=invest]){background:light-dark(color-mix(in srgb,var(--c) 94%,#000),var(--c))}
+.prt{display:flex;align-items:baseline;gap:8px;margin:0 0 6px;white-space:nowrap}.prt b{font-size:17px;font-weight:800}.prt span{font-size:14px;color:var(--sub)}
+.pkg.prg button{height:50px}.pkg.prg button[aria-pressed=true]{background:var(--go);color:#fff}.pkg.prg button.in{background:color-mix(in srgb,var(--go) 16%,var(--card));color:var(--ink)}.pkg.prg button:disabled{opacity:.35;cursor:default}.pky .ib:disabled{opacity:.3;cursor:default}
+@media(max-width:700px){.prd{display:flex;margin:10px 0 4px;padding:3px;border-radius:12px;background:var(--fill)}.prd button{flex:1 1 auto;min-height:36px;padding:0 6px;font-size:13px;border-radius:9px}
+.rat .fig,.dash .rat .fig{height:170px;min-height:0;margin-top:2px}.rat .chips2{margin:10px -16px 4px;padding:0 16px}.pc.rat{padding-bottom:12px}}
+@media(min-width:701px){.dash .dg>.rat{grid-column:span 6;display:flex;flex-direction:column}.dash .rat .fig{flex:1 1 190px;height:auto;min-height:190px;margin-top:2px}.dash .prd{background:var(--fill)}.dash .chead .prd button{min-height:30px;padding:0 11px;border-radius:9px;font-size:13px}}
+@media(min-width:1001px){.dash .dg>.mflow:has(+.rat){grid-row:span 2}.dash .mflow:has(+.rat) .fig{flex:1 1 176px;height:auto;min-height:176px}.dash .rat+.trend .fig{min-height:190px}.dash .dg>.rat:last-child{grid-row:span 2}}
+@media(min-width:701px) and (max-width:1000px){.dash .dg>.rat{grid-column:1/-1}.dash .rat .fig{min-height:220px}}
+@media(min-width:1001px) and (max-width:1100px){.frh,.fr1{gap:0 8px}.fr1{font-size:clamp(13px,1.3vw,15px)}}
 </style>
 </head>
 <body>
@@ -937,8 +953,8 @@ function defSettings(){return{users:[{name:'사용자1'},{name:'사용자2'}],st
 function defMonth(){return{incomes:{u1:{base:'',extra:'',bonus:''},u2:{base:'',extra:'',bonus:''}},expenses:[],loanPays:{},balances:{},loanBal:{},transfers:[],budget:''}}
 const prefs=lsGet('gagyebu-prefs',{});
 const S={settings:defSettings(),months:{},logs:[],cur:null,user:prefs.user||'u1',ready:false,mode:'loading',tab:'dash',
-  assetView:prefs.assetView||'line',assetRange:prefs.assetRange||12,allocView:prefs.allocView||'bar',accViews:Object.assign({invest:'line',pension:'line',realty:'line'},prefs.accViews||{}),sort:prefs.sort||{k:'',d:1},tSers:Array.isArray(prefs.tSers)&&prefs.tSers.length?prefs.tSers.map(String):[String(prefs.tSer||'net')],tLast:'',hide:!!prefs.hide,tyo:prefs.tyo||{},tPct:!!prefs.tPct,ro:false,theme:prefs.theme||'',flowRange:prefs.flowRange||6,flowView:prefs.flowView||'bar',own:'',tyf:{},iw:''};
-function savePrefs(){lsSet('gagyebu-prefs',{user:S.user,assetView:S.assetView,assetRange:S.assetRange,allocView:S.allocView,accViews:S.accViews,sort:S.sort,tSers:S.tSers,hide:S.hide,tyo:S.tyo,tPct:S.tPct,theme:S.theme,flowRange:S.flowRange,flowView:S.flowView})}
+  assetView:prefs.assetView||'line',assetRange:prefs.assetRange||12,allocView:prefs.allocView||'bar',accViews:Object.assign({invest:'line',pension:'line',realty:'line'},prefs.accViews||{}),sort:prefs.sort||{k:'',d:1},tSers:Array.isArray(prefs.tSers)&&prefs.tSers.length?prefs.tSers.map(String):[String(prefs.tSer||'net')],tLast:'',hide:!!prefs.hide,tyo:prefs.tyo||{},tPct:!!prefs.tPct,ro:false,theme:prefs.theme||'',flowRange:prefs.flowRange==='own'&&!okSpan(prefs.flowOwn)?6:prefs.flowRange||6,flowOwn:okSpan(prefs.flowOwn),ratRange:prefs.ratRange==='own'&&!okSpan(prefs.ratOwn)?12:prefs.ratRange||12,ratOwn:okSpan(prefs.ratOwn),ratView:prefs.ratView==='line'?'line':'bar',ratMa:[3,6,12].includes(prefs.ratMa)?prefs.ratMa:3,rSers:Array.isArray(prefs.rSers)&&prefs.rSers.length?prefs.rSers.map(String):null,rLast:'',flowView:prefs.flowView||'bar',own:'',tyf:{},iw:''};
+function savePrefs(){lsSet('gagyebu-prefs',{user:S.user,assetView:S.assetView,assetRange:S.assetRange,allocView:S.allocView,accViews:S.accViews,sort:S.sort,tSers:S.tSers,hide:S.hide,tyo:S.tyo,tPct:S.tPct,theme:S.theme,flowRange:S.flowRange,flowOwn:S.flowOwn,flowView:S.flowView,ratRange:S.ratRange,ratOwn:S.ratOwn,ratView:S.ratView,ratMa:S.ratMa,rSers:S.rSers})}
 const uname=u=>(S.settings.users[u==='u2'?1:0]||{}).name||(u==='u2'?'사용자2':'사용자1');
 const oname=o=>o==='joint'?'공동':uname(o);
 const card=id=>S.settings.cards.find(c=>c.id===id);
@@ -1269,7 +1285,7 @@ function importJSON(file){const rd=new FileReader();rd.onload=()=>{let o;try{o=J
 
 /* ---------- render ---------- */
 /* keep sideways scroll across redraws; show the chosen chip fully, with a peek of its neighbour */
-function keepX(L,sx){L.forEach((e,i)=>{const had=sx[i]&&sx[i][0]===e.className;if(had)e.scrollLeft=sx[i][1];if(!e.matches('.chips2'))return;const b=S.tLast?e.querySelector(`[data-v="${S.tLast}"]`):had?null:e.querySelector('[aria-pressed="true"]');S.tLast='';if(!b)return;
+function keepX(L,sx){L.forEach((e,i)=>{const had=sx[i]&&sx[i][0]===e.className;if(had)e.scrollLeft=sx[i][1];if(!e.matches('.chips2'))return;const rc=e.matches('.rc'),q=rc?S.rLast&&`[data-n="${S.rLast}"]`:S.tLast&&`[data-v="${S.tLast}"]`,b=q?e.querySelector(q):had?null:e.querySelector('[aria-pressed="true"]');S[rc?'rLast':'tLast']='';if(!b)return;
   const r=b.getBoundingClientRect(),c=e.getBoundingClientRect(),pk=44;if(r.left<c.left+pk)e.scrollLeft-=c.left+pk-r.left;else if(r.right>c.right-pk)e.scrollLeft+=r.right-c.right+pk})}
 /* who is typing follows the signed-in Google account; settings.who maps account id to u1 or u2 */
 const other=u=>u==='u1'?'u2':'u1';
@@ -1378,7 +1394,7 @@ function liveStep(both,fn){if(!S.ro){fn();return}const c={s:S.settings,m:S.month
 function wentLive(){const w=S.want,l=S.late;S.want='';S.late=false;autoFill();render();if(w)w==='tabAdd'?tabAdd():quickAdd();else if(l)toast('다시 연결됐어요. 이제 입력할 수 있어요')}
 window.GAGYEBU_SHOWN=()=>!!S.ro;window.GAGYEBU_CLEAR=()=>{closeCached();dropCached()};
 const roStop=()=>toast(S.late?'지금은 볼 수만 있어요. 인터넷에 연결되면 입력할 수 있어요':'최신 내용을 확인하고 있어요. 잠깐만 기다려 주세요');
-const LOOK=new Set('opt more goAs goM moreF lessF accTab moreM bill sfind goBal mv pickA own theme ty tyAll tMode aView aRange fRange fView alView iw iwOff tSer tAll tNone pickM pkY pkM search sq sgo hide cmp back fold sort editExp editX closeSheet simLoan simAdd simAll expJSON expCSV simMode accView'.split(' '));
+const LOOK=new Set('opt more goAs goM moreF lessF accTab moreM bill sfind goBal mv pickA own theme ty tyAll tMode aView aRange prd prdOwn prY prM rSer rAll rNone rView rMa fView alView iw iwOff tSer tAll tNone pickM pkY pkM search sq sgo hide cmp back fold sort editExp editX closeSheet simLoan simAdd simAll expJSON expCSV simMode accView'.split(' '));
 function afterDraw(){const o=$('#off');o.hidden=!(S.ro&&S.late);if(S.ro){const d=new Date(S.roT);o.innerHTML=`<b>${navigator.onLine===false?'인터넷이 없어':'연결이 늦어져서'} 마지막으로 본 내용이에요</b><span>${d.getMonth()+1}월 ${d.getDate()}일 ${p2(d.getHours())}:${p2(d.getMinutes())} 기준 · 보기만 돼요</span>`;for(const e of document.querySelectorAll('#main [data-f],#main .dp,#sheet [data-f],#main #sdDay,#main #sdFrom'))e.disabled=true}else keepCopy()}
 document.addEventListener('click',e=>{if(!S.ro)return;const b=e.target.closest&&e.target.closest('[data-act]');if(b&&!LOOK.has(b.dataset.act)){e.preventDefault();e.stopImmediatePropagation();if(/^(quick|tabAdd)$/.test(b.dataset.act)&&!S.late)S.want=b.dataset.act;roStop()}},true);
 
@@ -1394,13 +1410,13 @@ const FSER=[['inc','수입',INC],['use','쓴 돈',CATC.living],['save','저축/�
 const FLN=[...FSER,['rest','남은 돈','var(--ink)']];
 /* every month up to now that has something in it */
 function flowAll(F=flows()){const has1=new Map();for(const k of Object.keys(S.months))if(k<=S.cur){const A=agg(k,F);if(A.income||A.spend||A.loan)has1.set(k,{inc:A.income,use:A.c.fixed+A.c.living+A.c.allow,save:A.c.save,loan:A.loan,rest:A.rest,out:A.spend+A.loan})}return has1}
-function flowMonths(has1=flowAll()){const ks=[...has1.keys()].sort();if(!ks.length)return[];let a=S.flowRange==='all'?ks[0]:addMon(S.cur,-(S.flowRange-1));if(a<ks[0])a=ks[0];const out=[];for(let k=a;k<=S.cur;k=addMon(k,1))out.push([k,has1.get(k)||null]);return out}
+const flowMonths=(has1=flowAll())=>spanMonths(has1,'flow');
 function drawFlow(){const s=$('#mSvg');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=flowMonths(),n=L.length;if(!n)return;
-  const ln=S.flowView==='line',few=ln&&L.filter(x=>x[1]).length<2,fg=$('#mFig'),old=fg.querySelector('.empty');if(old)old.remove();if(few){s.innerHTML='';const e=document.createElement('div');e.className='empty';e.textContent='두 달 이상 쌓이면 선이 그려져요.';fg.appendChild(e);return}
+  const ln=S.flowView==='line',nm=L.filter(x=>x[1]).length,few=!nm||ln&&nm<2,fg=$('#mFig'),old=fg.querySelector('.empty');if(old)old.remove();if(few){s.innerHTML='';const e=document.createElement('div');e.className='empty';e.textContent=!nm?'이 기간에는 기록이 없어요.':`두 달 이상 ${isOwn('flow')?'고르면':'쌓이면'} 선이 그려져요.`;fg.appendChild(e);return}
   let mx=Math.max(1,...L.map(x=>x[1]?Math.max(x[1].inc,x[1].out):0)),mn=ln?Math.min(0,...L.map(x=>x[1]?x[1].rest:0)):0;if(ln)mx=Math.max(1,...L.flatMap(x=>x[1]?FLN.map(f=>x[1][f[0]]):[]));const st=niceStep((mx-mn)/4);mx=Math.ceil(mx/st)*st;mn=Math.floor(mn/st)*st;let lw=0;for(let v=mn;v<=mx+st/2;v+=st)lw=Math.max(lw,fmtAxis(v,st).length);
   const X0=Math.round(lw*7.6+14),R=14,T=12,B=28,bw=(W-X0-R)/n,x=i=>X0+bw*(i+.5),y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn)),w=Math.max(4,Math.min(26,bw*.34)),gap=Math.min(4,Math.max(1.5,bw*.05));
   let g='';for(let v=mn;v<=mx+st/2;v+=st)g+=`<line x1="${X0}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'var(--line)':'var(--axis)'}"/><text x="${X0-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--sub)">${fmtAxis(v,st)}</text>`;
-  const every=Math.max(1,Math.ceil(n/Math.floor((W-X0-R)/(W<520?40:54))));L.forEach(([k],i)=>{if(i%every===0)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--sub)">${mAxis(k)}</text>`});
+  const lab=xEvery(L,W-X0-R,W<520?40:54);L.forEach(([k],i)=>{if(lab(i))g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--sub)">${mAxis(k)}</text>`});
   const bar=(l,a,b,c)=>b>a?`<rect x="${l}" y="${y(b)}" width="${w}" height="${Math.max(.8,y(a)-y(b)-1.2)}" rx="2.500" fill="${c}"/>`:'';
   if(ln)for(const [k,,c] of [...FLN]){let d='',pen=false,dots='';L.forEach(([,m],i)=>{if(!m){pen=false;return}d+=(pen?'L':'M')+x(i)+','+y(m[k]);if(!pen&&!(L[i+1]&&L[i+1][1])||n<=24&&W>=520)dots+=`<circle cx="${x(i)}" cy="${y(m[k])}" r="3.500" fill="${c}" stroke="var(--card)" stroke-width="1.500"/>`;pen=true});g+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${k==='rest'?2.75:2.25}" stroke-linejoin="round" stroke-linecap="round"/>`+dots}
   else L.forEach(([,m],i)=>{if(!m)return;const l=x(i)-gap/2-w,r=x(i)+gap/2;g+=bar(l,0,m.inc,FSER[0][2]);let a=0;for(const [k,,c] of FSER.slice(1)){g+=bar(r,a,a+m[k],c);a+=m[k]}});
@@ -1520,7 +1536,7 @@ function render(){if(pressing){owedDraw=3;return}owedDraw=0;needRender=false;hid
   const a=document.activeElement,bk=btnKey(a),fa=a&&a.dataset&&a.dataset.pre?'pre':'f',fk=a&&a.dataset&&a.dataset[fa],fs=fk&&a.closest('#sheet'),sel=a&&a.selectionStart!=null&&a.type!=='date'&&a.type!=='month'?[a.selectionStart,a.selectionEnd]:null;
   const SX='.chips2,.scroll',sx=S.rt===S.tab+S.sub?[...main.querySelectorAll(SX)].map(e=>[e.className,e.scrollLeft]):[];S.rt=S.tab+S.sub;
   const pageHTML=S.tab==='dash'?dashHTML(F):S.tab==='input'?renderInput(F):S.tab==='assets'?(S.sub?detailHTML(S.sub):phoneAssets()):renderSetup();preDraw=true;main.innerHTML=pageHTML;preDraw=false;
-  if(S.tab==='dash'){const s=$('#aSvg');if(s)observe(s,drawAssets);const f=$('#mSvg');if(f)observe(f,drawFlow)}if(S.tab==='dash'||S.tab==='assets'){for(const c of document.querySelectorAll('svg[data-chart]'))observe(c,()=>drawAcc(c))}
+  if(S.tab==='dash'){const s=$('#aSvg');if(s)observe(s,drawAssets);const f=$('#mSvg');if(f)observe(f,drawFlow);const r=$('#rSvg');if(r)observe(r,drawRat)}if(S.tab==='dash'||S.tab==='assets'){for(const c of document.querySelectorAll('svg[data-chart]'))observe(c,()=>drawAcc(c))}
   if(S.tab==='input'||S.tab==='setup')phoneSub(main,F);phoneTables(main);balance(main);phoneFrame();renderSheet();afterDraw();keepX([...main.querySelectorAll(SX)],sx);
   if(fk){const e=$(fs?'#sheet':'#main').querySelector(`[data-${fa}="${CSS.escape(fk)}"]`);if(e){e.focus();if(sel)try{e.setSelectionRange(sel[0],sel[1])}catch(_){}}}else if(bk&&document.activeElement===document.body){const e=[...main.querySelectorAll(bk)].find(x=>x.getClientRects().length);if(e)e.focus({preventScroll:true})}}
 let fday='';function autoFill(){fday=today();if(S.ro)return 0;sweepLast();fixDates();const n=fillRecur(),b=fillBase(),q=fillLoans();if(n||b||q)setTimeout(()=>toast(`${[b?'지난달 기본급':'',n?`매달 나가는 돈 ${n}개`:'',q?`대출 상환 ${q}개`:''].filter(Boolean).join(', ')}${n||q?'를':'을'} 자동으로 넣었어요`),300);return n+b+q}
@@ -1602,7 +1618,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act],#prev
   case'ty':{const o=tyO(),n={...o,[b.dataset.k]:!o[b.dataset.k]};if(S.own)S.tyf=n;else S.tyo=n;tySync();break}
   case'tyAll':{const o=!tyKeys().every(k=>tyO()[k]),n=Object.fromEntries(tyKeys().map(k=>[k,o]));if(S.own)S.tyf=n;else S.tyo=n;tySync();break}
   case'tMode':S.tPct=b.dataset.v==='pct';savePrefs();render();break;
-  case'fRange':S.flowRange=b.dataset.v==='all'?'all':+b.dataset.v;savePrefs();render();break;
+  case'prd':S[b.dataset.k+'Range']=b.dataset.v==='all'?'all':+b.dataset.v;savePrefs();render();break;
+  case'prdOwn':openRange(b.dataset.k);break;
+  case'prY':S.pr.y=+b.dataset.y;rangeDraw(`[data-act=prY][aria-label="${b.getAttribute('aria-label')}"]`);break;
+  case'prM':rangePick(b.dataset.m);break;
+  case'rSer':{const n=b.dataset.n,C=ratSel(ratItems(ratAll())).map(x=>x[0]);S.rSers=C.includes(n)?C.filter(x=>x!==n):[...C,n];S.rLast=n;savePrefs();render();break}
+  case'rAll':case'rNone':S.rSers=a==='rAll'?ratItems(ratAll()).map(x=>x[0]):[];savePrefs();render();break;
+  case'rView':S.ratView=b.dataset.v;savePrefs();render();break;
+  case'rMa':S.ratMa=+b.dataset.v;savePrefs();render();break;
   case'fView':S.flowView=b.dataset.v;savePrefs();render();break;
   case'aView':S.assetView=b.dataset.v;savePrefs();render();break;
   case'aRange':S.assetRange=b.dataset.v==='all'?'all':+b.dataset.v;savePrefs();render();break;
@@ -1687,7 +1710,8 @@ const it=o=>{const t=o.href?'a':o.act?'button':'div';return`<${t} class="it ${o.
 const RANGES=[[6,'6개월'],[12,'1년'],['all','전체']],SHAPES=[['line','꺾은선'],['bar','막대']],RINGS=[['bar','막대'],['donut','도넛']];
 const OPTS={flow:()=>['수입 배분',[['모양',segHTML('alView',S.allocView,RINGS,'모양')]]],
   net:()=>['순자산 그래프',[['모양',segHTML('aView',S.assetView,SHAPES,'모양')],['기간',segHTML('aRange',S.assetRange,RANGES,'기간')],...(S.assetView==='line'?[['값',segHTML('tMode',S.tPct?'pct':'won',[['won','금액'],['pct','변화율']],'값')],['항목','<span class="two3"><button class="mini" data-act="tAll">전체 선택</button><button class="mini" data-act="tNone">전체 해제</button></span>']]:[])]],
-  mflow:()=>['월별 흐름 그래프',[['모양',segHTML('fView',S.flowView,SHAPES,'모양')],['기간',segHTML('fRange',S.flowRange,RANGES,'기간')]]],
+  mflow:()=>['월별 흐름 그래프',[['모양',segHTML('fView',S.flowView,SHAPES,'모양')]]],
+  rat:()=>['수입 대비 비율 그래프',[['모양',segHTML('rView',S.ratView,SHAPES,'모양')],['이동평균',segHTML('rMa',S.ratMa,[[3,'3개월'],[6,'6개월'],[12,'12개월']],'이동평균')],['항목','<span class="two3"><button class="mini" data-act="rAll">전체 선택</button><button class="mini" data-act="rNone">전체 해제</button></span>']]],
   acc:()=>[`${ATN[S.sub]} 그래프`,[['모양',segHTML('accView',S.accViews[S.sub]||'line',SHAPES,'모양')],['기간',segHTML('aRange',S.assetRange,RANGES,'기간')]]]};
 const optHTML=k=>OPTS[k]()[1].map(([n,s])=>`<div class="op"><span>${n}</span>${s}</div>`).join('');
 function openOpt(k){S.opt=k;modal(OPTS[k]()[0],`<div id="optb">${optHTML(k)}</div>`,[['닫기',null,true]])}
@@ -2169,16 +2193,16 @@ function netHTML(M){const L=lastSnap(M);if(!L)return`<div class="pc net wide">${
 /* the month that is still running is not a fair month to compare with */
 const going=M=>M===ledgerOf(today())&&today()<pEnd(M)&&!(((S.months[M]||{}).closed||{}).at);
 const manS=n=>!S.hide&&n>=1e8?+(n/1e8).toFixed(2)+'억':manwon(n).replace(/만원$/,'만');
-function mflowHTML(F){const has1=flowAll(F),L=flowMonths(has1),D=L.filter(x=>x[1]),now=S.cur;if(!D.length)return`<div class="pc mflow">${chead('월별 흐름')}<h2 class="ask">수입과 지출을 넣으면 달마다 비교해요</h2>${linkBtn('#input-income','수입 넣기')}</div>`;
-  const run=going(now)&&D[D.length-1][0]===now,fin=run?D.slice(0,-1):D,X=fin.length?fin:D,v=Math.round(X.reduce((a,x)=>a+x[1].rest,0)/X.length),w=v<0?'모자란 돈':'남은 돈';
-  const sub=X.length>1?`한 달 평균 ${w} · ${run?'이번 달 빼고 ':'최근 '}${X.length}개월`:fin.length?`${mName(X[0][0])}에 ${w}`:`${mShort(now)}에 지금까지 ${w}`;
-  const all=[...has1].sort((a,b)=>a[0]<b[0]?1:-1),R=all.length&&all[0][0]===now?all:[[now,null],...all],base=MOB?3:6,n=Math.max(base,S.fn||0);
+function mflowHTML(F){const has1=flowAll(F),L=flowMonths(has1),D=L.filter(x=>x[1]),now=S.cur;if(!has1.size)return`<div class="pc mflow">${chead('월별 흐름')}<h2 class="ask">수입과 지출을 넣으면 달마다 비교해요</h2>${linkBtn('#input-income','수입 넣기')}</div>`;
+  const run=going(now)&&D.length>0&&D[D.length-1][0]===now,fin=run?D.slice(0,-1):D,X=fin.length?fin:D,v=X.length?Math.round(X.reduce((a,x)=>a+x[1].rest,0)/X.length):0,w=v<0?'모자란 돈':'남은 돈';
+  const sub=!X.length?'이 기간에는 기록이 없어요':X.length>1?`한 달 평균 ${w} · ${perEnd('flow',run,X.length)}`:fin.length?`${mName(X[0][0])}에 ${w}`:`${mShort(now)}에 지금까지 ${w}`;
+  const all=[...has1].sort((a,b)=>a[0]<b[0]?1:-1),R=isOwn('flow')?[...D].reverse():all.length&&all[0][0]===now?all:[[now,null],...all],base=MOB?3:6,n=Math.max(base,S.fn||0);
   const tag=k=>k===now?'<em>이번 달</em>':'',row=([k,m])=>`<a class="fr1" href="#input" data-act="goM" data-m="${k}"><span class="fm"><b>${mName(k)}${tag(k)}</b>${MOB?`<small>${m?`수입 ${manS(m.inc)} · 나간 돈 ${manS(m.out)}`:'아직 기록이 없어요'}</small>`:''}</span>${MOB?'':m?`<span${m.inc?' class="inc"':''}>${won(m.inc)}</span><span>${won(m.out)}</span>`:'<span class="na">없음</span><span class="na">없음</span>'}${m?`<b class="fv${m.rest<0?' dn':''}">${won(m.rest)}</b>`:`<b class="fv go">넣기</b>`}<i class="ch"></i></a>`;
-  return`<div class="pc mflow">${chead('월별 흐름',dot3('mflow','월별 흐름'))}<div class="big${v<0?' dn':''}">${won(Math.abs(v))}</div><p>${sub}</p>
+  return`<div class="pc mflow">${chead('월별 흐름',`<span class="hbx">${MOB?'':perSeg('flow')}${dot3('mflow','월별 흐름')}</span>`)}<div class="big${v<0?' dn':''}">${X.length?won(Math.abs(v)):'–'}</div><p>${sub}</p>
    <div class="legend">${(S.flowView==='line'?FLN:FSER).map(([,nm,c])=>`<span><i class="sw ${S.flowView==='line'?'ln':''}" style="background:${c}"></i>${nm}</span>`).join('')}</div>
-   <div class="fig" id="mFig"><svg id="mSvg" role="img" aria-label="월별 수입과 나간 돈"></svg></div>
-   <div class="frs"><div class="frh">${MOB?'<span>남은 돈</span>':'<span>월</span><span>수입</span><span>나간 돈</span><span>남은 돈</span><i></i>'}</div>${R.slice(0,n).map(row).join('')}</div>${R.length>n?'<button class="lkb mo" data-act="moreF">지난달 더 보기</button>':n>base&&R.length>base?'<button class="lkb mo" data-act="lessF">접기</button>':''}</div>`}
-function dashHTML(F){const M=S.cur;return`<section class="band dash"><div class="dg">${closeBanner(M,F)}${netHTML(M)}${mflowHTML(F)}${lastSnap(M)?trendHTML():''}</div></section>`}
+   <div class="fig" id="mFig"><svg id="mSvg" role="img" aria-label="월별 수입과 나간 돈"></svg></div>${MOB?perSeg('flow'):''}
+   ${R.length?`<div class="frs"><div class="frh">${MOB?'<span>남은 돈</span>':'<span>월</span><span>수입</span><span>나간 돈</span><span>남은 돈</span><i></i>'}</div>${R.slice(0,n).map(row).join('')}</div>`:''}${R.length>n?'<button class="lkb mo" data-act="moreF">지난달 더 보기</button>':n>base&&R.length>base?'<button class="lkb mo" data-act="lessF">접기</button>':''}</div>`}
+function dashHTML(F){const M=S.cur;return`<section class="band dash"><div class="dg">${closeBanner(M,F)}${netHTML(M)}${mflowHTML(F)}${ratHTML(F)}${lastSnap(M)?trendHTML():''}</div></section>`}
 const openMonth=M=>{hideTip();S.cur=M;S.as='top';location.hash='#input'};
 /* arriving from a figure on the dashboard: bring that part of the page up under the header */
 function toPart(k){const e=document.querySelector(k==='debt'?'.gt.dbt':'.ast .gt');if(!e)return;const y=e.getBoundingClientRect().top;if(!MOB&&y<innerHeight*.55)return;scrollTo(0,scrollY+y-$('.top').offsetHeight-14)}
@@ -2244,9 +2268,75 @@ function setIw(w){w=S.iw===w?'':w;if(!MOB&&w&&!iwSubs(w,S.cur,flows()).includes(
 /* everyone side by side; pressing a name shows only what is theirs */
 function whoBox(M,F){const n=whoSums(M,F),W=['joint','u1','u2'];if(!S.iw&&!W.some(o=>n[o][0]||n[o][1]))return'';
   const a=wEm(...W.slice(1).map(o=>won(n[o][0]))),b=wEm(...W.map(o=>won(n[o][1]))),m=Math.max(a,b),cell=(t,v,c)=>`<span class="v"><small>${t}</small><b${c&&v?` class="${c}"`:''}>${won(v)}</b></span>`;
-  return`<div class="iwb${m>7?' wd':''}" style="--a:${a};--b:${b};--m:${m};--c:${Math.min(3.2,wEm(...W.map(oname)))}"><div class="iwt"><span>사람별</span><span>수입</span><span>나간 돈</span></div>${W.map(o=>`<button class="iwr" data-act="iw" data-o="${o}" aria-pressed="${S.iw===o}" aria-label="${esc(oname(o))}${o==='joint'?'':`, 수입 ${won(n[o][0])}`}, 나간 돈 ${won(n[o][1])}" title="${S.iw===o?'전체 보기':`${esc(oname(o))} 것만 보기`}" style="--o:${OWNC[o]}"><span class="n"><i aria-hidden="true">${esc(ini(o))}</i><u>${esc(oname(o))}</u></span>${o==='joint'?'':cell('수입',n[o][0],'inc')}${cell('나간 돈',n[o][1])}</button>`).join('')}<div class="iwh">${S.iw?'<button data-act="iwOff">전체 보기</button>':'이름을 누르면 그 사람 것만 보여요'}</div></div>`}
+  return`<div class="iwb${m>7?' wd':''}" style="--a:${a};--b:${b};--m:${m};--c:${Math.min(3.2,wEm(...W.map(oname)))}"><div class="iwt"><span>사람별</span><span>수입</span><span>나간 돈</span></div>${W.map(o=>`<button class="iwr" data-act="iw" data-o="${o}" aria-pressed="${S.iw===o}" title="${S.iw===o?'전체 보기':`${esc(oname(o))} 것만 보기`}" style="--o:${OWNC[o]}"><span class="n"><i aria-hidden="true">${esc(ini(o))}</i><u>${esc(oname(o))}</u></span>${o==='joint'?'':cell('수입',n[o][0],'inc')}${cell('나간 돈',n[o][1])}</button>`).join('')}<div class="iwh">${S.iw?'<button data-act="iwOff">전체 보기</button>':'이름을 누르면 그 사람 것만 보여요'}</div></div>`}
 /* on a page that shows one person: whose it is, and the way back to everyone */
 const iwPill=()=>S.iw?`<button class="iwp" data-act="iwOff" style="--o:${OWNC[S.iw]}" aria-label="${esc(oname(S.iw))} 것만 보는 중. 전체 보기">${esc(oname(S.iw))}<i aria-hidden="true"></i></button>`:'';
+
+/* ---------- which months a chart shows: a preset, everything, or a span picked by hand ---------- */
+const PRD=[[6,'6개월'],[12,'1년'],['all','전체']];
+function okSpan(o){return Array.isArray(o)&&o.length===2&&o.every(x=>/^\d{4}-(0[1-9]|1[0-2])$/.test(x))&&o[0]<=o[1]?o.map(String):null}
+/* a span as short text. The year is left out while both ends are in this year */
+const ownTxt=([a,b],long)=>{const y=today().slice(0,4),t=a.slice(0,4)===y&&b.slice(0,4)===y,f=M=>{const [Y,m]=pm(M),s=String(Y).slice(2);return t?`${m}월`:long?`${s}년 ${m}월`:`${s}.${m}`};return a===b?f(a):`${f(a)}~${f(b)}`};
+/* a span that lies wholly outside what is on record falls back to everything, without forgetting it */
+const isOwn=k=>{const o=S[k+'Own'];return S[k+'Range']==='own'&&!!o&&o[0]<=S.cur&&Object.keys(S.months).some(m=>m<=o[1])};
+function spanMonths(has1,k){const ks=[...has1.keys()].sort();if(!ks.length)return[];const R=S[k+'Range'],O=isOwn(k)?S[k+'Own']:null;let a=O?O[0]:R==='all'||R==='own'?ks[0]:addMon(S.cur,-(R-1)),z=O&&O[1]<S.cur?O[1]:S.cur;if(a<ks[0])a=ks[0];if(a>z)a=z;const out=[];for(let m=a;m<=z;m=addMon(m,1))out.push([m,has1.get(m)||null]);return out}
+/* which months get a label below a chart: as many as fit, and January always among them */
+const xEvery=(L,w,px)=>{const n=L.length,m=Math.ceil(n/Math.max(1,Math.floor(w/px))),e=[1,2,3,4,6,12,24,36,60].find(v=>v>=m)||m,j=L.findIndex(x=>x[0].endsWith('-01'));return i=>i%e===(j<0?0:j%e)};
+const perSeg=k=>`<span class="seg prd" role="group" aria-label="기간">${PRD.map(([v,n])=>`<button data-act="prd" data-k="${k}" data-v="${v}" aria-pressed="${String(S[k+'Range'])===String(v)||v==='all'&&S[k+'Range']==='own'&&!isOwn(k)}">${n}</button>`).join('')}<button data-act="prdOwn" data-k="${k}" aria-pressed="${isOwn(k)}" aria-haspopup="dialog" title="기간 직접 지정">${isOwn(k)?ownTxt(S[k+'Own']):'직접 지정'}</button></span>`;
+const perEnd=(k,run,n)=>run?`이번 달 빼고 ${n}개월`:isOwn(k)?ownTxt(S[k+'Own'],true):`최근 ${n}개월`;
+/* press the first month, then the last one */
+function openRange(k){const h=flowAll(),ks=[...h.keys()].sort(),L=spanMonths(h,k),O=S[k+'Own'];S.pr={k,lo:ks[0]||S.cur,a:O?O[0]:L.length?L[0][0]:S.cur,b:O?O[1]:S.cur};if(S.pr.b>S.cur)S.pr.b=S.cur;if(S.pr.a<S.pr.lo)S.pr.a=S.pr.lo;if(S.pr.a>S.pr.b)S.pr.a=S.pr.b;S.pr.y=pm(S.pr.b)[0];
+  modal('기간 직접 지정',`<div id="pr">${rangeHTML()}</div>`,[['취소',null],['적용',()=>{const P=S.pr;if(!P.b){toast('끝 달도 눌러 주세요');return false}S[k+'Own']=[P.a,P.b];S[k+'Range']='own';savePrefs();$('#modal').style.display='none';render()},true]])}
+function rangeHTML(){const P=S.pr,y=P.y,Y0=pm(P.lo)[0],Y1=pm(S.cur)[0];
+  return`<p class="prt" aria-live="polite">${P.b?`<b>${P.a===P.b?mLabel(P.a):`${mLabel(P.a)} ~ ${mLabel(P.b)}`}</b><span>${mDiff(P.a,P.b)+1}개월</span>`:`<b>${mLabel(P.a)} ~</b><span>끝 달을 눌러 주세요</span>`}</p>
+  <div class="pky"><button class="ib" data-act="prY" data-y="${y-1}" aria-label="이전 해" ${y<=Y0?'disabled':''}>‹</button><b aria-live="polite">${y}년</b><button class="ib" data-act="prY" data-y="${y+1}" aria-label="다음 해" ${y>=Y1?'disabled':''}>›</button></div>
+  <div class="pkg prg">${[...Array(12)].map((_,i)=>{const M=`${y}-${String(i+1).padStart(2,'0')}`,end=M===P.a||M===P.b,mid=P.b&&M>P.a&&M<P.b;return`<button data-act="prM" data-m="${M}" class="${mid?'in':''}" aria-pressed="${!!(end||mid)}" aria-label="${mLabel(M)}"${M<P.lo||M>S.cur?' disabled':''}>${i+1}월</button>`}).join('')}</div>
+  <p class="pkn">시작 달과 끝 달을 차례로 눌러 주세요.</p>`}
+function rangeDraw(q){$('#pr').innerHTML=rangeHTML();let e=document.querySelector('#pr '+q);if(e&&e.disabled)e=document.querySelector('#pr button:not(:disabled)');if(e)e.focus()}
+function rangePick(M){const P=S.pr;if(P.b){P.a=M;P.b=''}else{P.b=M;if(P.b<P.a)[P.a,P.b]=[P.b,P.a]}rangeDraw(`[data-m="${M}"]`)}
+
+/* ---------- share of the month's income ---------- */
+/* spending in shades of one family, saving in the colours its accounts have in the net worth chart beside it */
+const RIT=[['fixed','고정비','var(--k8)'],['living','생활비',CATC.living],['allow','용돈','var(--k9)'],['savings','적금',TC.savings],['invest','투자',TC.invest],['pension','연금',TC.pension],['etc','그 외 저축','var(--k7)'],['loan','대출 상환',DEBT]],RSV=['savings','invest','pension'];
+/* saving is told apart by the kind of account it goes into */
+const svKind=r=>{const t=(acct(r.toAcc)||{}).type;return RSV.includes(t)?t:'etc'};
+/* every month up to now: its income and what went to each item */
+function ratAll(F=flows()){const R=new Map([...flowAll(F)].map(([k,m])=>[k,{inc:m.inc,loan:m.loan}]));for(const f of F){const m=R.get(f.m);if(!m||!CATN[f.cat])continue;const i=f.cat==='save'?svKind(f.r):f.cat;m[i]=(m[i]||0)+f.amt}return R}
+const ratItems=R=>{const st=S.settings,any=k=>[...R.values()].some(m=>m[k]);return RIT.filter(([k])=>RSV.includes(k)?st.accounts.some(a=>a.type===k)||any(k):k==='loan'?st.loans.length>0||any(k):k!=='etc'||any(k))};
+const ratSel=IT=>{const w=S.rSers||['savings','invest'],L=IT.filter(x=>w.includes(x[0]));if(L.length||S.rSers&&!S.rSers.length)return L;const D=IT.filter(x=>x[0]==='savings'||x[0]==='invest');return D.length?D:IT.filter(x=>x[0]==='living')};
+const ratOf=(m,K)=>m&&m.inc>0?K.reduce((a,k)=>a+(m[k]||0),0)/m.inc*100:null;
+const mean=L=>L.length?L.reduce((a,x)=>a+x,0)/L.length:null;
+/* the running month has its income but not yet all of its spending, so no average counts it */
+const ratFin=V=>{const f=going(S.cur)?V.filter(x=>x[0]!==S.cur):V;return f.length?f:V};
+const ratDone=(R,K)=>ratFin([...R.keys()].sort().map(k=>[k,ratOf(R.get(k),K)]).filter(x=>x[1]!=null));
+/* moving average over the last n months, from the month where n months are on record */
+function ratMA(D,n){const m=new Map(D),out=new Map();if(D.length)for(const [k] of D){if(k<addMon(D[0][0],n-1))continue;const w=[];for(let i=0;i<n;i++){const v=m.get(addMon(k,-i));if(v!=null)w.push(v)}if(w.length>n/2)out.set(k,mean(w))}return out}
+const pctR=v=>v==null?'–':v.toLocaleString('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+function ratHTML(F){const R=ratAll(F);if(!R.size)return'';const IT=ratItems(R),SL=ratSel(IT),K=SL.map(x=>x[0]),L=spanMonths(R,'rat'),V=L.map(x=>[x[0],ratOf(x[1],K)]).filter(x=>x[1]!=null),X=ratFin(V),run=X.length<V.length,D=ratDone(R,K),MA=ratMA(D,S.ratMa),ln=S.ratView==='line';
+  const sub=!K.length?'보고 싶은 항목을 눌러 주세요':!X.length?'이 기간에는 수입이 없어요':X.length>1?`한 달 평균 · ${perEnd('rat',run,X.length)}`:X[0][0]===S.cur&&going(S.cur)?'이번 달 지금까지':mName(X[0][0]);
+  return`<div class="pc rat">${chead('수입 대비 비율',`<span class="hbx">${MOB?'':perSeg('rat')}${dot3('rat','수입 대비 비율')}</span>`)}<div class="big">${K.length?pctR(mean(X.map(x=>x[1]))):'&nbsp;'}</div><p>${sub}</p>
+   <div class="chips2 rc" role="group" aria-label="비율을 볼 항목">${IT.map(([k,n,c])=>`<button data-act="rSer" data-n="${k}" aria-pressed="${K.includes(k)}" style="--c:${c}">${n}</button>`).join('')}</div>
+   <div class="fig" id="rFig"><svg id="rSvg" role="img" aria-label="${esc(`${SL.map(x=>x[1]).join(', ')} 수입 대비 비율. ${V.slice(-24).map(x=>`${mLabel(x[0])} ${pctR(x[1])}`).join(', ')}`)}"></svg></div>
+   <div class="legend">${K.length&&V.length?`${ln&&K.length>1?'<span><i class="sw" style="background:color-mix(in srgb,var(--ink) 14%,var(--card))"></i>합계</span>':''}${L.some(x=>MA.has(x[0]))?`<span><i class="sw ln" style="background:var(--ink)"></i>${S.ratMa}개월 이동평균</span>`:`<span>이동평균은 지난달까지 ${S.ratMa}개월이 쌓이면 보여요</span>`}<span><i class="sw ln ds"></i>전체 평균 ${pctR(mean(D.map(x=>x[1])))}</span>`:''}</div>${MOB?perSeg('rat'):''}</div>`}
+function drawRat(){const s=$('#rSvg');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;const fg=$('#rFig'),old=fg.querySelector('.empty');if(old)old.remove();
+  const R=ratAll(),SL=ratSel(ratItems(R)),K=SL.map(x=>x[0]),L=spanMonths(R,'rat'),n=L.length,V=L.map(x=>ratOf(x[1],K)),ln=S.ratView==='line',no=!K.length;
+  if(no||!V.some(v=>v!=null)){s.innerHTML='';const e=document.createElement('div');e.className='empty';e.textContent=no?'위에서 보고 싶은 항목을 눌러 주세요. 여러 개를 함께 볼 수 있어요.':'수입을 넣은 달부터 비율이 보여요.';fg.appendChild(e);return}
+  const D=ratDone(R,K),MA=ratMA(D,S.ratMa),av=mean(D.map(x=>x[1])),run=going(S.cur),top=Math.max(av||0,...V.map(v=>v||0),...L.map(x=>MA.get(x[0])||0))||1,st=niceStep(top/4),dg=st<1?1:0,mx=Math.ceil(top/st-1e-9)*st,ax=v=>v.toFixed(dg)+'%';
+  const X0=Math.round(ax(mx).length*7.6+14),Rt=14,T=12,B=28,bw=(W-X0-Rt)/n,x=i=>X0+bw*(i+.5),y=v=>T+(H-T-B)*(1-v/mx),w=Math.max(4,Math.min(34,bw*.56)),f1=v=>v.toFixed(1);
+  let g='';for(let v=0;v<=mx+st/2;v+=st)g+=`<line x1="${X0}" x2="${W-Rt}" y1="${f1(y(v))}" y2="${f1(y(v))}" stroke="${v?'var(--line)':'var(--axis)'}"/><text x="${X0-8}" y="${f1(y(v)+4)}" text-anchor="end" font-size="12" fill="var(--sub)">${ax(v)}</text>`;
+  const lab=xEvery(L,W-X0-Rt,W<520?40:54);L.forEach(([k],i)=>{if(lab(i))g+=`<text x="${f1(x(i))}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--sub)">${mAxis(k)}</text>`});
+  const box=(i,a,b,c)=>b>a?`<rect x="${f1(x(i)-w/2)}" y="${f1(y(b))}" width="${f1(w)}" height="${f1(Math.max(.8,y(a)-y(b)-1.2))}" rx="2.500" fill="${c}"/>`:'';
+  /* a line breaks where a month has no figure; a month standing alone is a dot, the running month a hollow one */
+  const line=(get,c,sw,dots)=>{let d='',o='';const P=L.map((q,i)=>get(q[0],q[1],i));P.forEach((v,i)=>{if(v==null)return;const a=P[i-1]!=null,b=P[i+1]!=null;d+=(a?'L':'M')+f1(x(i))+','+f1(y(v));if(!a&&!b||dots){const h=dots&&run&&L[i][0]===S.cur;o+=`<circle cx="${f1(x(i))}" cy="${f1(y(v))}" r="${dots?3.5:3}" fill="${h?'var(--card)':c}" stroke="${h?c:'var(--card)'}" stroke-width="${h?2:1.5}"/>`}});return`<path d="${d}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>`+o};
+  L.forEach(([k,m],i)=>{if(V[i]==null)return;let a=0,h='';if(ln)h=K.length>1?box(i,0,V[i],'color-mix(in srgb,var(--ink) 9%,var(--card))'):'';else for(const [q,,c] of SL){const v=(m[q]||0)/m.inc*100;h+=box(i,a,a+v,c);a+=v}g+=run&&k===S.cur?`<g opacity=".45">${h}</g>`:h});
+  if(ln)for(const [q,,c] of SL)g+=line((k,m)=>m&&m.inc>0?(m[q]||0)/m.inc*100:null,c,2.25,n<=24&&W/n>=22);
+  if(av!=null){const q=`x1="${X0}" x2="${W-Rt}" y1="${f1(y(av))}" y2="${f1(y(av))}"`;g+=`<line ${q} stroke="var(--card)" stroke-width="4.500" opacity=".7"/><line class="av" ${q} stroke="var(--ink)" stroke-width="1.75" stroke-dasharray="6 4"/>`}
+  if(L.some(q=>MA.has(q[0])))g+=`<g class="ma"><g opacity=".85">${line(k=>MA.get(k)??null,'var(--card)',5.5)}</g>${line(k=>MA.get(k)??null,'var(--ink)',2.5)}</g>`;
+  s.innerHTML=`<rect class="xh" y="${T}" width="${bw}" height="${H-T-B}" fill="var(--ink)" opacity=".05" rx="6" style="display:none"/>`+g+`<rect class="hit" x="${X0}" y="${T}" width="${W-X0-Rt}" height="${H-T-B}" fill="transparent"/>`;
+  const hit=s.querySelector('.hit'),xh=s.querySelector('.xh'),row=(c,a,b,p,q='',t='span')=>`<div class="r${q}"><${t}>${c}${a}</${t}><${t}>${b}<em class="tpc">${p}</em></${t}></div>`;
+  hit.onpointerdown=hit.onpointermove=e=>{S.tipOn=hit;const b=s.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.floor((e.clientX-b.left-X0)/bw))),[k,m]=L[i],ma=MA.get(k),now=run&&k===S.cur;xh.setAttribute('x',X0+bw*i);xh.style.display='';
+    showTip(`<b>${mLabel(k)}${now?' · 지금까지':''}</b>`+(V[i]!=null?SL.map(([q,nm,c])=>row(tsw(c,ln),nm,pctR((m[q]||0)/m.inc*100),won(m[q]||0))).join('')+(K.length>1?row('','합계',pctR(V[i]),won(K.reduce((a,q)=>a+(m[q]||0),0)),' sep','b'):'')+(ma!=null?row(tsw('var(--ink)',true),`${S.ratMa}개월 이동평균`,pctR(ma),'',' sep'):'')+(av!=null?row('<i class="sw ln ds"></i>','전체 평균',pctR(av),'',ma!=null?'':' sep'):''):`<div>${m?'수입이 없어서 비율이 없어요':'기록 없음'}</div>`),e.clientX,e.clientY)};
+  hit.onpointerleave=e=>{if(e.pointerType!=='mouse')return;xh.style.display='none';if(S.tipOn===hit)hideTip()}}
 
 applyTheme();connect();
 }
