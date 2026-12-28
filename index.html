@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta name="ver" content="e670f12cd2" data-d="2026-12-29">
+<meta name="ver" content="27a3ab4848" data-d="2026-12-29">
 <title>호주머니</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
@@ -892,6 +892,13 @@ a.n3b:active{filter:brightness(.95)}.fr1:active,.al:active{background:color-mix(
 @media(max-width:345px){.rat .mar .prd{grid-column:1/-1}.rat .mar>.pl:not(.seg){display:none}}
 @media(min-width:701px){.dash .chead:has(.prd),.det .chead:has(.prd){flex-wrap:wrap}.dash .chead .hbx,.det .chead .hbx{margin-left:auto}}
 @media(min-width:1001px) and (max-width:1179px){.dash .chead .seg button,.dash .chead .prd button{padding:0 7px}}
+/* ---- a dashboard card says what it is ---- */
+.dash .chead,.dash .trend .chead{margin-bottom:8px}.dash .chead h2{min-width:0;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dash .chead h2 small{margin-left:4px;font-size:14px;font-weight:500;color:var(--sub)}
+.dash .ask{margin:2px 0 14px;font-size:15px;font-weight:500;color:var(--sub)}
+@media(max-width:700px){.dash .chead,.dash .trend .chead{margin-bottom:5px}.dash .chead h2{font-size:18px}}
+@media(min-width:1001px) and (max-width:1279px){.dash .chead .seg button,.dash .chead .prd button{padding:0 8px}}
+@media(min-width:1001px) and (max-width:1179px){.dash .chead h2{font-size:18px}.dash .chead .seg button,.dash .chead .prd button{padding:0 7px}}
+@media(min-width:1001px) and (max-width:1060px){.dash .chead{gap:6px}.dash .chead h2{font-size:17px}.dash .chead .hbx{gap:6px}.dash .chead .seg button,.dash .chead .prd button{padding:0 6px}}
 </style>
 </head>
 <body>
@@ -1715,6 +1722,8 @@ const mName=M=>M.slice(0,4)===today().slice(0,4)?mShort(M):mLabel(M);
 const dLong=D=>`${+D.slice(5,7)}월 ${+D.slice(8,10)}일`;
 const mFar=(m,M)=>Math.abs(mDiff(M,m))>6,mNear=(m,M)=>mFar(m,M)?mLabel(m):mShort(m);
 const chead=(t,r='')=>`<div class="chead"><span class="k">${t}</span>${r}</div>`;
+/* a dashboard card opens with its name, written like the card titles of the other tabs */
+const dhead=(t,r='',s='')=>`<div class="chead"><h2>${t}${s?` <small>${s}</small>`:''}</h2>${r}</div>`;
 /* the choices of a chart stay on its card: its shape at the top right, what the figure means beside the figure, the rest under the chart */
 const shapeSeg=(act,cur,o=SHAPES)=>segHTML(act,cur,o,'모양');
 /* a list row: the figure first, what it is underneath */
@@ -1737,9 +1746,9 @@ function carryNote(M,T){const L=blankAccs(M).filter(a=>!T||a.type===T);if(!L.len
 /* ---------- dashboard ---------- */
 const deltaP=(d,pv)=>d!=null?`<p>${mShort(pv[0])}보다 <span class="${d<0?'dn':d>0?'up':''}">${diffText(d)}</span></p>`:'<p>첫 기록이에요</p>';
 function trendHTML(){const line=S.assetView==='line',SR=TSER(),SL=TSEL(),cur=SL[0]||SR[0],none=line&&!SL.length,have=snapMonths().size;
-  const pts=assetMonths().map(m=>[m,snap(m)]).filter(x=>x[1]),n=pts.length;if(!have)return`<div class="pc trend"><div class="chead"><span class="k">순자산 추이</span></div><p>월말 잔액을 넣으면 달마다 비교해요</p></div>`;const key=line?cur[0]:'net',a=pts[0],z=pts[pts.length-1];const d=n>1?Math.round(z[1][key]-a[1][key]):null,inv=key==='debt',own=isOwn('asset'),past=n&&own&&z[0]<S.cur?`${ownTxt([z[0],z[0]],true)} 말 · `:'',val=line&&have>1?segHTML('tMode',S.tPct?'pct':'won',[['won','금액'],['pct','변화율']],'값'):'',bigr=t=>`<div class="bigr"><div class="big">${t}</div>${MOB?'':val}</div>`;
+  const pts=assetMonths().map(m=>[m,snap(m)]).filter(x=>x[1]),n=pts.length;if(!have)return`<div class="pc trend">${dhead('순자산 추이')}<p>월말 잔액을 넣으면 달마다 비교해요</p></div>`;const key=line?cur[0]:'net',a=pts[0],z=pts[pts.length-1];const d=n>1?Math.round(z[1][key]-a[1][key]):null,inv=key==='debt',own=isOwn('asset'),past=n&&own&&z[0]<S.cur?`${ownTxt([z[0],z[0]],true)} 말 · `:'',val=line&&have>1?segHTML('tMode',S.tPct?'pct':'won',[['won','금액'],['pct','변화율']],'값'):'',bigr=t=>`<div class="bigr"><div class="big">${t}</div>${MOB?'':val}</div>`;
   const gap=pts.length>1?(pm(z[0])[0]-pm(a[0])[0])*12+pm(z[0])[1]-pm(a[0])[1]:0;
-  return`<div class="pc trend">${chead('순자산 추이',MOB&&have<2?'':`<span class="hbx">${shapeSeg('aView',S.assetView)}${MOB||have<2?'':perSeg('asset')}</span>`)}
+  return`<div class="pc trend">${dhead('순자산 추이',MOB&&have<2?'':`<span class="hbx">${shapeSeg('aView',S.assetView)}${MOB||have<2?'':perSeg('asset')}</span>`)}
    ${none?`${bigr('&nbsp;')}<p>보고 싶은 항목을 눌러 주세요</p>`:!n?`${bigr('–')}<p>이 기간에는 기록이 없어요</p>`:`${bigr(line&&S.tPct?(()=>{const v=pctOf(pts.map(x=>x[1]),z[1],key);return v==null?'–':pctTxt(v)})():won(z[1][key]))}<p>${line&&(SL.length>1||key!=='net')?esc(cur[1])+' · ':''}${past}${d!=null?`${spanText(gap)} 동안 <span class="${d===0?'':(d>0)!==inv?'up':'dn'}">${diffText(d)}</span>`:own?'두 달 이상 고르면 변화가 보여요':'기록이 두 달 이상 쌓이면 변화가 보여요'}</p>`}
    ${MOB&&have<2?'</div>':`${line?`<div class="chips2" role="group" aria-label="그래프에 볼 항목"><button class="all" data-act="tAll" aria-pressed="${SL.length===SR.length}" style="--c:var(--ink)">전체</button>${SR.map(([k,n,c])=>`<button data-act="tSer" data-v="${k}" aria-pressed="${S.tSers.includes(k)}" style="--c:${c}">${n}</button>`).join('')}</div>`:`<div class="legend">${[...SR.filter(x=>!/^(net|asset|debt)$/.test(x[0])),...SR.filter(x=>x[0]==='debt')].map(([k,n])=>`<span><i class="sw" style="background:${k==='debt'?DEBT:TC[k]}"></i>${n}</span>`).join('')}<span><i class="sw ln" style="background:var(--ink)"></i>순자산</span></div>`}
    <div class="fig" id="aFig"><svg id="aSvg" role="img" aria-label="월별 자산 추이"></svg></div>${MOB?`<div class="mar">${val?`<span>값</span>${val}`:''}<span class="pl">기간</span>${perSeg('asset')}</div>`:''}</div>`}`}
@@ -2195,18 +2204,18 @@ function preLeave(){for(const k in preTxt){const v=preTxt[k];preTxt[k]='';if(v&&
 const GW={0:.68,1:.43,2:.63,3:.65,4:.68,5:.64,6:.65,7:.58,8:.65,9:.65,',':.34,'.':.34,'-':.46,'•':.43,' ':.22},wEm=(...L)=>Math.max(...L.map(t=>[...t].reduce((a,c)=>a+(GW[c]||.93),.1))).toFixed(2);
 const n3b=(...L)=>`<div class="n3g" style="--w:${wEm(...L.map(o=>o.v))}">${L.map(n3one).join('')}</div>`;
 function n3one(o){const t=o.href?'a':'div';return`<${t} class="n3b"${o.href?` href="${o.href}"`:''}${o.k?` data-act="goAs" data-k="${o.k}"`:''}><b class="${o.cls||''}">${o.v}</b><span>${o.nm}${o.href?'<i class="ch"></i>':''}</span></${t}>`}
-function netHTML(M){const L=lastSnap(M);if(!L)return`<div class="pc net wide">${chead('지금 순자산')}<h2 class="ask">월말 잔액을 넣으면 볼 수 있어요</h2>${linkBtn('#input-bal','월말 잔액 넣기')}</div>`;
+function netHTML(M){const L=lastSnap(M);if(!L)return`<div class="pc net wide">${dhead('지금 순자산')}<h2 class="ask">월말 잔액을 넣으면 볼 수 있어요</h2>${linkBtn('#input-bal','월말 잔액 넣기')}</div>`;
   const [B,n]=L,pv=lastSnapBefore(B),d=pv?Math.round(n.net-pv[1].net):null;
-  return`<div class="pc net wide n3"><div>${chead(`지금 순자산${B!==M?` · ${mShort(B)} 말 기준`:''}`)}<div class="big">${won(n.net)}</div>${deltaP(d,pv)}</div>${n3b({href:'#assets',k:'asset',v:won(n.asset),nm:'자산'},{href:'#assets',k:'debt',v:won(n.debt),nm:'부채'})}${carryNote(B)}</div>`}
+  return`<div class="pc net wide n3"><div>${dhead('지금 순자산','',B!==M?`${mShort(B)} 말 기준`:'')}<div class="big">${won(n.net)}</div>${deltaP(d,pv)}</div>${n3b({href:'#assets',k:'asset',v:won(n.asset),nm:'자산'},{href:'#assets',k:'debt',v:won(n.debt),nm:'부채'})}${carryNote(B)}</div>`}
 /* the month that is still running is not a fair month to compare with */
 const going=M=>M===ledgerOf(today())&&today()<pEnd(M)&&!(((S.months[M]||{}).closed||{}).at);
 const manS=n=>!S.hide&&n>=1e8?+(n/1e8).toFixed(2)+'억':manwon(n).replace(/만원$/,'만');
-function mflowHTML(F){const has1=flowAll(F),L=flowMonths(has1),D=L.filter(x=>x[1]),now=S.cur;if(!has1.size)return`<div class="pc mflow">${chead('월별 흐름')}<h2 class="ask">수입과 지출을 넣으면 달마다 비교해요</h2>${linkBtn('#input-income','수입 넣기')}</div>`;
+function mflowHTML(F){const has1=flowAll(F),L=flowMonths(has1),D=L.filter(x=>x[1]),now=S.cur;if(!has1.size)return`<div class="pc mflow">${dhead('월별 흐름')}<h2 class="ask">수입과 지출을 넣으면 달마다 비교해요</h2>${linkBtn('#input-income','수입 넣기')}</div>`;
   const run=going(now)&&D.length>0&&D[D.length-1][0]===now,fin=run?D.slice(0,-1):D,X=fin.length?fin:D,v=X.length?Math.round(X.reduce((a,x)=>a+x[1].rest,0)/X.length):0,w=v<0?'모자란 돈':'남은 돈';
   const sub=!X.length?'이 기간에는 기록이 없어요':X.length>1?`한 달 평균 ${w} · ${perEnd('flow',run,X.length)}`:fin.length?`${mName(X[0][0])}에 ${w}`:`${mShort(now)}에 지금까지 ${w}`;
   const all=[...has1].sort((a,b)=>a[0]<b[0]?1:-1),R=isOwn('flow')?[...D].reverse():all.length&&all[0][0]===now?all:[[now,null],...all],base=MOB?3:6,n=Math.max(base,S.fn||0);
   const tag=k=>k===now?'<em>이번 달</em>':'',row=([k,m])=>`<a class="fr1" href="#input" data-act="goM" data-m="${k}"><span class="fm"><b>${mName(k)}${tag(k)}</b>${MOB?`<small>${m?`수입 ${manS(m.inc)} · 나간 돈 ${manS(m.out)}`:'아직 기록이 없어요'}</small>`:''}</span>${MOB?'':m?`<span${m.inc?' class="inc"':''}>${won(m.inc)}</span><span>${won(m.out)}</span>`:'<span class="na">없음</span><span class="na">없음</span>'}${m?`<b class="fv${m.rest<0?' dn':''}">${won(m.rest)}</b>`:`<b class="fv go">넣기</b>`}<i class="ch"></i></a>`;
-  return`<div class="pc mflow">${chead('월별 흐름',`<span class="hbx">${shapeSeg('fView',S.flowView)}${MOB?'':perSeg('flow')}</span>`)}<div class="big${v<0?' dn':''}">${X.length?won(Math.abs(v)):'–'}</div><p>${sub}</p>
+  return`<div class="pc mflow">${dhead('월별 흐름',`<span class="hbx">${shapeSeg('fView',S.flowView)}${MOB?'':perSeg('flow')}</span>`)}<div class="big${v<0?' dn':''}">${X.length?won(Math.abs(v)):'–'}</div><p>${sub}</p>
    <div class="legend">${(S.flowView==='line'?FLN:FSER).map(([,nm,c])=>`<span><i class="sw ${S.flowView==='line'?'ln':''}" style="background:${c}"></i>${nm}</span>`).join('')}</div>
    <div class="fig" id="mFig"><svg id="mSvg" role="img" aria-label="월별 수입과 나간 돈"></svg></div>${MOB?perSeg('flow'):''}
    ${R.length?`<div class="frs"><div class="frh">${MOB?'<span>남은 돈</span>':'<span>월</span><span>수입</span><span>나간 돈</span><span>남은 돈</span><i></i>'}</div>${R.slice(0,n).map(row).join('')}</div>`:''}${R.length>n?'<button class="lkb mo" data-act="moreF">지난달 더 보기</button>':n>base&&R.length>base?'<button class="lkb mo" data-act="lessF">접기</button>':''}</div>`}
@@ -2322,7 +2331,7 @@ function ratMA(D,n){const m=new Map(D),out=new Map();if(D.length)for(const [k] o
 const pctR=v=>v==null?'–':v.toLocaleString('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
 function ratHTML(F){const R=ratAll(F);if(!R.size)return'';const IT=ratItems(R),SL=ratSel(IT),K=SL.map(x=>x[0]),L=spanMonths(R,'rat'),V=L.map(x=>[x[0],ratOf(x[1],K)]).filter(x=>x[1]!=null),X=ratFin(V),run=X.length<V.length,D=ratDone(R,K),MA=ratMA(D,S.ratMa),ln=S.ratView==='line',got=K.length>0&&V.length>0;
   const sub=!K.length?'보고 싶은 항목을 눌러 주세요':!X.length?'이 기간에는 수입이 없어요':X.length>1?`한 달 평균 · ${perEnd('rat',run,X.length)}`:X[0][0]===S.cur&&going(S.cur)?'이번 달 지금까지':mName(X[0][0]);
-  return`<div class="pc rat">${chead('수입 대비 비율',`<span class="hbx">${shapeSeg('rView',S.ratView)}${MOB?'':perSeg('rat')}</span>`)}<div class="bigr"><div class="big">${K.length?pctR(mean(X.map(x=>x[1]))):'&nbsp;'}</div>${got?`<span class="avl">${ln&&K.length>1?'<i class="sw" style="background:color-mix(in srgb,var(--ink) 14%,var(--card))"></i>합계 ':''}<i class="sw ln ds"></i>전체 평균 ${pctR(mean(D.map(x=>x[1])))}</span>`:''}</div><p>${sub}</p>
+  return`<div class="pc rat">${dhead('수입 대비 비율',`<span class="hbx">${shapeSeg('rView',S.ratView)}${MOB?'':perSeg('rat')}</span>`)}<div class="bigr"><div class="big">${K.length?pctR(mean(X.map(x=>x[1]))):'&nbsp;'}</div>${got?`<span class="avl">${ln&&K.length>1?'<i class="sw" style="background:color-mix(in srgb,var(--ink) 14%,var(--card))"></i>합계 ':''}<i class="sw ln ds"></i>전체 평균 ${pctR(mean(D.map(x=>x[1])))}</span>`:''}</div><p>${sub}</p>
    <div class="chips2 rc" role="group" aria-label="비율을 볼 항목"><button class="all" data-act="rAll" aria-pressed="${K.length===IT.length}" style="--c:var(--ink)">전체</button>${IT.map(([k,n,c])=>`<button data-act="rSer" data-n="${k}" aria-pressed="${K.includes(k)}" style="--c:${c}">${n}</button>`).join('')}</div>
    <div class="fig" id="rFig"><svg id="rSvg" role="img" aria-label="${esc(`${SL.map(x=>x[1]).join(', ')} 수입 대비 비율. ${V.slice(-24).map(x=>`${mLabel(x[0])} ${pctR(x[1])}`).join(', ')}`)}"></svg></div>
    <div class="mar"><span><i class="sw ln" style="background:var(--ink)"></i>이동평균</span>${segHTML('rMa',S.ratMa,[[3,'3개월'],[6,'6개월'],[12,'12개월']],'이동평균')}${got&&!L.some(x=>MA.has(x[0]))?`<small>지난달까지 ${S.ratMa}개월이 쌓이면 선이 보여요</small>`:''}${MOB?`<span class="pl">기간</span>${perSeg('rat')}`:''}</div></div>`}
