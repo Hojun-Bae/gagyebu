@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta name="ver" content="8979bd8114" data-d="2026-12-29">
+<meta name="ver" content="894411c644" data-d="2026-12-29">
 <title>호주머니</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
@@ -1247,9 +1247,8 @@ const diffText=(d,up=' 늘었어요',dn=' 줄었어요')=>d===0?'변동 없어�
 /* trend: one series at a time on its own scale, or the whole mix as bars */
 const TSER=()=>[['net','순자산','var(--ink)'],['asset','자산',INC],['debt','부채',DEBT],...ATYPES.filter(([k])=>S.settings.accounts.some(a=>a.type===k)).map(([k,n])=>[k,n,TC[k]])];
 const spanText=n=>n%12===0?`${n/12}년`:`${n}개월`;
-/* chosen chart lines in display order; debt is drawn below zero unless it is alone */
+/* chosen chart lines in display order. Debt is drawn above zero like the rest; only net worth takes it off */
 const TSEL=()=>TSER().filter(x=>S.tSers.includes(x[0]));
-const tVal=(d,k,n)=>k==='debt'&&n>1?-d.debt:d[k];
 /* growth since the first month on screen that has a value */
 const pctBase=(D,k)=>{for(const d of D)if(d&&d[k])return d[k];return 0};
 const pctOf=(D,d,k)=>{const b=pctBase(D,k);if(!b||!d[k]&&D.indexOf(d)<D.findIndex(x=>x&&x[k]))return null;return(d[k]-b)/Math.abs(b)*100};
@@ -1381,7 +1380,7 @@ function drawAssets(){const s=$('#aSvg'),fig=$('#aFig');if(!s)return;const W=s.c
   const SL=S.assetView==='line'?TSEL():null,nl=SL?SL.length:0;
   const old=fig.querySelector('.empty');if(old)old.remove();
   const got=ms.filter(m=>snap(m)).length,few=SL&&got===1,no=SL&&!nl&&ms.length,off=ms.length&&!got;if(!ms.length||few||no||off){s.innerHTML='';const e=document.createElement('div');e.className='empty';e.textContent=no?'위에서 보고 싶은 항목을 눌러 주세요. 여러 개를 함께 볼 수 있어요.':off?'이 기간에는 기록이 없어요.':few?isOwn('asset')?'두 달 이상 고르면 그래프가 그려져요.':'다음 달 잔액까지 넣으면 그래프가 그려져요.':'월말 잔액을 넣으면 그래프가 그려져요.';fig.appendChild(e);return}
-  const D=ms.map(m=>snap(m)),pct=!!(SL&&S.tPct),tv=(d,k)=>pct?pctOf(D,d,k):tVal(d,k,nl),fa=(v,st)=>pct?pctTxt(v,st<1?1:0):fmtAxis(v,st);const vals=SL&&!pct?[]:[0];for(const d of D)if(d){if(SL)for(const x of SL){const v=tv(d,x[0]);if(v!=null)vals.push(v)}else vals.push(d.asset,-d.debt,d.net)}
+  const D=ms.map(m=>snap(m)),pct=!!(SL&&S.tPct),tv=(d,k)=>pct?pctOf(D,d,k):d[k],fa=(v,st)=>pct?pctTxt(v,st<1?1:0):fmtAxis(v,st);const vals=SL&&!pct?[]:[0];for(const d of D)if(d){if(SL)for(const x of SL){const v=tv(d,x[0]);if(v!=null)vals.push(v)}else vals.push(d.asset,d.debt,d.net)}
   let mn=Math.min(...vals),mx=Math.max(...vals);const st=niceStep((mx-mn||1)/4);mn=Math.floor(mn/st)*st;mx=Math.ceil(mx/st)*st;if(mx===mn)mx=mn+st;
   const narrow=W<520;let lw=0;for(let v=mn;v<=mx+st/2;v+=st)lw=Math.max(lw,fa(v,st).length);const L=Math.round(lw*7.6+14),R=14,T=12,B=28,n=ms.length,bw=(W-L-R)/n;const x=i=>L+bw*(i+.5),y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn));
   let g='';for(let v=mn;v<=mx+st/2;v+=st){g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'var(--axis)':'var(--line)'}" stroke-width="1"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--sub)">${fa(v,st)}</text>`}
@@ -1389,13 +1388,13 @@ function drawAssets(){const s=$('#aSvg'),fig=$('#aFig');if(!s)return;const W=s.c
   let body='';
   if(S.assetView==='line'){const line=(key,c,w)=>{let d='',pen=false,dots='';D.forEach((s2,i)=>{const tvv=s2&&tv(s2,key);if(tvv==null){pen=false;return}const yy=y(tvv);d+=(pen?'L':'M')+x(i)+','+yy;pen=true;dots+=`<circle cx="${x(i)}" cy="${yy}" r="${nl>3?3.5:4.5}" fill="${c}" stroke="var(--card)" stroke-width="2"/>`});return`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`+(n<=24&&!(narrow&&nl>3)?dots:'')};
     body=[...SL].reverse().map(x=>line(x[0],x[2],nl===1||x[0]==='net'?3:2.25)).join('')}
-  else{const w=Math.max(4,Math.min(34,bw*.62));D.forEach((s2,i)=>{if(!s2)return;let acc=0;for(const [k,,c] of SER.slice(0,5)){const v=s2[k];if(v<=0)continue;const y1=y(acc+v),y0=y(acc);body+=`<rect x="${x(i)-w/2}" y="${y1}" width="${w}" height="${Math.max(0,y0-y1)}" rx="2" fill="${c}" stroke="var(--bg)" stroke-width="1.5"/>`;acc+=v}
-      if(s2.debt>0){const y0=y(0),y1=y(-s2.debt);body+=`<rect x="${x(i)-w/2}" y="${y0}" width="${w}" height="${Math.max(0,y1-y0)}" rx="2" fill="${DEBT}" stroke="var(--bg)" stroke-width="1.5"/>`}});
-    let d='',pen=false;D.forEach((s2,i)=>{if(!s2){pen=false;return}d+=(pen?'L':'M')+x(i)+','+y(s2.net);pen=true});body+=`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>`+D.map((s2,i)=>s2?`<circle cx="${x(i)}" cy="${y(s2.net)}" r="4.5" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>`:'').join('')}
+  else{const two=D.some(d=>d&&d.debt>0),w=two?Math.max(Math.min(2.5,bw/2),Math.min(28,bw*.39)):Math.max(4,Math.min(34,bw*.62)),bar=(X,a,b,c)=>`<rect x="${X}" y="${y(b)}" width="${w}" height="${Math.max(0,y(a)-y(b))}" rx="2" fill="${c}" stroke="var(--card)" stroke-width="${w<5?.5:1.5}"/>`;D.forEach((s2,i)=>{if(!s2)return;let acc=0;for(const [k,,c] of SER.slice(0,5)){const v=s2[k];if(v<=0)continue;body+=bar(x(i)-(two?w:w/2),acc,acc+v,c);acc+=v}
+      if(s2.debt>0)body+=bar(x(i),0,s2.debt,DEBT)});
+    let d='',pen=false;D.forEach((s2,i)=>{if(!s2){pen=false;return}d+=(pen?'L':'M')+x(i)+','+y(s2.net);pen=true});body+=`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>`+D.map((s2,i)=>s2?`<circle cx="${x(i)}" cy="${y(s2.net)}" r="4.5" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/>`:'').join('')}
   s.innerHTML=g+body+`<line id="xh" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="var(--sub)" stroke-width="1" stroke-dasharray="3 3" style="display:none"/><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent" id="hit"/>`;
   const hit=s.querySelector('#hit'),xh=s.querySelector('#xh');
   hit.onpointerdown=hit.onpointermove=e=>{S.tipOn=hit;const r=s.getBoundingClientRect();const i=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r.left-L)/bw)));xh.setAttribute('x1',x(i));xh.setAttribute('x2',x(i));xh.style.display='';const s2=D[i];
-    const tp=k=>{const v=s2&&pctOf(D,s2,k);return v==null?'–':pctTxt(v)};showTip(`<b>${mLabel(ms[i])}${pct?' · 변화율':''}</b>`+(s2?SER.map(([k,nm,c])=>`<div class="r"><span>${tsw(c,S.assetView==='line')}${nm}</span><span>${won(s2[k])}<em class="tpc">${pct?tp(k):s2.asset?(s2[k]/s2.asset*100).toFixed(1)+'%':''}</em></span></div>`).join('')+`<div class="r sep"><span>${S.assetView==='line'?tsw(INC,true):''}전체 자산</span><span>${won(s2.asset)}<em class="tpc">${pct?tp('asset'):'100.0%'}</em></span></div>`+`<div class="r"><b>${tsw('var(--ink)',true)}순자산</b><b>${won(s2.net)}${pct?`<em class="tpc">${tp('net')}</em>`:''}</b></div>`:'<div>기록 없음</div>'),e.clientX,e.clientY)};
+    const tp=k=>{const v=s2&&pctOf(D,s2,k);return v==null?'–':pctTxt(v)};showTip(`<b>${mLabel(ms[i])}${pct?' · 변화율':''}</b>`+(s2?SER.map(([k,nm,c])=>`<div class="r"><span>${tsw(c,S.assetView==='line')}${nm}</span><span>${won(s2[k])}<em class="tpc">${pct?tp(k):s2.asset?(s2[k]/s2.asset*100).toFixed(1)+'%':''}</em></span></div>`).join('')+`<div class="r sep"><span>${S.assetView==='line'?tsw(INC,true):''}전체 자산</span><span>${won(s2.asset)}<em class="tpc">${pct?tp('asset'):'100.0%'}</em></span></div>`+`<div class="r"><b>${S.assetView==='line'?tsw('var(--ink)',true):'<i class="sw ln ds"></i>'}순자산</b><b>${won(s2.net)}${pct?`<em class="tpc">${tp('net')}</em>`:''}</b></div>`:'<div>기록 없음</div>'),e.clientX,e.clientY)};
   hit.onpointerleave=e=>{if(e.pointerType!=='mouse')return;xh.style.display='none';if(S.tipOn===hit)hideTip()}}
 
 /* ---------- MONTH INPUT ---------- */
@@ -1923,7 +1922,7 @@ function trendHTML(){const line=S.assetView==='line',SR=TSER(),SL=TSEL(),cur=SL[
   const gap=pts.length>1?(pm(z[0])[0]-pm(a[0])[0])*12+pm(z[0])[1]-pm(a[0])[1]:0;
   return`<div class="pc trend">${dhead('순자산 추이',MOB&&have<2?'':`<span class="hbx">${shapeSeg('aView',S.assetView)}${MOB||have<2?'':perSeg('asset')}</span>`)}
    ${none?`${bigr('&nbsp;')}<p>보고 싶은 항목을 눌러 주세요</p>`:!n?`${bigr('–')}<p>이 기간에는 기록이 없어요</p>`:`${bigr(line&&S.tPct?(()=>{const v=pctOf(pts.map(x=>x[1]),z[1],key);return v==null?'–':pctTxt(v)})():won(z[1][key]))}<p>${line&&(SL.length>1||key!=='net')?esc(cur[1])+' · ':''}${past}${d!=null?`${spanText(gap)} 동안 <span class="${d===0?'':(d>0)!==inv?'up':'dn'}">${diffText(d)}</span>`:own?'두 달 이상 고르면 변화가 보여요':'기록이 두 달 이상 쌓이면 변화가 보여요'}</p>`}
-   ${MOB&&have<2?'</div>':`${line?`<div class="chips2" role="group" aria-label="그래프에 볼 항목"><button class="all" data-act="tAll" aria-pressed="${SL.length===SR.length}" style="--c:var(--ink)">전체</button>${SR.map(([k,n,c])=>`<button data-act="tSer" data-v="${k}" aria-pressed="${S.tSers.includes(k)}" style="--c:${c}">${n}</button>`).join('')}</div>`:`<div class="legend">${[...SR.filter(x=>!/^(net|asset|debt)$/.test(x[0])),...SR.filter(x=>x[0]==='debt')].map(([k,n])=>`<span><i class="sw" style="background:${k==='debt'?DEBT:TC[k]}"></i>${n}</span>`).join('')}<span><i class="sw ln" style="background:var(--ink)"></i>순자산</span></div>`}
+   ${MOB&&have<2?'</div>':`${line?`<div class="chips2" role="group" aria-label="그래프에 볼 항목"><button class="all" data-act="tAll" aria-pressed="${SL.length===SR.length}" style="--c:var(--ink)">전체</button>${SR.map(([k,n,c])=>`<button data-act="tSer" data-v="${k}" aria-pressed="${S.tSers.includes(k)}" style="--c:${c}">${n}</button>`).join('')}</div>`:`<div class="legend">${[...SR.filter(x=>!/^(net|asset|debt)$/.test(x[0])),...SR.filter(x=>x[0]==='debt')].map(([k,n])=>`<span><i class="sw" style="background:${k==='debt'?DEBT:TC[k]}"></i>${n}</span>`).join('')}<span><i class="sw ln ds"></i>순자산</span></div>`}
    <div class="fig" id="aFig"><svg id="aSvg" role="img" aria-label="월별 자산 추이"></svg></div>${MOB?`<div class="mar">${val?`<span>값</span>${val}`:''}<span class="pl">기간</span>${perSeg('asset')}</div>`:''}</div>`}`}
 /* ---------- month input ---------- */
 /* what leaves in which month: this month first, then what was recorded now but leaves later */
@@ -2133,7 +2132,7 @@ function drawEv(){const s=$('#evSvg'),fig=$('#evFig');if(!s)return;const W=s.cli
   const lab=xEvery(ms.map(m=>[m]),W-L-R,narrow?40:54);ms.forEach((m,i)=>{if(lab(i))g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--sub)">${mAxis(m)}</text>`});
   let body='';
   if(line)body=[...X.keys()].sort((a,b)=>!!X[b].tot-!!X[a].tot||b-a).map(j=>{let d='',pen=false,dots='';ms.forEach((_,i)=>{const v=at(i,j);if(v==null){pen=false;return}d+=(pen?'L':'M')+x(i)+','+y(v);pen=true;dots+=`<circle cx="${x(i)}" cy="${y(v)}" r="${nx>3?3.5:4.5}" fill="${X[j].c}" stroke="var(--card)" stroke-width="2"/>`});return`<g data-s="${esc(X[j].id)}"><path d="${d}" fill="none" stroke="${X[j].c}" stroke-width="${nx===1||X[j].tot?3:2}"${X[j].ds?` stroke-dasharray="${X[j].ds}"`:''} stroke-linejoin="round" stroke-linecap="${X[j].ds==='7 5'?'butt':'round'}"/>${n<=24&&!(narrow&&nx>3)&&nx<9?dots:''}</g>`}).join('');
-  else{const w=two?Math.max(2.5,Math.min(28,bw*.39)):Math.max(4,Math.min(34,bw*.62)),ed=w<5?.5:nx>8?1:1.5;ST.forEach((r,i)=>{const at0=[[0,0],[0,0]];r.forEach((v,j)=>{if(!v)return;const k=bk(j),u=v>0?0:1,a=at0[k][u],b=at0[k][u]=a+v,y1=y(Math.max(a,b)),y0=y(Math.min(a,b));body+=`<rect data-s="${esc(X[j].id)}" x="${x(i)-(two?k?0:w:w/2)}" y="${y1}" width="${w}" height="${Math.max(0,y0-y1)}" rx="2" fill="${X[j].c}" stroke="var(--card)" stroke-width="${ed}"/>`})});
+  else{const w=two?Math.max(Math.min(2.5,bw/2),Math.min(28,bw*.39)):Math.max(4,Math.min(34,bw*.62)),ed=w<5?.5:nx>8?1:1.5;ST.forEach((r,i)=>{const at0=[[0,0],[0,0]];r.forEach((v,j)=>{if(!v)return;const k=bk(j),u=v>0?0:1,a=at0[k][u],b=at0[k][u]=a+v,y1=y(Math.max(a,b)),y0=y(Math.min(a,b));body+=`<rect data-s="${esc(X[j].id)}" x="${x(i)-(two?k?0:w:w/2)}" y="${y1}" width="${w}" height="${Math.max(0,y0-y1)}" rx="2" fill="${X[j].c}" stroke="var(--card)" stroke-width="${ed}"/>`})});
     if(two){let d='',pen=false;T.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+x(i)+','+y(v);pen=true});body+=`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>`+T.map((v,i)=>v==null?'':`<circle cx="${x(i)}" cy="${y(v)}" r="4.5" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/>`).join('')}}
   s.innerHTML=g+body+`<line class="xh" x1="0" x2="0" y1="${TP}" y2="${H-B}" stroke="var(--sub)" stroke-dasharray="3 3" style="display:none"/><rect x="${L}" y="${TP}" width="${W-L-R}" height="${H-TP-B}" fill="transparent" class="hit"/>`;
   const hit=s.querySelector('.hit'),xh=s.querySelector('.xh'),pt=v=>v==null?'':`<em class="tpc">${pctTxt(v)}</em>`;
