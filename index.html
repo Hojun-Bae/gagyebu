@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta name="ver" content="7ccc358f78" data-d="2026-12-29">
+<meta name="ver" content="6c8ded5d54" data-d="2026-12-29">
 <title>호주머니</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
@@ -999,6 +999,8 @@ button.wbh{width:100%;border:0;background:none;color:var(--ink);font:inherit;tex
 .bls .bi>span:not(.ic)>small{flex:0 9999 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.bls .bn{display:flex;align-items:center;gap:6px;min-width:0;font-size:inherit;font-weight:inherit}.bls .bn .av{width:18px;height:18px;font-size:10px}
 /* a transfer: the memo beside the amount, and both accounts with their owner; two long names take a line each */
 .it.tf .tx{grid-column:2/4}.it.tf .tx>small{white-space:normal;overflow:visible}.tfr{display:flex;flex-wrap:wrap;gap:1px 5px;min-width:0}.tfr>.apr{gap:4px}.tfr .av{width:18px;height:18px;font-size:10px}.tfr .to{flex:none;margin-right:1px;font-style:normal}
+/* ---- last month's records: a button inside the month-end card (on the closing page where that card is not shown) ---- */
+.gl>.pvb.imb{width:100%;min-height:46px;margin:8px 0 4px;font-size:15px}
 </style>
 </head>
 <body>
@@ -1974,7 +1976,7 @@ function updateOuts(){if(pressing){owedDraw=owedDraw||1;return}if(owedDraw<2)owe
 /* month-end check: what is left on top, what is done folded away */
 function closeSec(M,F){const L=closeItems(M,F),left=closeLeft(L),d=S.months[M]||{},c=d.closed&&d.closed.at?d.closed:null,todo=L.filter(x=>!x.ok&&!x.skip),dn=L.filter(x=>x.ok||x.skip);
   const row=x=>`<div class="ck ${x.ok||x.skip?'ok':''}"><span class="cm" aria-hidden="true"></span><div><b>${esc(x.t)}</b>${x.ok?'':`<small>${x.skip?(x.k==='realty'?'시세 그대로':'이번 달은 해당 없음'):esc(x.why)}</small>`}</div>${x.ok?'':`<div class="ca">${x.k==='bal'&&!x.skip?pvBtn(M):''}<button class="mini" data-act="skipCk" data-k="${x.k}">${x.skip?'되돌리기':x.k==='realty'?'그대로예요':'해당 없음'}</button>${x.skip?'':`<a class="mini go" href="${x.href}">넣기</a>`}</div>`}</div>`;
-  return`<div class="sec" data-sub="close">${topBox('월말 마감',M,c&&!left?'마감했어요':left?`${left}개 남았어요`:'다 채웠어요',{bar:`<div class="bb gd"><i style="width:${L.length?(L.length-left)/L.length*100:0}%"></i></div>`,sub:`${L.length}개 중 ${L.length-left}개 확인`})}
+  return`<div class="sec" data-sub="close">${topBox('월말 마감',M,c&&!left?'마감했어요':left?`${left}개 남았어요`:'다 채웠어요',{bar:`<div class="bb gd"><i style="width:${L.length?(L.length-left)/L.length*100:0}%"></i></div>`,sub:`${L.length}개 중 ${L.length-left}개 확인`,foot:MOB?'':impBtn})}
    ${todo.length?`<div class="pc gl">${todo.map(row).join('')}</div>`:''}${dn.length?`<details class="pc gl okd"><summary><b>확인한 항목 ${dn.length}개</b><i class="ch"></i></summary>${dn.map(row).join('')}</details>`:''}
    ${c?`<div class="cdone"><b>${mShort(M)} 마감 완료</b><span>${(t=>`${t.getMonth()+1}월 ${t.getDate()}일`)(new Date(c.at))} · ${esc(uname(c.by))}${left?` · 그 뒤로 ${left}개가 비었어요`:''}</span><button class="mini" data-act="reopen">마감 취소</button></div>`:`<button class="btn cbtn" data-act="closeM" ${left?'disabled':''}>${left?`${left}개를 더 확인하면 마감할 수 있어요`:`${mShort(M)} 마감하기`}</button>`}</div>`}
 
@@ -1990,11 +1992,10 @@ function hubHTML(F){const T=S.tab,M=S.cur,st=S.settings;
     const L=blankAccs(M),nb=st.accounts.filter(a=>a.type!=='realty'&&!shut(a,M)&&!unborn(a,M)).length,ci=closeItems(M,F),cl=closeLeft(ci),cd=d.closed&&d.closed.at,tt=d.transfers.reduce((a,t)=>a+num(t.amount),0);
     const R={inc:row('income','income','var(--inc)','수입',0,A.income?`<span class="inc">${won(A.income)}</span>`:''),cats:CATS.filter(([k])=>!W||W.includes(k)).map(([k,nm])=>row(k,k,CATC[k],nm,A.c[k],A.c[k]||d.expenses.some(r=>r.cat===k&&inW(expWho(r)))?won(A.c[k]):'')),loan:(W?W.includes('loan'):st.loans.some(l=>payRow(l,M))||A.loan)?row('loan','debt',DEBT,'대출 상환',A.loan,A.loan?won(A.loan):''):'',
       bal:row('bal','ledger',INC,'월말 잔액',0,!nb||!begun(M)?'':L.length?`${L.length}개 남음`:'다 넣었어요'),cl:it({href:'#input-close',ic:'done',c:CATC.allow,b:cd&&!cl?'마감했어요':cl?`${cl}개 남음`:'마감하기',s:'월말 마감'}),bill:st.cards.some(c=>c.kind==='credit')||cardBills(M,F).length?it({href:'#input-bill',ic:'card',c:G,b:(t=>t?won(t):'없음')(cardBills(M,F).reduce((a,b)=>a+b.t,0)),s:'카드 대금'}):'',tr:it({href:'#input-tr',ic:'tr',c:G,b:d.transfers.length?won(tt):'없음',s:'내부 이체'})};
-    const imp=c=>`<button class="${c}" data-act="importPrev">지난달 기록 불러오기</button>`;
     const who=whoBox(M,F);
-    if(!MOB)return hubPC(monthTop(M,A,S.iw?'<button class="mini" data-act="iwOff">전체 보기</button>':imp('mini')),W?[W.includes('income')?R.inc:'',...R.cats,R.loan]:[R.inc,...R.cats,R.loan,R.bill,R.bal,R.cl,R.tr],who);
+    if(!MOB)return hubPC(monthTop(M,A,S.iw?'<button class="mini" data-act="iwOff">전체 보기</button>':''),W?[W.includes('income')?R.inc:'',...R.cats,R.loan]:[R.inc,...R.cats,R.loan,R.bill,R.bal,R.cl,R.tr],who);
     if(W)return`${monthTop(M,A,'',who)}<div class="pc gl"><h2>나간 돈</h2>${R.cats.join('')}${R.loan}</div>`;
-    return`${monthTop(M,A,'',who)}<div class="pc gl"><h2>나간 돈</h2>${R.cats.join('')}${R.loan}</div><div class="pc gl"><h2>월말 정리</h2>${R.bill}${R.bal}${pvBtn(M)}${R.cl}${R.tr}</div>${monInd(M,F)}${imp('btn ghost')}`}
+    return`${monthTop(M,A,'',who)}<div class="pc gl"><h2>나간 돈</h2>${R.cats.join('')}${R.loan}</div><div class="pc gl"><h2>월말 정리</h2>${R.bill}${R.bal}${pvBtn(M)}${R.cl}${R.tr}${impBtn}</div>${monInd(M,F)}`}
   const pc=Object.values(st.presets).reduce((a,x)=>a+x.length,0),r=(k,ic,c,v)=>it({cls:'st',href:'#setup-'+k,ic,c,b:k==='loan'?'대출':SUBT[k],r:v}),on=st.recur.filter(c=>!c.end||c.end>=ledgerOf(today())).length;
   const g=(t,h)=>`<div class="pc gl"><h2>${t}</h2>${h}</div>`;
   return g('기본',r('name','allow',INC,esc(st.users.map(u=>u.name).join(', ')))+r('budget','target',CATC.living,num(st.budget)?won(num(st.budget)):'정하기')+r('day','carry',CATC.fixed,`매달 ${startDay(ledgerOf(today()))}일`)+r('look','look',CATC.save,THEMES.find(x=>x[0]===(S.theme||''))[1]))
@@ -2436,6 +2437,7 @@ const accLine=(a,r,q,T,shr8)=>`<a class="al" href="#assets-${a.type}">${avHTML(a
 /* ---------- last month's balances into this month's blanks ---------- */
 /* only what is still empty and what last month knows. Loans and instalment savings are left alone: the app works those out by itself */
 function blanks(M){const b=(S.months[M]||{}).balances||{},P=addMon(M,-1),L=S.settings.accounts.filter(a=>!savOn(a)&&!shut(a,M)&&!unborn(a,M)&&!has(b[a.id])).map(a=>[a,balAt(P,a)]).filter(x=>x[1]);return L.some(([a])=>a.type!=='realty')?L:[]}
+const impBtn='<button class="pvb imb" data-act="importPrev">지난달 기록 불러오기</button>';
 const pvBtn=M=>blanks(M).length?'<button class="pvb" data-act="balPrev">지난달 값 그대로 가져오기</button>':'';
 function balPrev(M){const L=blanks(M);if(!L.length)return;const b=ensureMonth(M).balances,old=L.map(([a])=>b[a.id]??''),why='지난달 잔액 가져오기';for(const [a,r] of L)b[a.id]=r.v;touch(mp(M),why);render();
   /* back to an empty box, not to a missing one: only that reaches the other person's screen */
