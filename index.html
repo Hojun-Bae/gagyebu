@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta name="ver" content="9b37c528ab" data-d="2026-12-30">
+<meta name="ver" content="589803b43a" data-d="2026-12-30">
 <title>호주머니</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
@@ -720,7 +720,7 @@ a[href^="#"],button{-webkit-touch-callout:none;-webkit-user-select:none;user-sel
 .nch button:focus-visible{outline-offset:-2px}
 
 /* income: deeper than the blue of buttons and of the first person */
-:root{--inc:light-dark(#1062a0,#7accf2)}
+:root{--inc:light-dark(#1062a0,#86e0f0)}
 .inc{color:var(--inc)}
 
 /* ===== fourth design round ===== */
@@ -860,7 +860,7 @@ a.n3b:active{filter:brightness(.95)}.fr1:active,.al:active{background:color-mix(
 @media(min-width:701px){@container(max-width:780px){.iwr{--p:90px;padding-inline:12px}.iwr .n i{display:none}}@container(max-width:900px){.wd .iwr{--p:90px;padding-inline:12px}.wd .n i{display:none}}}
 @media(max-width:355px){.gl .it{gap:0 7px}}
 /* ---- share of income, and the months a chart shows ---- */
-:root{--k8:light-dark(#3a2676,#6b4cbc);--k9:light-dark(#cf8cf2,#e9c9fe)}
+:root{--k8:light-dark(#3a2676,#6b4cbc);--k9:light-dark(#cf8cf2,#d5a6fe);--k8i:light-dark(#3a2676,#8b6ee0);--k9i:light-dark(#b05fd8,#d5a6fe);--ket:light-dark(#5b6470,#66707c)}
 .prd button{white-space:nowrap}.sw.ln{padding:0!important}.sw.ln.ds{width:18px!important;height:2px!important;border-radius:0!important;background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px)!important}
 #tip .sw.ln.ds{width:14px!important;background:repeating-linear-gradient(90deg,var(--bg) 0 3.500px,transparent 3.500px 5.250px)!important;box-shadow:none}
 .rat .fig>svg{touch-action:pan-y}.rat .legend{margin:8px 0 2px;gap:4px 16px}.rat .legend span{display:inline-flex;align-items:center;gap:6px}.rat .legend .sw{flex:none;margin:0}.rat .legend .sw.ln{width:16px;height:3px;border-radius:2px}
@@ -1024,7 +1024,7 @@ button.wbh{width:100%;border:0;background:none;color:var(--ink);font:inherit;tex
 @media(hover:hover){.evs:hover:not([aria-pressed=true]){color:var(--ink);background:color-mix(in srgb,var(--card) 70%,var(--fill))}.evz:hover{box-shadow:inset 0 0 0 1.500px color-mix(in srgb,var(--ink) 34%,var(--card))}}
 @media(min-width:1001px){.as2>.am,.as2>.as2r{grid-row:1}.as2>.as2r{grid-column:2}.as2>.pc.evc{grid-column:1/-1;grid-row:2}}
 /* income and what went out: the same card, its colours are those of this tab */
-.evp [aria-pressed=true]:is([data-k=save],[data-k=allow],[data-k=loan]):not(.one){color:#101418}.evp [data-k=fixed][aria-pressed=true]:not(.one){background:light-dark(color-mix(in srgb,var(--c) 94%,#000),var(--c))}
+.evp [aria-pressed=true]:is([data-k=save],[data-k=allow],[data-k=loan]):not(.one){color:#101418}.evp [data-k=fixed][aria-pressed=true]:not(.one),.chips2.rc [data-n=etc][aria-pressed=true]{color:#fff}
 .evc .big.inc{color:var(--inc)}
 @media(min-width:701px){.pane>#ioc{margin-top:16px}}
 /* how the leftover comes about */
@@ -1076,7 +1076,7 @@ button.wbh{width:100%;border:0;background:none;color:var(--ink);font:inherit;tex
 const CATS=[['fixed','공동 고정비'],['living','공동 생활비'],['allow','개인 용돈'],['save','저축/투자']];
 const CATN=Object.fromEntries(CATS);
 /* green, blue and orange mean whose it is; everything else uses these */
-const DEBT='var(--k6)',INC='var(--k0)',CATC={fixed:'var(--k3)',living:'var(--k1)',allow:'var(--k4)',save:'var(--k2)',loan:DEBT,rest:'var(--muted)'},TC={checking:'var(--k1)',savings:'var(--k2)',invest:'var(--k3)',pension:'var(--k4)',realty:'var(--k5)'};
+const DEBT='var(--k6)',INC='var(--inc)',CATC={fixed:'var(--k8)',living:'var(--k1)',allow:'var(--k9)',save:'var(--k2)',loan:DEBT,rest:'var(--muted)'},TC={checking:'var(--k1)',savings:'var(--k2)',invest:'var(--k3)',pension:'var(--k4)',realty:'var(--k5)'};
 const METHODS=['신용카드','체크카드','계좌이체','자동이체','현금'];
 const ATYPES=[['checking','입출금'],['savings','적금'],['invest','투자'],['pension','연금'],['realty','부동산']];
 const LMETH=[['annuity','원리금균등'],['equal','원금균등'],['bullet','만기일시'],['free','자유상환']];const LMN=Object.fromEntries(LMETH);
@@ -1252,7 +1252,7 @@ const TICO={close:'<circle cx="12" cy="12" r="8.500"/><path d="M8.300 12.300l2.6
 const ICO={look:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/>',checking:'<path d="M4 7h14a2 2 0 012 2v9H6a2 2 0 01-2-2zM4 7l11-3v3M16 13h1"/>',savings:'<ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.700 3.100 3 7 3s7-1.300 7-3V7M5 12v5c0 1.700 3.100 3 7 3s7-1.300 7-3v-5"/>',invest:'<path d="M4 17l5-5 4 3 7-8M15 7h5v5"/>',pension:'<path d="M4 12a8 8 0 0116 0zM12 12v6a2 2 0 004 0M12 4V3"/>',realty:'<path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/>',
 debt:'<path d="M4 9l8-5 8 5zM6 9v8M10 9v8M14 9v8M18 9v8M4 20h16"/>',income:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',fixed:'<path d="M4 12a8 8 0 0114-5l2 2M20 4v5h-5M20 12a8 8 0 01-14 5l-2-2M4 20v-5h5"/>',living:'<path d="M3 5h3l2 10h10l2-7H7"/><circle cx="9" cy="19" r="1.300"/><circle cx="17" cy="19" r="1.300"/>',allow:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/>',save:'<path d="M12 20V9M7 13l5-5 5 5M5 4h14"/>',
 carry:'<path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"/>',bal:'<path d="M5 12l5 5L20 7"/>',tr:'<path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>',card:'<path d="M3 6h18v12H3zM3 10h18M7 15h3"/>',tag:'<path d="M4 4h8l8 8-8 8-8-8zM8 8h.010"/>',copy:'<path d="M8 8h12v12H8zM16 8V4H4v12h4"/>'};
-const pIcon=(k,c)=>`<span class="ic" style="--c:${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg></span>`;
+const pIcon=(k,c)=>`<span class="ic" style="--c:${c==='var(--k8)'?'var(--k8i)':c==='var(--k9)'?'var(--k9i)':c}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg></span>`;
 const pDelta=(a,b,inv)=>{if(b==null)return'';const d=Math.round(a-b);return d?`<small class="${(d>0)!==!!inv?'up':'dn'}">${d>0?'+':'−'}${manwon(Math.abs(d))}</small>`:'<small>변동 없음</small>'};
 const pRow=(ic,c,nm,sub,vl,href,soft,tip)=>{const t=href?'a':'div';return`<${t} class="row" ${href?`href="${href}" ${href===`#${S.tab}-${S.sub}`?'aria-current="true"':''}`:''} ${tip?`data-tip="${esc(`${tsw(c)}<b>${esc(nm)}</b><br>${tip}`)}"`:''}>${pIcon(ic,c)}<span class="nm">${esc(nm)}${sub?`<small>${esc(sub)}</small>`:''}</span><span class="vl ${soft?'soft':''}">${vl}</span>${href?'<i class="ch"></i>':''}</${t}>`};
 
@@ -1340,7 +1340,7 @@ function closeItems(M,F){const d=S.months[M]||defMonth(),st=S.settings,P=S.month
 const closeLeft=it=>it.filter(x=>!x.ok&&!x.skip).length;
 /* reminder on the dashboard and on the tab, only around the end of a month */
 function closeDue(F){const cur=ledgerOf(today()),P=addMon(cur,-1),day=x=>Math.round((new Date(x)-new Date(today()))/864e5),done=m=>S.months[m]&&S.months[m].closed&&S.months[m].closed.at,T=day(pStart(cur))>=-9&&S.months[P]&&!done(P)&&(S.months[P].expenses||[]).length?P:day(pEnd(cur))<=5&&!done(cur)?cur:'';return T?{T,n:closeLeft(closeItems(T,F))}:null}
-const dueBtn=q=>`<button class="pc wide cban" data-act="goClose" data-m="${q.T}">${pIcon('done',CATC.allow)}<span class="nm">${mShort(q.T)} 마감<small>${q.n?`${q.n}개를 더 확인하면 끝나요`:'다 채웠어요. 마감만 누르면 돼요'}</small></span><i class="ch"></i></button>`;
+const dueBtn=q=>`<button class="pc wide cban" data-act="goClose" data-m="${q.T}">${pIcon('done','var(--good)')}<span class="nm">${mShort(q.T)} 마감<small>${q.n?`${q.n}개를 더 확인하면 끝나요`:'다 채웠어요. 마감만 누르면 돼요'}</small></span><i class="ch"></i></button>`;
 function closeBanner(M,F){const q=M===ledgerOf(today())&&closeDue(F);return q?dueBtn(q):''}
 /* the red number on the tab, only while something waits: how many are left, or a plain dot when only the last button is */
 function badgeHTML(F){const q=S.months?closeDue(F):null;return q?`<i class="bdg${q.n?'':' dot'}" aria-hidden="true">${q.n||''}</i><span class="vh">, ${q.n?`${q.n}개 남음`:'마감할 수 있음'}</span>`:''}
@@ -2067,7 +2067,7 @@ function closeSec(M,F){const p=closeParts(M,F);return`<div class="sec" data-sub=
 /* the first screen of 월말 정리: on a computer four tiles over the open page, on a phone the check itself with the pages it is filled in on */
 function closeHub(M,F){const d=ensureMonth(M),st=S.settings,G='var(--k7)',L=blankAccs(M),nb=st.accounts.filter(a=>a.type!=='realty'&&!shut(a,M)&&!unborn(a,M)).length,B=cardBills(M,F),v=!nb||!begun(M)?'':L.length?`${L.length}개 남음`:'다 넣었어요',due=closeBanner(M,F),q=due&&closeDue(F).T!==M?due:'';
   const bal=it({href:'#close-bal',cls:v?'':'no',ic:'ledger',c:INC,b:v||'넣기 전',s:'월말 잔액',r:v?'':'넣기'}),bill=st.cards.some(c=>c.kind==='credit')||B.length?it({href:'#close-bill',ic:'card',c:G,b:(t=>t?won(t):'없음')(B.reduce((a,b)=>a+b.t,0)),s:'카드 대금'}):'',tr=it({href:'#close-tr',ic:'tr',c:G,b:d.transfers.length?won(d.transfers.reduce((a,t)=>a+num(t.amount),0)):'없음',s:'내부 이체'});
-  if(!MOB){const n=closeLeft(closeItems(M,F)),cd=d.closed&&d.closed.at,T=[it({href:'#close-close',ic:'done',c:CATC.allow,b:cd&&!n?'마감했어요':n?`${n}개 남음`:'마감하기',s:'월말 마감'}),bal,bill,tr].filter(Boolean);return`${q}<div class="hpc solo" style="--w:${wEm(...T.map(x=>(x.match(/<b>(.*?)<\/b>/)||['',''])[1]))}"><div class="hbr">${T.join('')}</div></div>`}
+  if(!MOB){const n=closeLeft(closeItems(M,F)),cd=d.closed&&d.closed.at,T=[it({href:'#close-close',ic:'done',c:'var(--good)',b:cd&&!n?'마감했어요':n?`${n}개 남음`:'마감하기',s:'월말 마감'}),bal,bill,tr].filter(Boolean);return`${q}<div class="hpc solo" style="--w:${wEm(...T.map(x=>(x.match(/<b>(.*?)<\/b>/)||['',''])[1]))}"><div class="hbr">${T.join('')}</div></div>`}
   const p=closeParts(M,F);return`${q}<div class="pc mt"><div class="chead"><h2>${mShort(M)} 월말 정리</h2></div><div class="big">${p.big}</div>${p.bar}<p>${p.sub}</p></div>${p.todo('<h2>확인할 것</h2>')}<div class="pc gl"><h2>${mShort(M)} 숫자 맞추기</h2>${bal}${bill}${tr}${d.closed&&d.closed.at?'':impBtn}</div>${p.done}${p.end}`}
 
 /* ---------- lists that open pages ---------- */
@@ -2087,9 +2087,9 @@ function hubHTML(F){const T=S.tab,M=S.cur,st=S.settings;
     return`${monthTop(M,A,'',who)}${outs}${monInd(M,F)}${ioHTML(F)}`}
   const pc=Object.values(st.presets).reduce((a,x)=>a+x.length,0),r=(k,ic,c,v)=>it({cls:'st',href:'#setup-'+k,ic,c,b:k==='loan'?'대출':SUBT[k],r:v}),on=st.recur.filter(c=>!c.end||c.end>=ledgerOf(today())).length;
   const g=(t,h)=>`<div class="pc gl"><h2>${t}</h2>${h}</div>`;
-  return g('기본',r('name','allow',INC,esc(st.users.map(u=>u.name).join(', ')))+r('budget','target',CATC.living,num(st.budget)?won(num(st.budget)):'정하기')+r('day','carry',CATC.fixed,`매달 ${startDay(ledgerOf(today()))}일`)+r('look','look',CATC.save,THEMES.find(x=>x[0]===(S.theme||''))[1]))
+  return g('기본',r('name','allow',INC,esc(st.users.map(u=>u.name).join(', ')))+r('budget','target',CATC.living,num(st.budget)?won(num(st.budget)):'정하기')+r('day','carry','var(--k3)',`매달 ${startDay(ledgerOf(today()))}일`)+r('look','look',CATC.save,THEMES.find(x=>x[0]===(S.theme||''))[1]))
     +g('자산과 부채',r('acc','checking',TC.checking,st.accounts.filter(a=>!a.closed).length+'개')+r('card','card',CATC.living,st.cards.length+'개')+r('loan','debt',DEBT,st.loans.filter(l=>!l.closed).length+'개'))
-    +g('입력 편하게',r('rec','fixed',CATC.fixed,on?on+'개':'등록하기')+r('pre','tag',CATC.allow,pc?pc+'개':''))
+    +g('입력 편하게',r('rec','fixed',CATC.fixed,on?on+'개':'등록하기')+r('pre','tag','var(--k4)',pc?pc+'개':''))
     +g('기록과 백업',r('log','log','var(--k7)','')+r('bak','keep','var(--k7)',lastBak()?`${dShort(lastBak())} 저장`:'')+(BE?r('me','allow',OWNC[S.user],esc(uname(S.user))):''))+verLine()}
 function phoneTables(main){for(const t of main.querySelectorAll('table.m')){if(!MOB&&S.tab!=='setup')continue;t.classList.add('asc');const L=[...t.tHead.rows[0].cells].map(c=>c.textContent.trim());for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>{c.dataset.l=c.dataset.k||L[i]||'';if(i===0&&!c.hasAttribute('colspan')&&!c.querySelector('select'))c.classList.add('h')})}}
 function phoneFrame(){const on=MOB&&!!S.sub,set=S.tab==='setup',home=S.tab==='dash';document.body.classList.toggle('insub',on);document.body.classList.toggle('nomon',set||home);document.body.dataset.tab=S.tab;$('#ptt').textContent=set?'설정':home?'호주머니':'';const h=$('#subh');h.className=on?'on':'';h.innerHTML=on?`<button data-act="back" aria-label="뒤로">‹</button><b>${S.tab==='input'?esc(CATN[S.sub]||SUBT[S.sub]||''):esc(S.tab==='assets'?ATN[S.sub]:S.sub==='loan'?'대출':SUBT[S.sub]||'')}</b>`:''}
@@ -2670,7 +2670,7 @@ function rangePick(M){const P=S.pr;if(P.b){P.a=M;P.b=''}else{P.b=M;if(P.b<P.a)[P
 
 /* ---------- share of the month's income ---------- */
 /* spending in shades of one family, saving in the colours its accounts have in the net worth chart beside it */
-const RIT=[['fixed','고정비','var(--k8)'],['living','생활비',CATC.living],['allow','용돈','var(--k9)'],['savings','적금',TC.savings],['invest','투자',TC.invest],['pension','연금',TC.pension],['etc','그 외 저축','var(--k7)'],['loan','대출 상환',DEBT]],RSV=['savings','invest','pension'];
+const RIT=[['fixed','고정비',CATC.fixed],['living','생활비',CATC.living],['allow','용돈',CATC.allow],['savings','적금',TC.savings],['invest','투자',TC.invest],['pension','연금',TC.pension],['etc','그 외 저축','var(--ket)'],['loan','대출 상환',DEBT]],RSV=['savings','invest','pension'];
 /* saving is told apart by the kind of account it goes into */
 const svKind=r=>{const t=(acct(r.toAcc)||{}).type;return RSV.includes(t)?t:'etc'};
 /* every month up to now: its income and what went to each item */
